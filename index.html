@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>체험단 일정 · 리뷰 관리</title>
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #171624;
+    --surface-2: #1f1e30;
+    --surface-3: #28263d;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f4f8;
+    --text-muted: #9b99b2;
+    --text-dim: #6e6c85;
+    --primary: #5b4df5;
+    --primary-soft: rgba(91, 77, 245, 0.22);
+    --primary-text: #b8b0ff;
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.18);
+    --green-text: #86efac;
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.18);
+    --amber-text: #fcd34d;
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.2);
+    --red-text: #fca5a5;
+    --gray-soft: rgba(148, 163, 184, 0.16);
+    --gray-text: #cbd5e1;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .app {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 14px 14px 72px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .app-icon {
+    width: 38px; height: 38px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .header-title {
+    font-size: 16px; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .header-date {
+    font-size: 12px; color: var(--text-muted); margin-top: 1px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #3730a3);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  /* Blog Copy Box */
+  .blog-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .blog-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .blog-url {
+    font-size: 13px; color: var(--text); font-weight: 500;
+    word-break: break-all;
+  }
+  .btn-copy {
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-copy.copied { background: var(--green-soft); color: var(--green-text); border-color: rgba(34,197,94,0.35); }
+
+  /* 2x2 KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .kpi-card:active { border-color: var(--primary); }
+  .kpi-head {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-muted); margin-bottom: 8px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--amber); }
+  .dot-red { background: var(--red); }
+  .dot-gray { background: #64748b; }
+  .kpi-num {
+    font-size: 26px; font-weight: 700; line-height: 1.1; margin-bottom: 6px;
+    padding-left: 8px; border-left: 3px solid transparent;
+  }
+  .kpi-num.green { border-left-color: var(--green); }
+  .kpi-num.amber { border-left-color: var(--amber); }
+  .kpi-num.red { border-left-color: var(--red); }
+  .kpi-num.gray { border-left-color: #64748b; }
+  .kpi-sub { font-size: 11px; color: var(--text-dim); }
+
+  /* Upcoming 7 days */
+  .section-head {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: 15px; font-weight: 700; }
+  .pill-count {
+    font-size: 11px; font-weight: 600;
+    background: var(--primary-soft); color: var(--primary-text);
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .upcoming-list { display: flex; flex-direction: column; gap: 8px; }
+  .upcoming-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; cursor: pointer;
+    padding: 4px 0;
+  }
+  .dday-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px;
+    background: var(--surface-3); color: var(--primary-text);
+    flex-shrink: 0; min-width: 40px; text-align: center;
+  }
+  .dday-badge.today { background: var(--primary-soft); color: #c4b5fd; }
+  .dday-badge.urgent { background: var(--red-soft); color: var(--red-text); }
+  .upcoming-kind {
+    font-size: 11px; color: var(--primary-text); flex-shrink: 0;
+  }
+  .upcoming-kind.deadline { color: var(--red-text); }
+  .upcoming-name {
+    color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .empty-note { font-size: 12px; color: var(--text-dim); padding: 4px 0; }
+
+  /* Tabs Bar */
+  .tabs-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 14px 0 10px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .seg-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--surface-3); color: var(--text);
+  }
+  .tabs-summary { font-size: 12px; color: var(--text-muted); }
+
+  /* Search & Filters */
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .filter-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .filter-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-size: 12px;
+    outline: none;
+    width: 100%;
+  }
+
+  /* Group Header */
+  .group-head {
+    display: flex; align-items: center; gap: 7px;
+    margin: 14px 0 8px;
+    font-size: 13px; font-weight: 700; color: var(--text);
+  }
+  .group-count {
+    font-size: 11px; color: var(--text-muted);
+    background: var(--surface-2); padding: 1px 7px; border-radius: 999px;
+  }
+
+  /* Campaign Card */
+  .camp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .camp-card:active { border-color: var(--border-strong); }
+  .badges-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .badge-site { background: rgba(91, 77, 245, 0.2); color: #c4b5fd; }
+  .badge-type { background: var(--surface-3); color: var(--text-muted); }
+  .badge-status-selected { background: var(--green-soft); color: var(--green-text); }
+  .badge-status-waiting { background: var(--amber-soft); color: var(--amber-text); }
+  .badge-status-done { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+  .badge-status-rejected { background: var(--gray-soft); color: var(--gray-text); }
+
+  .camp-title {
+    font-size: 15px; font-weight: 700; color: var(--text);
+    margin-bottom: 8px;
+  }
+  .camp-dates {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .date-row { display: flex; align-items: center; gap: 8px; }
+  .date-label { width: 32px; color: var(--text-dim); flex-shrink: 0; }
+  .date-val { color: var(--text); font-weight: 500; }
+  .chip-dday {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+    background: var(--surface-3); color: var(--primary-text);
+  }
+  .chip-dday.red { background: var(--red-soft); color: var(--red-text); }
+  .chip-dday.dashed {
+    background: transparent; border: 1px dashed rgba(239, 68, 68, 0.45);
+    color: var(--red-text);
+  }
+
+  .camp-memo {
+    font-size: 12px; color: var(--text-muted);
+    white-space: pre-line; margin-bottom: 10px;
+  }
+  .camp-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .dots-progress {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11px; color: var(--text-muted);
+  }
+  .p-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--surface-3);
+  }
+  .p-dot.filled { background: var(--text); }
+  .btn-link {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--primary-text);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11px; font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Calendar View */
+  .cal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .cal-nav-btn {
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 5px 10px; cursor: pointer;
+  }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+  }
+  .cal-dow {
+    text-align: center; font-size: 11px; color: var(--text-dim); padding: 4px 0;
+  }
+  .cal-cell {
+    min-height: 46px; background: var(--surface-2); border-radius: 8px;
+    padding: 4px; cursor: pointer; border: 1px solid transparent;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .cal-cell.today { border-color: var(--primary); }
+  .cal-cell.selected { background: var(--surface-3); border-color: var(--primary-text); }
+  .cal-day-num { font-size: 11px; color: var(--text); margin-bottom: 3px; }
+  .cal-dots { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; }
+
+  /* Sites Tab */
+  .site-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .site-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .site-name { font-size: 15px; font-weight: 700; }
+  .site-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .site-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .toggle-join {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    border: 1px solid var(--border-strong); cursor: pointer;
+    background: var(--surface-2); color: var(--text-muted);
+  }
+  .toggle-join.joined { background: var(--green-soft); color: var(--green-text); border-color: rgba(34,197,94,0.35); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+    display: none; align-items: flex-end; justify-content: center; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface);
+    border-top-left-radius: 20px; border-top-right-radius: 20px;
+    border: 1px solid var(--border-strong);
+    padding: 18px 16px 28px;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .modal-title { font-size: 16px; font-weight: 700; }
+  .btn-close {
+    background: var(--surface-2); border: none; color: var(--text-muted);
+    width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer;
+  }
+  .form-group { margin-bottom: 11px; }
+  .form-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .form-control {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 9px 11px; color: var(--text); font-size: 13px; outline: none;
+  }
+  .form-control:focus { border-color: var(--primary); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal-actions {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .btn-secondary {
+    flex: 1; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 10px;
+    padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-danger {
+    background: var(--red-soft); color: var(--red-text);
+    border: 1px solid rgba(239,68,68,0.35); border-radius: 10px;
+    padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-save {
+    flex: 2; background: var(--primary); color: #fff;
+    border: none; border-radius: 10px;
+    padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+
+  .check-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .check-item {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); padding: 7px 10px; border-radius: 8px;
+    font-size: 12px; cursor: pointer;
+  }
+  .check-item input { accent-color: var(--primary); }
+
+  .backup-bar {
+    display: flex; justify-content: center; gap: 10px;
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .btn-mini {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-muted); border-radius: 8px; padding: 6px 10px;
+    font-size: 11px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="app-icon">📋</div>
+      <div>
+        <div class="header-title">체험단 일정 · 리뷰 관리</div>
+        <div class="header-date" id="todayLabel"></div>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="openAddBtn" onclick="openCampModal(null)">+ 새 캠페인</button>
+  </div>
+
+  <!-- 신청 블로그 -->
+  <div class="card blog-box">
+    <div style="min-width:0;">
+      <div class="blog-label">신청 블로그 (고정)</div>
+      <div class="blog-url" id="blogUrlText">https://blog.naver.com/cocomi0</div>
+    </div>
+    <button class="btn-copy" id="copyBlogBtn">주소 복사</button>
+  </div>
+
+  <!-- 2x2 KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card" data-quick="selected">
+      <div class="kpi-head"><span class="dot dot-green"></span>선정 · 진행중</div>
+      <div class="kpi-num green" id="kpiSelected">0</div>
+      <div class="kpi-sub" id="kpiSelectedSub">선정 0 · 작성중 0</div>
+    </div>
+    <div class="kpi-card" data-quick="todayAnnounce">
+      <div class="kpi-head"><span class="dot dot-amber"></span>오늘 발표</div>
+      <div class="kpi-num amber" id="kpiToday">0</div>
+      <div class="kpi-sub">바로 확인해 보세요</div>
+    </div>
+    <div class="kpi-card" data-quick="deadlineSoon">
+      <div class="kpi-head"><span class="dot dot-red"></span>리뷰 마감 임박</div>
+      <div class="kpi-num red" id="kpiDeadline">0</div>
+      <div class="kpi-sub">D-14 이내 마감</div>
+    </div>
+    <div class="kpi-card" data-quick="rejected">
+      <div class="kpi-head"><span class="dot dot-gray"></span>미선정</div>
+      <div class="kpi-num gray" id="kpiRejected">0</div>
+      <div class="kpi-sub" id="kpiRejectedSub">확인 완료 0건</div>
+    </div>
+  </div>
+
+  <!-- 다가오는 7일 -->
+  <div class="card">
+    <div class="section-head">
+      <div class="section-title">다가오는 7일</div>
+      <span class="pill-count" id="upcomingCount">0건</span>
+    </div>
+    <div class="upcoming-list" id="upcomingList"></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-row">
+    <div class="segmented">
+      <button class="seg-btn active" data-tab="list">목록</button>
+      <button class="seg-btn" data-tab="calendar">캘린더</button>
+      <button class="seg-btn" data-tab="sites">사이트</button>
+    </div>
+    <div class="tabs-summary" id="tabsSummary">전체 0건 · 진행중 0건</div>
+  </div>
+
+  <!-- LIST TAB -->
+  <div id="tabList">
+    <input class="search-input" id="searchInput" placeholder="🔍 캠페인 · 사이트 · 메모 검색" />
+    <div class="filter-grid">
+      <select class="filter-select" id="filterStatus">
+        <option value="ALL">상태 전체</option>
+        <option value="선정">선정</option>
+        <option value="리뷰작성중">리뷰작성중</option>
+        <option value="발표대기">발표대기</option>
+        <option value="작성완료">작성완료</option>
+        <option value="미선정">미선정</option>
+      </select>
+      <select class="filter-select" id="filterSite">
+        <option value="ALL">사이트 전체</option>
+      </select>
+      <select class="filter-select" id="filterType">
+        <option value="ALL">유형 전체</option>
+        <option value="배송형">배송형</option>
+        <option value="방문형">방문형</option>
+        <option value="기자단">기자단</option>
+        <option value="구매평">구매평</option>
+      </select>
+      <select class="filter-select" id="sortMode">
+        <option value="auto">정렬: 자동</option>
+        <option value="deadline">마감 임박순</option>
+        <option value="announce">발표일순</option>
+        <option value="recent">최근 추가순</option>
+      </select>
+    </div>
+    <div id="campaignGroups"></div>
+  </div>
+
+  <!-- CALENDAR TAB -->
+  <div id="tabCalendar" style="display:none;">
+    <div class="card">
+      <div class="cal-header">
+        <button class="cal-nav-btn" id="calPrev">◀</button>
+        <strong id="calMonthTitle"></strong>
+        <button class="cal-nav-btn" id="calNext">▶</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div id="calDayDetail"></div>
+  </div>
+
+  <!-- SITES TAB -->
+  <div id="tabSites" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span style="font-size:12px; color:var(--text-muted);">주요 체험단 사이트 · 가입 상태 관리</span>
+      <button class="btn-copy" id="openAddSiteBtn">+ 사이트 추가</button>
+    </div>
+    <div id="sitesList"></div>
+  </div>
+
+  <!-- Backup / Reset -->
+  <div class="backup-bar">
+    <button class="btn-mini" id="exportBtn">데이터 백업(복사)</button>
+    <button class="btn-mini" id="resetBtn">초기화</button>
+  </div>
+</div>
+
+<!-- Campaign Modal -->
+<div class="modal-backdrop" id="campModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="campModalTitle">새 캠페인 추가</div>
+      <button class="btn-close" id="closeCampModal">✕</button>
+    </div>
+    <form id="campForm">
+      <input type="hidden" id="campId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">사이트</label>
+          <select class="form-control" id="campSite"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">유형</label>
+          <select class="form-control" id="campType">
+            <option value="배송형">배송형</option>
+            <option value="방문형">방문형</option>
+            <option value="기자단">기자단</option>
+            <option value="구매평">구매평</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">캠페인명 / 제품명</label>
+        <input class="form-control" id="campTitle" required placeholder="예: [유아] 아기 젖병 세정제" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">진행 상태</label>
+          <select class="form-control" id="campStatus">
+            <option value="발표대기">발표대기</option>
+            <option value="선정">선정</option>
+            <option value="리뷰작성중">리뷰작성중</option>
+            <option value="작성완료">작성완료</option>
+            <option value="미선정">미선정</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">발표일</label>
+          <input type="date" class="form-control" id="campAnnounce" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">방문/수령일 (선택)</label>
+          <input type="date" class="form-control" id="campVisit" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">리뷰 마감일</label>
+          <input type="date" class="form-control" id="campDeadline" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">캠페인 링크 (선택)</label>
+        <input type="url" class="form-control" id="campUrl" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">미션 · 메모</label>
+        <textarea class="form-control" id="campMemo" rows="2" placeholder="예: 순수 무료 / 사진 10장 / 키워드 3개"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">리뷰 체크리스트 (5단계)</label>
+        <div class="check-list" id="campChecks"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" id="deleteCampBtn" style="display:none;">삭제</button>
+        <button type="button" class="btn-secondary" id="cancelCampBtn">취소</button>
+        <button type="submit" class="btn-save">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Site Modal -->
+<div class="modal-backdrop" id="siteModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">체험단 사이트 추가</div>
+      <button class="btn-close" id="closeSiteModal">✕</button>
+    </div>
+    <form id="siteForm">
+      <div class="form-group">
+        <label class="form-label">사이트명</label>
+        <input class="form-control" id="newSiteName" required placeholder="예: 오블리뷰" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">사이트 주소 (URL)</label>
+        <input type="url" class="form-control" id="newSiteUrl" required placeholder="https://..." />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">로그인 방식</label>
+          <input class="form-control" id="newSiteLogin" placeholder="예: 네이버 로그인" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">주력 유형</label>
+          <input class="form-control" id="newSiteType" placeholder="예: 배송형 · 육아" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">메모</label>
+        <input class="form-control" id="newSiteMemo" placeholder="특징이나 아이디 메모" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelSiteBtn">취소</button>
+        <button type="submit" class="btn-save">추가</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "pickle_cheheomdan_v1";
+const DEFAULT_CHECKS = ["제품 수령/방문", "사진 촬영", "가이드라인 확인", "초안 작성", "포스팅·등록"];
+
+const INITIAL_SITES = [
+  { name: "클라우드리뷰", url: "https://www.cloudreview.co.kr", login: "네이버 로그인", type: "배송형 · 유아", joined: true, memo: "유아 필터 좋음, 무료·페이백 혼재, 배송지 등록됨" },
+  { name: "리뷰플레이스", url: "https://www.reviewplace.co.kr", login: "네이버 로그인", type: "제품(유아동) · 방문", joined: false, memo: "유아동 배송형 많고 경쟁률 낮아 5개월 아기용 추천" },
+  { name: "멘토리", url: "https://review.mamentory.com", login: "일반 ID/PW", type: "육아 배송형", joined: false, memo: "블로그 1건 + 멘토리앱 리뷰 1건 동시 작성" },
+  { name: "링블", url: "https://www.ringble.co.kr", login: "네이버 로그인", type: "육아 · 생활 배송형", joined: false, memo: "육아용품 카테고리 모집 다수" },
+  { name: "레뷰 (REVU)", url: "https://www.revu.net", login: "네이버 로그인", type: "종합(제품·방문)", joined: false, memo: "국내 최대 규모, 로그인 후 전체 목록 열람 가능" },
+  { name: "리뷰노트", url: "https://www.reviewnote.co.kr", login: "카카오 로그인", type: "종합(제품·방문)", joined: false, memo: "캠페인 수 최다 수준, 초보 선정률 양호" },
+  { name: "포포몬", url: "https://www.popomon.com", login: "네이버 로그인", type: "방문 · 배송 · 구매평", joined: false, memo: "모집 유형 구분이 명확함" },
+  { name: "미블", url: "https://www.mrblog.net", login: "네이버 로그인", type: "방문 · 배송형", joined: false, memo: "경쟁률 적당한 편" },
+  { name: "택배의여왕", url: "https://tqueens.net", login: "네이버 로그인", type: "배송형 전용", joined: false, memo: "배송형 제품만 모아 보기 편함" },
+  { name: "리픽", url: "https://tryrepick.com", login: "네이버 로그인", type: "가전 · 생활 배송형", joined: false, memo: "가전·생활용품 배송형 다수" },
+  { name: "리뷰통", url: "https://www.reviewtong.co.kr", login: "네이버 로그인", type: "배송형 · 방문형", joined: false, memo: "경쟁률 낮은 편" },
+  { name: "체험뷰", url: "https://chvu.co.kr", login: "네이버 로그인", type: "배송형 · 방문형", joined: false, memo: "무난한 캠페인 다수" },
+  { name: "티블", url: "https://www.tble.kr", login: "네이버 로그인", type: "배송형 · 포인트", joined: false, memo: "포인트 적립형" },
+  { name: "서울오빠", url: "https://www.seoulouba.co.kr", login: "네이버 로그인", type: "방문 · 기자단", joined: false, memo: "원고료 기자단 비중 높음" },
+  { name: "모아뷰", url: "https://moaview.co.kr", login: "로그인 불필요", type: "통합 모아보기", joined: true, memo: "여러 사이트 모집글 한번에 검색용" }
+];
+
+const INITIAL_CAMPAIGNS = [
+  {
+    id: "c_initial_1",
+    site: "클라우드리뷰",
+    type: "배송형",
+    title: "[유아] 아기 천연 오일 200ml",
+    status: "미선정",
+    announce: "2026-11-18",
+    visit: "",
+    deadline: "",
+    url: "https://www.cloudreview.co.kr/campaign/detail/257106",
+    memo: "순수 무료 · 5명 모집 / 103명 지원\n일방문자 37 기준 미선정 (저경쟁 위주 추천)",
+    checks: [false, false, false, false, false]
+  }
+];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.campaigns) && Array.isArray(parsed.sites)) {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return { sites: INITIAL_SITES, campaigns: INITIAL_CAMPAIGNS };
+}
+
+let state = loadState();
+let currentTab = "list";
+let calCursor = new Date();
+let selectedCalDate = toYMD(new Date());
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function toYMD(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function diffDays(ymd) {
+  if (!ymd) return null;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const [y, m, d] = ymd.split("-").map(Number);
+  const target = new Date(y, m - 1, d);
+  return Math.round((target - today) / 86400000);
+}
+
+function fmtShortDate(ymd) {
+  if (!ymd) return "-";
+  const [, m, d] = ymd.split("-").map(Number);
+  return `${m}/${d}`;
+}
+
+function ddayLabel(diff) {
+  if (diff === null) return "";
+  if (diff === 0) return "오늘";
+  if (diff > 0) return `D-${diff}`;
+  return `D+${Math.abs(diff)}`;
+}
+
+function renderHeader() {
+  const now = new Date();
+  const days = ["일", "월", "화", "수", "목", "금", "토"];
+  document.getElementById("todayLabel").textContent =
+    `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+}
+
+function renderKPIAndUpcoming() {
+  const camps = state.campaigns;
+  const selectedCnt = camps.filter(c => c.status === "선정").length;
+  const writingCnt = camps.filter(c => c.status === "리뷰작성중").length;
+  const todayAnn = camps.filter(c => c.status === "발표대기" && diffDays(c.announce) === 0).length;
+  const deadlineSoon = camps.filter(c =>
+    (c.status === "선정" || c.status === "리뷰작성중") &&
+    c.deadline && diffDays(c.deadline) !== null && diffDays(c.deadline) <= 14
+  ).length;
+  const rejectedCnt = camps.filter(c => c.status === "미선정").length;
+
+  document.getElementById("kpiSelected").textContent = selectedCnt + writingCnt;
+  document.getElementById("kpiSelectedSub").textContent = `선정 ${selectedCnt} · 작성중 ${writingCnt}`;
+  document.getElementById("kpiToday").textContent = todayAnn;
+  document.getElementById("kpiDeadline").textContent = deadlineSoon;
+  document.getElementById("kpiRejected").textContent = rejectedCnt;
+  document.getElementById("kpiRejectedSub").textContent = `확인 완료 ${rejectedCnt}건`;
+
+  const upcoming = [];
+  camps.forEach(c => {
+    if (c.status === "발표대기" && c.announce) {
+      const d = diffDays(c.announce);
+      if (d !== null && d >= 0 && d <= 7) {
+        upcoming.push({ id: c.id, diff: d, kind: "발표", title: c.title });
+      }
+    }
+    if ((c.status === "선정" || c.status === "리뷰작성중") && c.deadline) {
+      const d = diffDays(c.deadline);
+      if (d !== null && d >= 0 && d <= 7) {
+        upcoming.push({ id: c.id, diff: d, kind: "마감", title: c.title });
+      }
+    }
+  });
+  upcoming.sort((a, b) => a.diff - b.diff);
+
+  document.getElementById("upcomingCount").textContent = `${upcoming.length}건`;
+  const listEl = document.getElementById("upcomingList");
+  if (upcoming.length === 0) {
+    listEl.innerHTML = `<div class="empty-note">7일 이내 예정된 발표나 리뷰 마감이 없어요. + 새 캠페인으로 추가해 보세요!</div>`;
+  } else {
+    listEl.innerHTML = upcoming.slice(0, 6).map(u => `
+      <div class="upcoming-item" data-open-id="${u.id}">
+        <span class="dday-badge ${u.diff === 0 ? "today" : ""} ${u.kind === "마감" && u.diff <= 3 ? "urgent" : ""}">${ddayLabel(u.diff)}</span>
+        <span class="upcoming-kind ${u.kind === "마감" ? "deadline" : ""}">• ${u.kind}</span>
+        <span class="upcoming-name">${escapeHtml(u.title)}</span>
+      </div>
+    `).join("") + (upcoming.length > 6 ? `<div class="empty-note">외 ${upcoming.length - 6}건 더 있어요</div>` : "");
+  }
+
+  const activeTotal = selectedCnt + writingCnt;
+  document.getElementById("tabsSummary").textContent = `전체 ${camps.length}건 · 진행중 ${activeTotal}건`;
+}
+
+function populateSiteSelects() {
+  const filterSite = document.getElementById("filterSite");
+  const prevFilter = filterSite.value;
+  filterSite.innerHTML = `<option value="ALL">사이트 전체</option>` +
+    state.sites.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+  if ([...filterSite.options].some(o => o.value === prevFilter)) filterSite.value = prevFilter;
+
+  const campSite = document.getElementById("campSite");
+  campSite.innerHTML = state.sites.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join("");
+}
+
+function renderListTab() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const fStatus = document.getElementById("filterStatus").value;
+  const fSite = document.getElementById("filterSite").value;
+  const fType = document.getElementById("filterType").value;
+  const sortMode = document.getElementById("sortMode").value;
+
+  let items = state.campaigns.filter(c => {
+    if (fStatus !== "ALL" && c.status !== fStatus) return false;
+    if (fSite !== "ALL" && c.site !== fSite) return false;
+    if (fType !== "ALL" && c.type !== fType) return false;
+    if (q) {
+      const hay = `${c.title} ${c.site} ${c.memo || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortMode === "deadline") {
+    items.sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+  } else if (sortMode === "announce") {
+    items.sort((a, b) => (a.announce || "9999").localeCompare(b.announce || "9999"));
+  }
+
+  const groups = [
+    { key: "active", label: "선정 · 진행중", dot: "dot-green", filter: c => c.status === "선정" || c.status === "리뷰작성중" },
+    { key: "waiting", label: "발표 대기", dot: "dot-amber", filter: c => c.status === "발표대기" },
+    { key: "done", label: "작성 완료", dot: "dot-green", filter: c => c.status === "작성완료" },
+    { key: "rejected", label: "미선정", dot: "dot-gray", filter: c => c.status === "미선정" }
+  ];
+
+  const container = document.getElementById("campaignGroups");
+  let html = "";
+  groups.forEach(g => {
+    const gItems = items.filter(g.filter);
+    if (gItems.length === 0) return;
+    html += `
+      <div class="group-head">
+        <span class="dot ${g.dot}"></span>
+        <span>${g.label}</span>
+        <span class="group-count">${gItems.length}</span>
+      </div>
+    `;
+    gItems.forEach(c => {
+      html += renderCampCard(c);
+    });
+  });
+
+  if (!html) {
+    html = `<div class="card empty-note" style="text-align:center; padding:24px;">조건에 맞는 캠페인이 없어요.</div>`;
+  }
+  container.innerHTML = html;
+}
+
+function renderCampCard(c) {
+  const statusClass =
+    (c.status === "선정" || c.status === "리뷰작성중") ? "badge-status-selected" :
+    c.status === "발표대기" ? "badge-status-waiting" :
+    c.status === "작성완료" ? "badge-status-done" : "badge-status-rejected";
+
+  const doneCount = (c.checks || []).filter(Boolean).length;
+  const dotsHtml = Array.from({ length: 5 }, (_, i) =>
+    `<span class="p-dot ${i < doneCount ? "filled" : ""}"></span>`
+  ).join("");
+
+  let dateRows = "";
+  if (c.announce) {
+    const d = diffDays(c.announce);
+    let badge = "";
+    if (c.status === "발표대기" && d !== null) {
+      if (d < 0) badge = `<span class="chip-dday dashed">결과 미반영 ${ddayLabel(d)}</span>`;
+      else badge = `<span class="chip-dday ${d === 0 ? "red" : ""}">${ddayLabel(d)}</span>`;
+    }
+    dateRows += `<div class="date-row"><span class="date-label">발표</span><span class="date-val">${fmtShortDate(c.announce)}</span>${badge}</div>`;
+  }
+  if (c.visit) {
+    const d = diffDays(c.visit);
+    const badge = (c.status !== "작성완료" && d !== null) ? `<span class="chip-dday ${d <= 3 ? "red" : ""}">${ddayLabel(d)}</span>` : "";
+    dateRows += `<div class="date-row"><span class="date-label">일정</span><span class="date-val">${fmtShortDate(c.visit)}</span>${badge}</div>`;
+  }
+  if (c.deadline) {
+    const d = diffDays(c.deadline);
+    const badge = (c.status !== "작성완료" && c.status !== "미선정" && d !== null) ? `<span class="chip-dday ${d <= 5 ? "red" : ""}">${ddayLabel(d)}</span>` : "";
+    dateRows += `<div class="date-row"><span class="date-label">마감</span><span class="date-val">${fmtShortDate(c.deadline)}</span>${badge}</div>`;
+  }
+
+  return `
+    <div class="camp-card" data-open-id="${c.id}">
+      <div class="badges-row">
+        <span class="badge badge-site">${escapeHtml(c.site)}</span>
+        <span class="badge badge-type">${escapeHtml(c.type)}</span>
+        <span class="badge ${statusClass}">${escapeHtml(c.status)}</span>
+      </div>
+      <div class="camp-title">${escapeHtml(c.title)}</div>
+      ${dateRows ? `<div class="camp-dates">${dateRows}</div>` : ""}
+      ${c.memo ? `<div class="camp-memo">${escapeHtml(c.memo)}</div>` : ""}
+      <div class="camp-footer">
+        <div class="dots-progress">${dotsHtml}<span style="margin-left:4px;">${doneCount}/5</span></div>
+        ${c.url ? `<a class="btn-link" href="${escapeHtml(c.url)}" target="_blank" onclick="event.stopPropagation()">링크 ↗</a>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function renderCalendarTab() {
+  const y = calCursor.getFullYear();
+  const m = calCursor.getMonth();
+  document.getElementById("calMonthTitle").textContent = `${y}년 ${m + 1}월`;
+
+  const firstDay = new Date(y, m, 1).getDay();
+  const lastDate = new Date(y, m + 1, 0).getDate();
+  const todayStr = toYMD(new Date());
+
+  const dows = ["일", "월", "화", "수", "목", "금", "토"];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div></div>`;
+  }
+
+  for (let day = 1; day <= lastDate; day++) {
+    const ymd = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const events = getEventsOnDate(ymd);
+    const dots = events.slice(0, 4).map(ev => {
+      const color = ev.kind === "마감" ? "var(--red)" : ev.kind === "일정" ? "var(--green)" : "var(--amber)";
+      return `<span class="cal-dot" style="background:${color};"></span>`;
+    }).join("");
+
+    html += `
+      <div class="cal-cell ${ymd === todayStr ? "today" : ""} ${ymd === selectedCalDate ? "selected" : ""}" data-cal-date="${ymd}">
+        <span class="cal-day-num">${day}</span>
+        <div class="cal-dots">${dots}</div>
+      </div>
+    `;
+  }
+  document.getElementById("calGrid").innerHTML = html;
+
+  const dayEvents = getEventsOnDate(selectedCalDate);
+  const detailEl = document.getElementById("calDayDetail");
+  if (dayEvents.length === 0) {
+    detailEl.innerHTML = `<div class="card empty-note">${selectedCalDate}에는 등록된 발표/마감 일정이 없어요.</div>`;
+  } else {
+    detailEl.innerHTML = `<div class="group-head"><span>📅 ${selectedCalDate} 일정 (${dayEvents.length}건)</span></div>` +
+      dayEvents.map(ev => renderCampCard(ev.camp)).join("");
+  }
+}
+
+function getEventsOnDate(ymd) {
+  const res = [];
+  state.campaigns.forEach(c => {
+    if (c.announce === ymd) res.push({ kind: "발표", camp: c });
+    if (c.visit === ymd) res.push({ kind: "일정", camp: c });
+    if (c.deadline === ymd) res.push({ kind: "마감", camp: c });
+  });
+  return res;
+}
+
+function renderSitesTab() {
+  const el = document.getElementById("sitesList");
+  el.innerHTML = state.sites.map((s, idx) => `
+    <div class="site-card">
+      <div class="site-top">
+        <span class="site-name">${escapeHtml(s.name)}</span>
+        <button class="toggle-join ${s.joined ? "joined" : ""}" data-toggle-site="${idx}">
+          ${s.joined ? "✓ 가입완료" : "미가입 · 확인전"}
+        </button>
+      </div>
+      <div class="site-meta">${escapeHtml(s.type)} · ${escapeHtml(s.login)}</div>
+      ${s.memo ? `<div class="camp-memo" style="margin-bottom:8px;">${escapeHtml(s.memo)}</div>` : ""}
+      <div class="site-actions">
+        <span style="font-size:11px; color:var(--text-dim);">${escapeHtml(s.url)}</span>
+        <a class="btn-link" href="${escapeHtml(s.url)}" target="_blank">열기 ↗</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openCampModal(camp = null) {
+  document.getElementById("campModalTitle").textContent = camp ? "캠페인 수정" : "새 캠페인 추가";
+  document.getElementById("campId").value = camp ? camp.id : "";
+  document.getElementById("campSite").value = camp ? camp.site : state.sites[0].name;
+  document.getElementById("campType").value = camp ? camp.type : "배송형";
+  document.getElementById("campTitle").value = camp ? camp.title : "";
+  document.getElementById("campStatus").value = camp ? camp.status : "발표대기";
+  document.getElementById("campAnnounce").value = camp ? (camp.announce || "") : "";
+  document.getElementById("campVisit").value = camp ? (camp.visit || "") : "";
+  document.getElementById("campDeadline").value = camp ? (camp.deadline || "") : "";
+  document.getElementById("campUrl").value = camp ? (camp.url || "") : "";
+  document.getElementById("campMemo").value = camp ? (camp.memo || "") : "";
+  document.getElementById("deleteCampBtn").style.display = camp ? "inline-block" : "none";
+
+  const checks = camp && camp.checks ? camp.checks : [false, false, false, false, false];
+  document.getElementById("campChecks").innerHTML = DEFAULT_CHECKS.map((label, i) => `
+    <label class="check-item">
+      <input type="checkbox" class="camp-check-input" ${checks[i] ? "checked" : ""} />
+      <span>${label}</span>
+    </label>
+  `).join("");
+
+  const backdrop = document.getElementById("campModalBackdrop");
+  backdrop.classList.add("open");
+  backdrop.style.display = "flex";
+}
+
+function closeCampModal() {
+  const backdrop = document.getElementById("campModalBackdrop");
+  backdrop.classList.remove("open");
+  backdrop.style.display = "none";
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderAll() {
+  renderHeader();
+  populateSiteSelects();
+  renderKPIAndUpcoming();
+  if (currentTab === "list") renderListTab();
+  else if (currentTab === "calendar") renderCalendarTab();
+  else renderSitesTab();
+}
+
+// Event Listeners
+document.getElementById("copyBlogBtn").addEventListener("click", async () => {
+  const url = document.getElementById("blogUrlText").textContent;
+  const btn = document.getElementById("copyBlogBtn");
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = "복사됨!";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "주소 복사"; btn.classList.remove("copied"); }, 1500);
+  } catch (e) {
+    prompt("블로그 주소를 복사해 주세요:", url);
+  }
+});
+
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTab = btn.dataset.tab;
+    document.getElementById("tabList").style.display = currentTab === "list" ? "block" : "none";
+    document.getElementById("tabCalendar").style.display = currentTab === "calendar" ? "block" : "none";
+    document.getElementById("tabSites").style.display = currentTab === "sites" ? "block" : "none";
+    renderAll();
+  });
+});
+
+document.querySelectorAll(".kpi-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const q = card.dataset.quick;
+    document.querySelector('[data-tab="list"]').click();
+    const sel = document.getElementById("filterStatus");
+    if (q === "selected") sel.value = "선정";
+    else if (q === "todayAnnounce") sel.value = "발표대기";
+    else if (q === "rejected") sel.value = "미선정";
+    else sel.value = "ALL";
+    renderListTab();
+  });
+});
+
+["searchInput", "filterStatus", "filterSite", "filterType", "sortMode"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderListTab);
+  document.getElementById(id).addEventListener("change", renderListTab);
+});
+
+document.body.addEventListener("click", e => {
+  const openTarget = e.target.closest("[data-open-id]");
+  if (openTarget) {
+    const camp = state.campaigns.find(c => c.id === openTarget.dataset.openId);
+    if (camp) openCampModal(camp);
+  }
+  const calCell = e.target.closest("[data-cal-date]");
+  if (calCell) {
+    selectedCalDate = calCell.dataset.calDate;
+    renderCalendarTab();
+  }
+  const toggleSite = e.target.closest("[data-toggle-site]");
+  if (toggleSite) {
+    const idx = Number(toggleSite.dataset.toggleSite);
+    state.sites[idx].joined = !state.sites[idx].joined;
+    saveState();
+    renderSitesTab();
+  }
+});
+
+document.getElementById("calPrev").addEventListener("click", () => {
+  calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() - 1, 1);
+  renderCalendarTab();
+});
+document.getElementById("calNext").addEventListener("click", () => {
+  calCursor = new Date(calCursor.getFullYear(), calCursor.getMonth() + 1, 1);
+  renderCalendarTab();
+});
+
+document.getElementById("closeCampModal").addEventListener("click", closeCampModal);
+document.getElementById("cancelCampBtn").addEventListener("click", closeCampModal);
+
+document.getElementById("campForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = document.getElementById("campId").value || `c_${Date.now()}`;
+  const checks = [...document.querySelectorAll(".camp-check-input")].map(el => el.checked);
+  const item = {
+    id,
+    site: document.getElementById("campSite").value,
+    type: document.getElementById("campType").value,
+    title: document.getElementById("campTitle").value.trim(),
+    status: document.getElementById("campStatus").value,
+    announce: document.getElementById("campAnnounce").value,
+    visit: document.getElementById("campVisit").value,
+    deadline: document.getElementById("campDeadline").value,
+    url: document.getElementById("campUrl").value.trim(),
+    memo: document.getElementById("campMemo").value.trim(),
+    checks
+  };
+  const idx = state.campaigns.findIndex(c => c.id === id);
+  if (idx >= 0) state.campaigns[idx] = item;
+  else state.campaigns.unshift(item);
+  saveState();
+  closeCampModal();
+  renderAll();
+});
+
+document.getElementById("deleteCampBtn").addEventListener("click", () => {
+  const id = document.getElementById("campId").value;
+  if (!id) return;
+  state.campaigns = state.campaigns.filter(c => c.id !== id);
+  saveState();
+  closeCampModal();
+  renderAll();
+});
+
+document.getElementById("openAddSiteBtn").addEventListener("click", () => {
+  document.getElementById("siteModalBackdrop").classList.add("open");
+});
+document.getElementById("closeSiteModal").addEventListener("click", () => {
+  document.getElementById("siteModalBackdrop").classList.remove("open");
+});
+document.getElementById("cancelSiteBtn").addEventListener("click", () => {
+  document.getElementById("siteModalBackdrop").classList.remove("open");
+});
+document.getElementById("siteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  state.sites.unshift({
+    name: document.getElementById("newSiteName").value.trim(),
+    url: document.getElementById("newSiteUrl").value.trim(),
+    login: document.getElementById("newSiteLogin").value.trim() || "미정",
+    type: document.getElementById("newSiteType").value.trim() || "종합",
+    joined: true,
+    memo: document.getElementById("newSiteMemo").value.trim()
+  });
+  saveState();
+  document.getElementById("siteForm").reset();
+  document.getElementById("siteModalBackdrop").classList.remove("open");
+  renderAll();
+});
+
+document.getElementById("exportBtn").addEventListener("click", async () => {
+  const json = JSON.stringify(state, null, 2);
+  try {
+    await navigator.clipboard.writeText(json);
+    alert("현재 체험단 데이터가 클립보드에 복사되었어요!");
+  } catch (e) {
+    prompt("아래 데이터를 복사해 보관하세요:", json);
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("기본 초기 상태로 되돌릴까요?")) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = loadState();
+    renderAll();
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
