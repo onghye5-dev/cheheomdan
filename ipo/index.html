@@ -480,6 +480,8 @@
   function fmtMD(s) {
     if (!s) return "";
     var p = s.split("-");
+    var thisYear = String(new Date().getFullYear());
+    if (p[0] !== thisYear) return p[0].slice(2) + "." + Number(p[1]) + "." + p[2];
     return Number(p[1]) + "." + p[2];
   }
   function fmtRange(a, b) {
