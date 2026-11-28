@@ -1065,7 +1065,10 @@ function renderCalendarTab() {
     const ymd = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
     const events = getEventsOnDate(ymd);
     const dots = events.slice(0, 4).map(ev => {
-      const color = ev.kind === "마감" ? "var(--red)" : ev.kind === "일정" ? "var(--green)" : "var(--amber)";
+      const color = (ev.kind === "마감" || ev.kind === "추천 마감") ? "var(--red)"
+        : ev.kind === "일정" ? "var(--green)"
+        : ev.kind === "추천 발표" ? "var(--primary-text)"
+        : "var(--amber)";
       return `<span class="cal-dot" style="background:${color};"></span>`;
     }).join("");
 
@@ -1083,9 +1086,41 @@ function renderCalendarTab() {
   if (dayEvents.length === 0) {
     detailEl.innerHTML = `<div class="card empty-note">${selectedCalDate}에는 등록된 발표/마감 일정이 없어요.</div>`;
   } else {
-    detailEl.innerHTML = `<div class="group-head"><span>📅 ${selectedCalDate} 일정 (${dayEvents.length}건)</span></div>` +
-      dayEvents.map(ev => renderCampCard(ev.camp)).join("");
+    const mine = dayEvents.filter(ev => ev.camp);
+    const recs = dayEvents.filter(ev => ev.rec);
+    let html = `<div class="group-head"><span>📅 ${selectedCalDate} 일정 (${dayEvents.length}건)</span></div>`;
+    html += mine.map(ev => renderCampCard(ev.camp)).join("");
+    if (recs.length) {
+      html += `<div class="group-head"><span>추천 공고 일정</span><span class="group-count">${recs.length}</span></div>`;
+      html += recs.map(ev => renderRecMini(ev.rec, ev.kind)).join("");
+    }
+    detailEl.innerHTML = html;
   }
+}
+
+function renderRecMini(it, kind) {
+  const added = isRecAdded(it);
+  const isDeadline = kind === "추천 마감";
+  const badgeBg = isDeadline ? "rgba(239,68,68,0.18)" : "rgba(91,77,245,0.22)";
+  const badgeFg = isDeadline ? "#fca5a5" : "#c4b5fd";
+  return `
+    <div class="rec-card" style="padding:11px 12px;">
+      <div class="badges-row" style="margin-bottom:6px;">
+        <span class="badge badge-site">${escapeHtml(it.site)}</span>
+        <span class="badge" style="background:${badgeBg}; color:${badgeFg};">${escapeHtml(kind)}</span>
+        <span class="badge badge-cat">${escapeHtml(it.category)}</span>
+      </div>
+      <div class="rec-title" style="font-size:13.5px; margin-bottom:5px;">${escapeHtml(it.title)}</div>
+      <div class="rec-meta" style="font-size:11.5px; margin-bottom:9px;">
+        <div><span class="k">제공</span><span class="v">${escapeHtml(it.reward || "-")}</span></div>
+        <div><span class="k">마감</span><span class="v">${escapeHtml(it.deadline || "-")}</span> · <span class="k">발표</span><span class="v">${escapeHtml(it.announce || "-")}</span></div>
+      </div>
+      <div class="rec-actions">
+        <a class="btn-apply" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">신청 ↗</a>
+        <button class="btn-add ${added ? "done" : ""}" data-add-rec="${escapeHtml(it.id)}" ${added ? "disabled" : ""}>${added ? "✓ 추가됨" : "+ 내 목록에 추가"}</button>
+      </div>
+    </div>
+  `;
 }
 
 function getEventsOnDate(ymd) {
@@ -1094,6 +1129,10 @@ function getEventsOnDate(ymd) {
     if (c.announce === ymd) res.push({ kind: "발표", camp: c });
     if (c.visit === ymd) res.push({ kind: "일정", camp: c });
     if (c.deadline === ymd) res.push({ kind: "마감", camp: c });
+  });
+  (recState.items || []).forEach(r => {
+    if (r.deadline === ymd) res.push({ kind: "추천 마감", rec: r });
+    if (r.announce === ymd) res.push({ kind: "추천 발표", rec: r });
   });
   return res;
 }
@@ -1195,6 +1234,7 @@ async function loadRecommendations() {
   recState.loading = false;
   recState.loaded = true;
   renderRecTab();
+  if (currentTab === "calendar") renderCalendarTab();
 }
 
 function isRecAdded(item) {
@@ -1508,6 +1548,14 @@ document.getElementById("recList").addEventListener("click", e => {
   if (addBtn) {
     addRecToMyList(addBtn.dataset.addRec);
   }
+});
+
+// 캘린더 상세에서도 추천 공고를 바로 담을 수 있게 (목록 밖 클릭 포함)
+document.body.addEventListener("click", e => {
+  const addBtn = e.target.closest("[data-add-rec]");
+  if (!addBtn) return;
+  if (document.getElementById("recList").contains(addBtn)) return;
+  addRecToMyList(addBtn.dataset.addRec);
 });
 
 renderAll();
