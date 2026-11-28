@@ -210,9 +210,82 @@
   }
   .seg-btn {
     background: transparent; border: none; color: var(--text-muted);
-    padding: 6px 14px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; cursor: pointer;
+    padding: 6px 9px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
   }
+  @media (max-width: 380px) {
+    .seg-btn { padding: 6px 7px; font-size: 11.5px; }
+    .tabs-summary { display: none; }
+  }
+
+  /* Recommended campaigns */
+  .rec-updated {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; font-size: 11.5px; color: var(--text-muted);
+    margin: 0 0 10px;
+  }
+  .rec-refresh {
+    background: var(--surface); border: 1px solid var(--border-strong);
+    color: var(--text-muted); border-radius: 999px; padding: 4px 10px;
+    font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .chip-row {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px;
+    margin-bottom: 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    color: var(--text-muted); border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .chip.active { background: var(--primary-soft); color: #c4b5fd; border-color: rgba(91,77,245,0.55); }
+  .rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .rec-title {
+    font-size: 14.5px; font-weight: 700; color: var(--text);
+    line-height: 1.35; margin-bottom: 7px;
+  }
+  .rec-meta {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 12px; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .rec-meta .k { color: var(--text-dim); margin-right: 6px; }
+  .rec-meta .v { color: var(--text); }
+  .badge-cat { background: var(--surface-3); color: var(--text-muted); }
+  .rec-actions { display: flex; gap: 8px; align-items: stretch; }
+  .btn-apply {
+    flex: 1; text-align: center; text-decoration: none;
+    background: var(--surface-2); border: 1px solid var(--border-strong);
+    color: var(--primary-text); border-radius: 10px; padding: 9px 6px;
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-add {
+    flex: 1; background: var(--primary); border: none; color: #fff;
+    border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-add.done {
+    background: var(--green-soft); color: var(--green-text);
+    border: 1px solid rgba(34,197,94,0.35);
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px;
+    transform: translateX(-50%) translateY(18px);
+    background: var(--green); color: #06240f;
+    font-size: 13px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px;
+    opacity: 0; transition: opacity .2s, transform .2s;
+    z-index: 200; pointer-events: none; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .seg-btn.active {
     background: var(--surface-3); color: var(--text);
   }
@@ -507,6 +580,7 @@
     <div class="segmented">
       <button class="seg-btn active" data-tab="list">목록</button>
       <button class="seg-btn" data-tab="calendar">캘린더</button>
+      <button class="seg-btn" data-tab="rec">추천 공고</button>
       <button class="seg-btn" data-tab="sites">사이트</button>
     </div>
     <div class="tabs-summary" id="tabsSummary">전체 0건 · 진행중 0건</div>
@@ -557,6 +631,23 @@
     <div id="calDayDetail"></div>
   </div>
 
+  <!-- RECOMMEND TAB -->
+  <div id="tabRec" style="display:none;">
+    <div class="rec-updated">
+      <span id="recUpdated">마지막 업데이트: -</span>
+      <button class="rec-refresh" id="recReloadBtn">새로고침</button>
+    </div>
+    <div class="chip-row" id="recChips">
+      <button class="chip active" data-rec-cat="전체">전체</button>
+      <button class="chip" data-rec-cat="배송형">배송형</button>
+      <button class="chip" data-rec-cat="동탄">동탄</button>
+      <button class="chip" data-rec-cat="구미">구미</button>
+      <button class="chip" data-rec-cat="대구">대구</button>
+    </div>
+    <input class="search-input" id="recSearch" placeholder="🔍 추천 공고 · 사이트 검색" />
+    <div id="recList"></div>
+  </div>
+
   <!-- SITES TAB -->
   <div id="tabSites" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -572,6 +663,8 @@
     <button class="btn-mini" id="resetBtn">초기화</button>
   </div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <!-- Campaign Modal -->
 <div class="modal-backdrop" id="campModalBackdrop">
@@ -1066,12 +1159,173 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+/* ================= 추천 공고 ================= */
+const REC_URL = "./recommendations.json";
+const REC_CAT_COLORS = {
+  "배송형": { bg: "rgba(34,197,94,0.16)", fg: "#86efac" },
+  "동탄": { bg: "rgba(91,77,245,0.22)", fg: "#c4b5fd" },
+  "구미": { bg: "rgba(245,158,11,0.18)", fg: "#fcd34d" },
+  "대구": { bg: "rgba(59,130,246,0.20)", fg: "#93c5fd" }
+};
+
+let recState = {
+  loaded: false,
+  loading: false,
+  error: null,
+  updatedAt: "",
+  items: [],
+  filter: "전체",
+  q: ""
+};
+
+async function loadRecommendations() {
+  if (recState.loading) return;
+  recState.loading = true;
+  renderRecTab();
+  try {
+    const res = await fetch(`${REC_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    recState.items = Array.isArray(data.items) ? data.items : [];
+    recState.updatedAt = data.updated_at || "";
+    recState.error = null;
+  } catch (e) {
+    recState.error = "추천 목록을 불러오지 못했어요.";
+  }
+  recState.loading = false;
+  recState.loaded = true;
+  renderRecTab();
+}
+
+function isRecAdded(item) {
+  return state.campaigns.some(c => c.url && item.url && c.url === item.url);
+}
+
+function renderRecTab() {
+  const updatedEl = document.getElementById("recUpdated");
+  if (updatedEl) {
+    updatedEl.textContent = `마지막 업데이트: ${recState.updatedAt || "-"}`;
+  }
+  const box = document.getElementById("recList");
+  if (!box) return;
+
+  if (recState.loading && !recState.loaded) {
+    box.innerHTML = `<div class="card empty-note" style="text-align:center; padding:24px;">추천 공고를 불러오는 중이에요…</div>`;
+    return;
+  }
+  if (recState.error) {
+    box.innerHTML = `<div class="card empty-note" style="text-align:center; padding:24px;">${recState.error}<br>새로고침을 눌러 다시 시도해 주세요.</div>`;
+    return;
+  }
+
+  const q = recState.q.trim().toLowerCase();
+  const items = recState.items.filter(it => {
+    if (recState.filter !== "전체" && it.category !== recState.filter) return false;
+    if (q) {
+      const hay = `${it.title || ""} ${it.site || ""} ${it.reward || ""} ${it.category || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (items.length === 0) {
+    box.innerHTML = `<div class="card empty-note" style="text-align:center; padding:24px;">조건에 맞는 추천 공고가 없어요.</div>`;
+    return;
+  }
+
+  const groups = ["배송형", "동탄", "구미", "대구"];
+  let html = "";
+  groups.forEach(g => {
+    const gItems = items.filter(it => it.category === g);
+    if (gItems.length === 0) return;
+    html += `<div class="group-head"><span>${escapeHtml(g)}</span><span class="group-count">${gItems.length}</span></div>`;
+    gItems.forEach(it => { html += renderRecCard(it); });
+  });
+  box.innerHTML = html;
+}
+
+function renderRecCard(it) {
+  const color = REC_CAT_COLORS[it.category] || { bg: "var(--surface-3)", fg: "var(--text-muted)" };
+  const added = isRecAdded(it);
+  const deadline = it.deadline || "미정";
+  const d = it.deadline ? diffDays(it.deadline) : null;
+  const dLabel = (d === null) ? "" : d === 0 ? "오늘 마감" : d > 0 ? `D-${d}` : "마감";
+  const announce = it.announce ? fmtShortDate(it.announce) : "-";
+  return `
+    <div class="rec-card" data-rec-id="${escapeHtml(it.id)}">
+      <div class="badges-row">
+        <span class="badge badge-site">${escapeHtml(it.site)}</span>
+        <span class="badge badge-cat" style="background:${color.bg}; color:${color.fg};">${escapeHtml(it.category)}</span>
+        <span class="badge badge-type">${escapeHtml(it.type)}</span>
+      </div>
+      <div class="rec-title">${escapeHtml(it.title)}</div>
+      <div class="rec-meta">
+        <div><span class="k">제공</span><span class="v">${escapeHtml(it.reward || "-")}</span></div>
+        <div><span class="k">마감</span><span class="v">${escapeHtml(deadline)}</span> ${dLabel ? `<span class="chip-dday ${d !== null && d <= 2 ? "red" : ""}">${dLabel}</span>` : ""}</div>
+        <div><span class="k">발표</span><span class="v">${escapeHtml(announce)}</span></div>
+        ${it.memo ? `<div><span class="k">메모</span><span class="v">${escapeHtml(it.memo)}</span></div>` : ""}
+      </div>
+      <div class="rec-actions">
+        <a class="btn-apply" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">신청하러 가기 ↗</a>
+        <button class="btn-add ${added ? "done" : ""}" data-add-rec="${escapeHtml(it.id)}" ${added ? "disabled" : ""}>${added ? "✓ 추가됨" : "+ 내 목록에 추가"}</button>
+      </div>
+    </div>
+  `;
+}
+
+function addRecToMyList(id) {
+  const item = recState.items.find(it => it.id === id);
+  if (!item) return;
+  if (isRecAdded(item)) { showToast("이미 내 목록에 있어요"); return; }
+
+  if (!state.sites.some(s => s.name === item.site)) {
+    let origin = "";
+    try { origin = new URL(item.url).origin; } catch (e) { origin = ""; }
+    state.sites.push({
+      name: item.site,
+      url: origin,
+      login: "미확인",
+      type: item.type,
+      joined: false,
+      memo: "추천 공고에서 추가됨"
+    });
+  }
+
+  state.campaigns.unshift({
+    id: `r_${item.id}_${Date.now()}`,
+    site: item.site,
+    type: item.type,
+    title: item.title,
+    status: "발표대기",
+    announce: item.announce || "",
+    visit: "",
+    deadline: item.deadline || "",
+    url: item.url,
+    memo: [item.reward, item.memo].filter(Boolean).join("\n"),
+    checks: [false, false, false, false, false]
+  });
+  saveState();
+  renderAll();
+  showToast("내 목록에 추가됐어요!");
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
 function renderAll() {
   renderHeader();
   populateSiteSelects();
   renderKPIAndUpcoming();
   if (currentTab === "list") renderListTab();
   else if (currentTab === "calendar") renderCalendarTab();
+  else if (currentTab === "rec") renderRecTab();
   else renderSitesTab();
 }
 
@@ -1096,7 +1350,9 @@ document.querySelectorAll(".seg-btn").forEach(btn => {
     currentTab = btn.dataset.tab;
     document.getElementById("tabList").style.display = currentTab === "list" ? "block" : "none";
     document.getElementById("tabCalendar").style.display = currentTab === "calendar" ? "block" : "none";
+    document.getElementById("tabRec").style.display = currentTab === "rec" ? "block" : "none";
     document.getElementById("tabSites").style.display = currentTab === "sites" ? "block" : "none";
+    if (currentTab === "rec" && !recState.loaded) loadRecommendations();
     renderAll();
   });
 });
@@ -1228,7 +1484,34 @@ document.getElementById("resetBtn").addEventListener("click", () => {
   }
 });
 
+document.getElementById("recChips").addEventListener("click", e => {
+  const chip = e.target.closest("[data-rec-cat]");
+  if (!chip) return;
+  recState.filter = chip.dataset.recCat;
+  document.querySelectorAll("[data-rec-cat]").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  renderRecTab();
+});
+
+document.getElementById("recSearch").addEventListener("input", e => {
+  recState.q = e.target.value;
+  renderRecTab();
+});
+
+document.getElementById("recReloadBtn").addEventListener("click", () => {
+  recState.loaded = false;
+  loadRecommendations();
+});
+
+document.getElementById("recList").addEventListener("click", e => {
+  const addBtn = e.target.closest("[data-add-rec]");
+  if (addBtn) {
+    addRecToMyList(addBtn.dataset.addRec);
+  }
+});
+
 renderAll();
+loadRecommendations();
 </script>
 </body>
 </html>
