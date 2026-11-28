@@ -1,0 +1,666 @@
+{
+ "updated_at": "2026-11-28 13:37",
+ "sources": [
+  "38커뮤니케이션(38.co.kr)",
+  "아이피오스탁(ipostock.co.kr)"
+ ],
+ "items": [
+  {
+   "id": "2343",
+   "name": "엔키화이트햇",
+   "market": "코스닥",
+   "code": "0091L0",
+   "demand_start": "2026-11-20",
+   "demand_end": "2026-11-26",
+   "sub_start": "2026-12-01",
+   "sub_end": "2026-12-02",
+   "refund": "2026-12-04",
+   "listing": "2026-12-11",
+   "band": [
+    13000,
+    16500
+   ],
+   "price": null,
+   "brokers": [
+    "신영증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2343",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2354",
+   "name": "우리투자스팩1호",
+   "market": "코스닥",
+   "code": "0227D0",
+   "demand_start": "2026-11-25",
+   "demand_end": "2026-11-26",
+   "sub_start": "2026-12-02",
+   "sub_end": "2026-12-03",
+   "refund": "2026-12-07",
+   "listing": "2026-12-14",
+   "band": [
+    2000,
+    2000
+   ],
+   "price": null,
+   "brokers": [
+    "우리투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2354",
+   "is_spac": true,
+   "status": "청약예정"
+  },
+  {
+   "id": "2351",
+   "name": "이노보테라퓨틱스",
+   "market": "코스닥",
+   "code": "464570",
+   "demand_start": "2026-11-26",
+   "demand_end": "2026-12-02",
+   "sub_start": "2026-12-07",
+   "sub_end": "2026-12-08",
+   "refund": "2026-12-10",
+   "listing": "2026-12-16",
+   "band": [
+    20000,
+    24000
+   ],
+   "price": null,
+   "brokers": [
+    "한국투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2351",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2359",
+   "name": "마더스제약",
+   "market": "코스닥",
+   "code": "363170",
+   "demand_start": "2026-11-27",
+   "demand_end": "2026-12-03",
+   "sub_start": "2026-12-08",
+   "sub_end": "2026-12-09",
+   "refund": "2026-12-11",
+   "listing": null,
+   "band": [
+    11000,
+    14500
+   ],
+   "price": null,
+   "brokers": [
+    "KB증권",
+    "NH투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2359",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2353",
+   "name": "인터엑스",
+   "market": "코스닥",
+   "code": "480200",
+   "demand_start": "2026-11-30",
+   "demand_end": "2026-12-04",
+   "sub_start": "2026-12-09",
+   "sub_end": "2026-12-10",
+   "refund": "2026-12-14",
+   "listing": null,
+   "band": [
+    10000,
+    13000
+   ],
+   "price": null,
+   "brokers": [
+    "한국투자증권",
+    "BNK투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2353",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2358",
+   "name": "다비오",
+   "market": "코스닥",
+   "code": "0012G0",
+   "demand_start": "2026-11-30",
+   "demand_end": "2026-12-04",
+   "sub_start": "2026-12-09",
+   "sub_end": "2026-12-10",
+   "refund": "2026-12-14",
+   "listing": null,
+   "band": [
+    12300,
+    16600
+   ],
+   "price": null,
+   "brokers": [
+    "대신증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2358",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2356",
+   "name": "데스틴파워",
+   "market": "코스닥",
+   "code": "273940",
+   "demand_start": "2026-12-02",
+   "demand_end": "2026-12-08",
+   "sub_start": "2026-12-11",
+   "sub_end": "2026-12-14",
+   "refund": "2026-12-16",
+   "listing": null,
+   "band": [
+    8000,
+    11000
+   ],
+   "price": null,
+   "brokers": [
+    "한국투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2356",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2341",
+   "name": "제논",
+   "market": "코스닥",
+   "code": "0158J0",
+   "demand_start": "2026-12-03",
+   "demand_end": "2026-12-09",
+   "sub_start": "2026-12-14",
+   "sub_end": "2026-12-15",
+   "refund": "2026-12-17",
+   "listing": null,
+   "band": [
+    9700,
+    12200
+   ],
+   "price": null,
+   "brokers": [
+    "삼성증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2341",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2355",
+   "name": "KTE",
+   "market": "코스닥",
+   "code": "103060",
+   "demand_start": "2026-12-02",
+   "demand_end": "2026-12-08",
+   "sub_start": "2026-12-14",
+   "sub_end": "2026-12-15",
+   "refund": "2026-12-17",
+   "listing": null,
+   "band": [
+    19000,
+    23000
+   ],
+   "price": null,
+   "brokers": [
+    "NH투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2355",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2360",
+   "name": "태석광학",
+   "market": "코스닥",
+   "code": "0221D0",
+   "demand_start": "2026-12-03",
+   "demand_end": "2026-12-09",
+   "sub_start": "2026-12-14",
+   "sub_end": "2026-12-15",
+   "refund": "2026-12-17",
+   "listing": null,
+   "band": [
+    17500,
+    20200
+   ],
+   "price": null,
+   "brokers": [
+    "신한투자증권",
+    "대신증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2360",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2362",
+   "name": "엠디에스코리아",
+   "market": "코스닥",
+   "code": "0159M0",
+   "demand_start": "2026-12-03",
+   "demand_end": "2026-12-09",
+   "sub_start": "2026-12-14",
+   "sub_end": "2026-12-15",
+   "refund": "2026-12-17",
+   "listing": null,
+   "band": [
+    9500,
+    11500
+   ],
+   "price": null,
+   "brokers": [
+    "미래에셋증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2362",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2361",
+   "name": "이나인페이",
+   "market": "코스닥",
+   "code": "0013H0",
+   "demand_start": "2026-12-07",
+   "demand_end": "2026-12-11",
+   "sub_start": "2026-12-16",
+   "sub_end": "2026-12-17",
+   "refund": "2026-12-21",
+   "listing": null,
+   "band": [
+    7500,
+    10500
+   ],
+   "price": null,
+   "brokers": [
+    "한국투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2361",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2363",
+   "name": "피지티",
+   "market": "코스닥",
+   "code": "483490",
+   "demand_start": "2026-12-08",
+   "demand_end": "2026-12-14",
+   "sub_start": "2026-12-17",
+   "sub_end": "2026-12-18",
+   "refund": "2026-12-22",
+   "listing": null,
+   "band": [
+    18000,
+    20000
+   ],
+   "price": null,
+   "brokers": [
+    "한국투자증권",
+    "유안타증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2363",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2364",
+   "name": "범한메카텍(구.두산메카텍)",
+   "market": "코스닥",
+   "code": "370850",
+   "demand_start": "2026-12-08",
+   "demand_end": "2026-12-14",
+   "sub_start": "2026-12-17",
+   "sub_end": "2026-12-18",
+   "refund": "2026-12-22",
+   "listing": null,
+   "band": [
+    22800,
+    28000
+   ],
+   "price": null,
+   "brokers": [
+    "NH투자증권",
+    "유진투자증권",
+    "BNK투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2364",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2348",
+   "name": "씨아이에스케미칼",
+   "market": "코스닥",
+   "code": "459650",
+   "demand_start": "2027-01-11",
+   "demand_end": "2027-01-15",
+   "sub_start": "2027-01-21",
+   "sub_end": "2027-01-22",
+   "refund": "2027-01-26",
+   "listing": null,
+   "band": [
+    5000,
+    6000
+   ],
+   "price": null,
+   "brokers": [
+    "KB증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2348",
+   "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2352",
+   "name": "유캐스트",
+   "market": "코스닥",
+   "code": "0175C0",
+   "demand_start": "2026-11-09",
+   "demand_end": "2026-11-13",
+   "sub_start": "2026-11-18",
+   "sub_end": "2026-11-19",
+   "refund": "2026-11-23",
+   "listing": "2026-11-30",
+   "band": [
+    19000,
+    23000
+   ],
+   "price": 19000,
+   "brokers": [
+    "유진투자증권",
+    "신영증권"
+   ],
+   "sub_competition": "0.49:1",
+   "inst_competition": "173.42:1",
+   "lockup": "0.57%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2352",
+   "is_spac": false,
+   "status": "상장대기"
+  },
+  {
+   "id": "2357",
+   "name": "신영스팩12호",
+   "market": "코스닥",
+   "code": "0231Y0",
+   "demand_start": "2026-11-19",
+   "demand_end": "2026-11-20",
+   "sub_start": "2026-11-24",
+   "sub_end": "2026-11-25",
+   "refund": "2026-11-27",
+   "listing": "2026-12-03",
+   "band": [
+    2000,
+    2000
+   ],
+   "price": 2000,
+   "brokers": [
+    "신영증권"
+   ],
+   "sub_competition": "253:1",
+   "inst_competition": "1275.80:1",
+   "lockup": "0.00%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2357",
+   "is_spac": true,
+   "status": "상장대기"
+  },
+  {
+   "id": "2325",
+   "name": "바로팜",
+   "market": "코스닥",
+   "code": "952366",
+   "demand_start": "2026-10-22",
+   "demand_end": "2026-10-28",
+   "sub_start": "2026-11-02",
+   "sub_end": "2026-11-03",
+   "refund": "2026-11-05",
+   "listing": "2026-11-11",
+   "band": [
+    16400,
+    20200
+   ],
+   "price": 16400,
+   "brokers": [
+    "미래에셋증권"
+   ],
+   "sub_competition": "19.27:1",
+   "inst_competition": "152.36:1",
+   "lockup": "0.03%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2325",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2339",
+   "name": "동원파츠",
+   "market": "코스닥",
+   "code": "0162D0",
+   "demand_start": "2026-10-22",
+   "demand_end": "2026-10-28",
+   "sub_start": "2026-11-02",
+   "sub_end": "2026-11-03",
+   "refund": "2026-11-05",
+   "listing": "2026-11-10",
+   "band": [
+    23000,
+    26500
+   ],
+   "price": 26500,
+   "brokers": [
+    "삼성증권"
+   ],
+   "sub_competition": "1219.37:1",
+   "inst_competition": "840.86:1",
+   "lockup": "16.61%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2339",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2336",
+   "name": "넥스아이",
+   "market": "코스닥",
+   "code": "493410",
+   "demand_start": "2026-10-22",
+   "demand_end": "2026-10-28",
+   "sub_start": "2026-11-03",
+   "sub_end": "2026-11-04",
+   "refund": "2026-11-06",
+   "listing": "2026-11-12",
+   "band": [
+    10500,
+    13000
+   ],
+   "price": 8000,
+   "brokers": [
+    "한국투자증권"
+   ],
+   "sub_competition": "13.26:1",
+   "inst_competition": "66.58:1",
+   "lockup": "0.06%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2336",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2342",
+   "name": "영광와이케이엠씨",
+   "market": "코스닥",
+   "code": "345290",
+   "demand_start": "2026-10-27",
+   "demand_end": "2026-11-02",
+   "sub_start": "2026-11-04",
+   "sub_end": "2026-11-05",
+   "refund": "2026-11-09",
+   "listing": "2026-11-16",
+   "band": [
+    9400,
+    11000
+   ],
+   "price": 11000,
+   "brokers": [
+    "대신증권"
+   ],
+   "sub_competition": "1342.66:1",
+   "inst_competition": "1163.35:1",
+   "lockup": "7.21%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2342",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2338",
+   "name": "옵토닉스",
+   "market": "코스닥",
+   "code": "493260",
+   "demand_start": "2026-10-21",
+   "demand_end": "2026-10-27",
+   "sub_start": "2026-11-05",
+   "sub_end": "2026-11-06",
+   "refund": "2026-11-10",
+   "listing": "2026-11-17",
+   "band": [
+    10000,
+    12000
+   ],
+   "price": 12000,
+   "brokers": [
+    "한국투자증권"
+   ],
+   "sub_competition": "1343.32:1",
+   "inst_competition": "1201.81:1",
+   "lockup": "5.62%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2338",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2331",
+   "name": "에이엘로봇",
+   "market": "코스닥",
+   "code": "471800",
+   "demand_start": "2026-10-28",
+   "demand_end": "2026-11-03",
+   "sub_start": "2026-11-06",
+   "sub_end": "2026-11-09",
+   "refund": "2026-11-11",
+   "listing": "2026-11-18",
+   "band": [
+    15700,
+    17600
+   ],
+   "price": 17600,
+   "brokers": [
+    "대신증권"
+   ],
+   "sub_competition": "834.73:1",
+   "inst_competition": "871.74:1",
+   "lockup": "1.13%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2331",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2334",
+   "name": "하나에어로다이내믹스",
+   "market": "코스닥",
+   "code": "271160",
+   "demand_start": "2026-11-02",
+   "demand_end": "2026-11-06",
+   "sub_start": "2026-11-10",
+   "sub_end": "2026-11-11",
+   "refund": "2026-11-13",
+   "listing": "2026-11-20",
+   "band": [
+    4700,
+    5700
+   ],
+   "price": 5700,
+   "brokers": [
+    "IBK투자증권"
+   ],
+   "sub_competition": "1851.14:1",
+   "inst_competition": "1051.38:1",
+   "lockup": "4.16%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2334",
+   "is_spac": false,
+   "status": "상장완료"
+  },
+  {
+   "id": "2321",
+   "name": "엠비디",
+   "market": "코스닥",
+   "code": "498150",
+   "demand_start": "2026-11-02",
+   "demand_end": "2026-11-06",
+   "sub_start": "2026-11-12",
+   "sub_end": "2026-11-13",
+   "refund": "2026-11-17",
+   "listing": "2026-11-24",
+   "band": [
+    9600,
+    11700
+   ],
+   "price": 7000,
+   "brokers": [
+    "하나증권"
+   ],
+   "sub_competition": "172:1",
+   "inst_competition": "187.10:1",
+   "lockup": "0.00%",
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2321",
+   "is_spac": false,
+   "status": "상장완료"
+  }
+ ]
+}
