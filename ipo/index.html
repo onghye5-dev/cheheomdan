@@ -647,14 +647,15 @@
     }
 
     var priceHTML = "";
+    var fixedBand = item.band && item.band.length === 2 && item.band[0] === item.band[1];
     if (item.price) {
       priceHTML = '<span class="price-strong">확정 ' + num(item.price) + "원</span>";
-      if (item.band && item.band.length === 2) {
+      if (item.band && item.band.length === 2 && !fixedBand) {
         priceHTML += '<span class="price-weak">희망 ' + num(item.band[0]) + "~" + num(item.band[1]) + "원</span>";
       }
     } else if (item.band && item.band.length === 2) {
-      priceHTML = '<span class="price-strong">희망 ' + num(item.band[0]) + "~" + num(item.band[1]) + "원</span>" +
-        '<span class="price-weak">확정 전</span>';
+      priceHTML = '<span class="price-strong">' + (fixedBand ? "공모가 " + num(item.band[0]) + "원 고정" : "희망 " + num(item.band[0]) + "~" + num(item.band[1]) + "원") + "</span>" +
+        (fixedBand ? "" : '<span class="price-weak">확정 전</span>');
     } else {
       priceHTML = '<span class="price-weak">공모가 미정</span>';
     }
@@ -832,7 +833,11 @@
       html += '<div class="empty-note">이 날은 공모주 일정이 없어요.</div>';
     } else {
       evs.forEach(function (e) {
-        var price = e.item.price ? num(e.item.price) + "원" : (e.item.band ? num(e.item.band[0]) + "~" + num(e.item.band[1]) + "원" : "미정");
+        var price = e.item.price
+          ? num(e.item.price) + "원"
+          : (e.item.band
+            ? (e.item.band[0] === e.item.band[1] ? num(e.item.band[0]) + "원 고정" : num(e.item.band[0]) + "~" + num(e.item.band[1]) + "원")
+            : "미정");
         var meta = [];
         meta.push("청약 " + fmtRange(e.item.sub_start, e.item.sub_end));
         if (e.item.refund) meta.push("환불 " + fmtMD(e.item.refund));
