@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <title>전국 수유실 지도 · 기저귀 교환</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BC%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root{
@@ -708,7 +709,9 @@
       preferCanvas: false,
       worldCopyJump: true,
       minZoom: 6,
-      maxZoom: 19
+      maxZoom: 19,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5
     }).setView([36.3, 127.8], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -760,10 +763,17 @@
     renderMarkers(rooms);
     updateCounts();
 
-    var isMobile = window.innerWidth < 640;
-    map.fitBounds([[33.1, 125.0], [38.6, 131.6]], {
-      paddingTopLeft: isMobile ? [10, 240] : [40, 240],
-      paddingBottomRight: isMobile ? [10, 20] : [40, 20]
+    // 상단 패널에 가리지 않도록 실제 패널 높이만큼 여백을 두고 전국이 한눈에 들어오게 맞춘다
+    requestAnimationFrame(function () {
+      map.invalidateSize();
+      var panel = document.querySelector('.top-inner');
+      var padTop = (panel ? panel.getBoundingClientRect().bottom : 210) + 8;
+      var wide = window.innerWidth >= 640;
+      map.fitBounds([[33.05, 124.7], [38.65, 131.7]], {
+        paddingTopLeft: [wide ? 30 : 8, padTop],
+        paddingBottomRight: [wide ? 30 : 8, 14],
+        animate: false
+      });
     });
   }
 
