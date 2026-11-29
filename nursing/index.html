@@ -817,7 +817,7 @@
       var padTop = (panel ? panel.getBoundingClientRect().bottom : 210) + 8;
       var wide = window.innerWidth >= 640;
       // 모바일 세로 화면에서는 동해 바다·일본까지 담으면 나라가 작아 보여, 본토 폭에 맞춰 크게 보여준다
-      var box = wide ? [[33.05, 124.7], [38.65, 131.7]] : [[33.15, 124.85], [38.55, 129.8]];
+      var box = [[33.15, 124.85], [38.55, 129.8]];
       map.fitBounds(box, {
         paddingTopLeft: [wide ? 30 : 6, padTop],
         paddingBottomRight: [wide ? 30 : 6, wide ? 14 : 56],
