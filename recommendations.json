@@ -1,32 +1,8 @@
 {
- "updated_at": "2026-11-29 09:58",
+ "updated_at": "2026-11-29 17:57",
  "items": [
   {
    "id": "rec_1",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[똑똑한부엉이] 인기 어린이도서 대여",
-   "deadline": "2026-11-30",
-   "announce": "",
-   "reward": "레뷰 포인트 · 신청 47/모집 15",
-   "url": "https://www.revu.net/campaign/1443510",
-   "memo": "순수 무료 제공"
-  },
-  {
-   "id": "rec_2",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[키즈텐] 키즈 샴푸",
-   "deadline": "2026-11-30",
-   "announce": "",
-   "reward": "샴푸 1박스 · 신청 71/모집 10",
-   "url": "https://www.revu.net/campaign/1443654",
-   "memo": "순수 무료 제공"
-  },
-  {
-   "id": "rec_3",
    "category": "배송형",
    "type": "배송형",
    "site": "레뷰",
@@ -38,19 +14,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_4",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[키즈텐] 키즈 바디워시",
-   "deadline": "2026-11-30",
-   "announce": "",
-   "reward": "바디워시 1박스 · 신청 92/모집 10",
-   "url": "https://www.revu.net/campaign/1443675",
-   "memo": "순수 무료 제공"
-  },
-  {
-   "id": "rec_5",
+   "id": "rec_2",
    "category": "배송형",
    "type": "배송형",
    "site": "레뷰",
@@ -62,7 +26,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_6",
+   "id": "rec_3",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -74,7 +38,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_7",
+   "id": "rec_4",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -86,7 +50,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_8",
+   "id": "rec_5",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -98,7 +62,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_9",
+   "id": "rec_6",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -110,7 +74,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_10",
+   "id": "rec_7",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -122,7 +86,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_11",
+   "id": "rec_8",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -134,7 +98,7 @@
    "memo": "순수 무료 제공 · 구글리뷰 채널"
   },
   {
-   "id": "rec_12",
+   "id": "rec_9",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -146,7 +110,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_13",
+   "id": "rec_10",
    "category": "배송형",
    "type": "배송형",
    "site": "레뷰",
@@ -158,7 +122,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_14",
+   "id": "rec_11",
    "category": "배송형",
    "type": "배송형",
    "site": "레뷰",
@@ -170,7 +134,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_15",
+   "id": "rec_12",
    "category": "배송형",
    "type": "배송형",
    "site": "스토리앤",
@@ -182,7 +146,7 @@
    "memo": "쇼핑몰 체험권으로 상품 선택(무료)"
   },
   {
-   "id": "rec_16",
+   "id": "rec_13",
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
@@ -194,7 +158,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_17",
+   "id": "rec_14",
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
@@ -206,7 +170,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_18",
+   "id": "rec_15",
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
@@ -218,7 +182,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_19",
+   "id": "rec_16",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -230,7 +194,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_20",
+   "id": "rec_17",
    "category": "배송형",
    "type": "배송형",
    "site": "택배의여왕",
@@ -242,7 +206,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_21",
+   "id": "rec_18",
    "category": "배송형",
    "type": "배송형",
    "site": "데일리뷰",
@@ -254,7 +218,7 @@
    "memo": "쇼핑몰 체험권으로 상품 선택(무료)"
   },
   {
-   "id": "rec_22",
+   "id": "rec_19",
    "category": "배송형",
    "type": "배송형",
    "site": "데일리뷰",
@@ -266,7 +230,7 @@
    "memo": "쇼핑몰 체험권으로 상품 선택(무료)"
   },
   {
-   "id": "rec_23",
+   "id": "rec_20",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -278,7 +242,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_24",
+   "id": "rec_21",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -290,7 +254,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_25",
+   "id": "rec_22",
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
@@ -302,19 +266,19 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_26",
+   "id": "rec_23",
    "category": "배송형",
    "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[유아] 낱말 한글카드 SET",
+   "site": "체리뷰",
+   "title": "[맥녹] 유아비누",
    "deadline": "2026-12-02",
-   "announce": "",
-   "reward": "낱말 한글카드 210장, 바구니 · 신청 143/모집 10",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/259959?search_keyword2=&search_type2=&search_category2=&search_area2=",
-   "memo": "순수 무료 제공"
+   "announce": "2026-12-03",
+   "reward": "맥녹 유아비누 + 5,000P · 신청 -/모집 -",
+   "url": "https://cherivu.co.kr/campaigns/1628",
+   "memo": "순수 무료 제공 + 체리뷰 포인트"
   },
   {
-   "id": "rec_27",
+   "id": "rec_24",
    "category": "배송형",
    "type": "배송형",
    "site": "택배의여왕",
@@ -326,7 +290,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_28",
+   "id": "rec_25",
    "category": "배송형",
    "type": "배송형",
    "site": "투잡커넥트",
@@ -338,7 +302,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_29",
+   "id": "rec_26",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -350,7 +314,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_30",
+   "id": "rec_27",
    "category": "배송형",
    "type": "배송형",
    "site": "놀러와체험단",
@@ -362,7 +326,7 @@
    "memo": "쇼핑몰 체험권으로 상품 선택(무료)"
   },
   {
-   "id": "rec_31",
+   "id": "rec_28",
    "category": "배송형",
    "type": "배송형",
    "site": "똑똑리워드",
@@ -374,7 +338,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_32",
+   "id": "rec_29",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -386,7 +350,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_33",
+   "id": "rec_30",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -398,7 +362,19 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_34",
+   "id": "rec_31",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "택배의여왕",
+   "title": "[릴스][비타민마을] 알파CD 효소워터 보리차맛",
+   "deadline": "2026-12-03",
+   "announce": "2026-12-04",
+   "reward": "알파CD 효소워터 보리차맛 1박스 · 신청 11/모집 100",
+   "url": "https://tqueens.net/taste/1672072",
+   "memo": "순수 무료 제공"
+  },
+  {
+   "id": "rec_32",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -410,7 +386,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_35",
+   "id": "rec_33",
    "category": "배송형",
    "type": "배송형",
    "site": "체험뷰",
@@ -422,7 +398,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_36",
+   "id": "rec_34",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -434,7 +410,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_37",
+   "id": "rec_35",
    "category": "배송형",
    "type": "배송형",
    "site": "구구다스",
@@ -446,19 +422,19 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_38",
+   "id": "rec_36",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
-   "title": "[블로그] 빨대젖병 & 빨대세척솔",
+   "title": "[블로그] 코웨이 가습 필터!",
    "deadline": "2026-12-06",
    "announce": "2026-12-07",
-   "reward": "빨대젖병 1개 + 빨대세척솔 1개 · 신청 87/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=323885&rp_apply_refresh=20260814_pc_apply_return2",
+   "reward": "[캠페인 안내 참고] 코웨이 가습 필터 * 1개 · 신청 3/모집 10",
+   "url": "https://www.reviewplace.co.kr/pr/?id=324031&rp_apply_refresh=20260814_pc_apply_return2",
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
   },
   {
-   "id": "rec_39",
+   "id": "rec_37",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -470,7 +446,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_40",
+   "id": "rec_38",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -482,7 +458,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_41",
+   "id": "rec_39",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -494,7 +470,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_42",
+   "id": "rec_40",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -506,7 +482,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_43",
+   "id": "rec_41",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -518,7 +494,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_44",
+   "id": "rec_42",
    "category": "배송형",
    "type": "배송형",
    "site": "택배의여왕",
@@ -530,7 +506,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_45",
+   "id": "rec_43",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -542,7 +518,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_46",
+   "id": "rec_44",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -554,7 +530,7 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_47",
+   "id": "rec_45",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -566,7 +542,19 @@
    "memo": "순수 무료 제공"
   },
   {
-   "id": "rec_48",
+   "id": "rec_46",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "포포몬",
+   "title": "[생활]휘게",
+   "deadline": "2026-12-06",
+   "announce": "",
+   "reward": "3만원 상당의 휘게 초강력 공기청정기 · 신청 1/모집 5",
+   "url": "https://popomon.com/next/campaign/354318",
+   "memo": "순수 무료 제공"
+  },
+  {
+   "id": "rec_47",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -576,6 +564,18 @@
    "reward": "임산부용 가슴크림 1개 + 고농축 오일 1개 · 신청 32/모집 20",
    "url": "https://www.reviewplace.co.kr/pr/?id=323955&rp_apply_refresh=20260814_pc_apply_return2",
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 별도 지급"
+  },
+  {
+   "id": "rec_48",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "체리뷰",
+   "title": "[기프트인포] 물티슈",
+   "deadline": "2026-12-07",
+   "announce": "2026-12-08",
+   "reward": "무광 화이트 물티슈 + 5,000P · 신청 -/모집 -",
+   "url": "https://cherivu.co.kr/campaigns/1022",
+   "memo": "순수 무료 제공 + 체리뷰 포인트"
   },
   {
    "id": "rec_49",
@@ -618,24 +618,24 @@
    "category": "동탄",
    "type": "방문형",
    "site": "강남맛집",
-   "title": "[경기 화성]이립래쉬",
-   "deadline": "2026-11-30",
-   "announce": "2026-12-01",
-   "reward": "속눈썹 연장 체험권 · 신청 3/모집 10",
-   "url": "https://xn--939au0g4vj8sq.net/cp/?id=2368598",
-   "memo": "무료 식사·서비스 제공(방문형)"
-  },
-  {
-   "id": "rec_53",
-   "category": "동탄",
-   "type": "방문형",
-   "site": "강남맛집",
    "title": "[경기 화성] 동탄혼술바 잔담",
    "deadline": "2026-11-30",
    "announce": "",
    "reward": "5만원 체험권 · 신청 2/모집 10",
    "url": "https://xn--939au0g4vj8sq.net/cp/?id=2368712",
    "memo": "무료 식사·서비스 제공(방문형)"
+  },
+  {
+   "id": "rec_53",
+   "category": "동탄",
+   "type": "방문형",
+   "site": "디너의여왕",
+   "title": "[경기 화성][릴스] 물들임",
+   "deadline": "2026-11-30",
+   "announce": "2026-12-01",
+   "reward": "[두피케어 포함] (레이어드컷 or 테슬컷) · 신청 0/모집 1",
+   "url": "https://dinnerqueen.net/taste/1662796",
+   "memo": "무료 체험 제공(방문형)"
   },
   {
    "id": "rec_54",
@@ -653,28 +653,16 @@
    "id": "rec_55",
    "category": "동탄",
    "type": "방문형",
-   "site": "아싸뷰",
-   "title": "[경기 화성시] 리포윅스 슈가링왁싱 동탄점",
-   "deadline": "2026-11-30",
-   "announce": "2026-11-30",
-   "reward": "[70,000원 상당] 브라질리언 왁싱 및 케어 · 신청 8/모집 10",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1735109969",
-   "memo": "무료 체험 제공(방문형)"
-  },
-  {
-   "id": "rec_56",
-   "category": "동탄",
-   "type": "방문형",
    "site": "디너의여왕",
-   "title": "[경기 화성] 리프바레",
-   "deadline": "2026-12-02",
-   "announce": "2026-12-03",
-   "reward": "★10:1 그룹레슨 or 상담 진행 후 리뷰어와 맞는 체험권 · 신청 1/모집 10",
-   "url": "https://dinnerqueen.net/taste/1670971",
+   "title": "[경기 화성][클립] 바른아기반찬",
+   "deadline": "2026-12-01",
+   "announce": "2026-12-02",
+   "reward": "이유식 (국 1개 리조또 같은 이유식이 7팩) · 신청 0/모집 1",
+   "url": "https://dinnerqueen.net/taste/1668302",
    "memo": "무료 식사·서비스 제공(방문형)"
   },
   {
-   "id": "rec_57",
+   "id": "rec_56",
    "category": "동탄",
    "type": "방문형",
    "site": "똑똑리워드",
@@ -686,7 +674,7 @@
    "memo": "무료 체험 제공(방문형)"
   },
   {
-   "id": "rec_58",
+   "id": "rec_57",
    "category": "동탄",
    "type": "방문형",
    "site": "포포몬",
@@ -698,7 +686,7 @@
    "memo": "무료 체험 제공(방문형)"
   },
   {
-   "id": "rec_59",
+   "id": "rec_58",
    "category": "동탄",
    "type": "방문형",
    "site": "포포몬",
@@ -710,7 +698,7 @@
    "memo": "무료 체험 제공(방문형)"
   },
   {
-   "id": "rec_60",
+   "id": "rec_59",
    "category": "동탄",
    "type": "방문형",
    "site": "가보자체험단",
@@ -719,6 +707,18 @@
    "announce": "2026-12-04",
    "reward": "5만원 식사권 [식사권 내 츠쿠네 포함 꼬치류 2만원 필수](2인기준) · 신청 1/모집 10",
    "url": "https://xn--o39a04kpnjo4k9hgflp.com/cmp/?id=383230",
+   "memo": "무료 식사·서비스 제공(방문형)"
+  },
+  {
+   "id": "rec_60",
+   "category": "동탄",
+   "type": "방문형",
+   "site": "체리뷰",
+   "title": "[경기/화성시] 하삼동커피 동탄호수공원점",
+   "deadline": "2026-12-10",
+   "announce": "2026-12-11",
+   "reward": "3만원 이용 · 신청 -/모집 -",
+   "url": "https://cherivu.co.kr/campaigns/1497",
    "memo": "무료 식사·서비스 제공(방문형)"
   },
   {
@@ -773,18 +773,6 @@
    "id": "rec_65",
    "category": "구미",
    "type": "방문형",
-   "site": "아싸뷰",
-   "title": "[경북 구미시] 달구지 막창(구미)",
-   "deadline": "2026-11-30",
-   "announce": "2026-11-30",
-   "reward": "[40,000원 상당] 식사권 · 신청 6/모집 10",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1795392406796",
-   "memo": "무료 식사·서비스 제공(방문형)"
-  },
-  {
-   "id": "rec_66",
-   "category": "구미",
-   "type": "방문형",
    "site": "가보자체험단",
    "title": "[경북 구미] 와비사비 옥계점",
    "deadline": "2026-12-01",
@@ -794,7 +782,7 @@
    "memo": "무료 식사·서비스 제공(방문형)"
   },
   {
-   "id": "rec_67",
+   "id": "rec_66",
    "category": "구미",
    "type": "방문형",
    "site": "디너의여왕",
@@ -803,6 +791,18 @@
    "announce": "2026-12-03",
    "reward": "3만원 식사권 · 신청 0/모집 3",
    "url": "https://dinnerqueen.net/taste/1671380",
+   "memo": "무료 식사·서비스 제공(방문형)"
+  },
+  {
+   "id": "rec_67",
+   "category": "구미",
+   "type": "방문형",
+   "site": "디너의여왕",
+   "title": "[경북 구미][릴스] 만재네 옥계점",
+   "deadline": "2026-12-02",
+   "announce": "2026-12-03",
+   "reward": "4만원 자유 식사권 · 신청 0/모집 1",
+   "url": "https://dinnerqueen.net/taste/1670995",
    "memo": "무료 식사·서비스 제공(방문형)"
   },
   {
@@ -911,7 +911,7 @@
    "announce": "",
    "reward": "3만원 상당의 자유이용권 · 신청 0/모집 15",
    "url": "https://popomon.com/next/campaign/350589",
-   "memo": "무료 체험 제공(방문형)"
+   "memo": "무료 식사·서비스 제공(방문형)"
   },
   {
    "id": "rec_77",
