@@ -101,7 +101,8 @@
   .sheet-close{width:30px;height:30px;border-radius:50%;background:#f2f6f5;color:#697874;font-size:16px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .back-btn{display:none;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--teal);flex-shrink:0;padding:4px 2px}
-  .chev{width:auto;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;gap:3px}
+  .chev{width:auto;min-width:0;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;gap:3px;
+    white-space:nowrap;flex-shrink:0;overflow:visible}
   .sheet.detail .chev{display:none}
   .sheet.detail .back-btn{display:flex}
   .sheet.detail .sheet-title{font-size:14px}
@@ -337,6 +338,11 @@
   }
 
   /* ── 분류 ── */
+  function fmtHours(h) {
+    if (/^\d+\s*시간$/.test(h)) return '하루 ' + h.replace(/\s+/g, '');
+    if (h === '정시') return '정해진 시간에 개방(상세 정보 없음)';
+    return h;
+  }
   function isDiaper(r) { return r.t === 'p' || r.kind === '3'; }
   function pinClass(r) { return r.t === 'p' ? 'diaper' : (r.kind === '3' ? 'fam' : 'mom'); }
   function typeLabel(r) {
@@ -489,7 +495,8 @@
     if (state.q) return '‘' + state.q + '’ 검색 결과';
     if (state.city) return state.city + ' ' + word;
     if (state.zone) return (ZONE_FULL[state.zone] || state.zone) + ' ' + word;
-    return '내 주변 ' + word;
+    if (state.nearby) return '내 주변 ' + word;
+    return '전국 ' + word;
   }
 
   function showList(list, title, opts) {
@@ -584,7 +591,7 @@
       html += '<div class="d-row"><div class="d-k">교환대</div><div class="d-v highlight">' +
         (r.d ? esc(r.d) + ' 안에 있어요' : '<span style="color:#93a29e">설치 위치 정보 없음</span>') + '</div></div>';
       html += '<div class="d-row"><div class="d-k">개방시간</div><div class="d-v">' +
-        (r.h ? esc(r.h) : '<span style="color:#93a29e">정보 없음</span>') + '</div></div>';
+        (r.h ? esc(fmtHours(r.h)) : '<span style="color:#93a29e">정보 없음</span>') + '</div></div>';
       html += '<div class="d-row"><div class="d-k">관리기관</div><div class="d-v">' +
         (r.org ? esc(r.org) : '<span style="color:#93a29e">정보 없음</span>') + '</div></div>';
     } else {
