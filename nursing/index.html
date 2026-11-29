@@ -139,7 +139,8 @@
   .d-k{flex:0 0 44px;color:var(--dim);font-size:12px;font-weight:700;padding-top:2px}
   .d-v{flex:1;min-width:0;color:#25322f;word-break:keep-all;overflow-wrap:anywhere}
   .d-v.highlight{background:#fff8e6;border-radius:6px;padding:4px 6px;margin:-4px -6px}
-  .copy{font-size:11px;font-weight:700;color:var(--teal);border:1px solid #bfe2db;border-radius:6px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+  .addr-text{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  .copy{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:var(--teal);border:1px solid #bfe2db;border-radius:6px;padding:3px 8px;white-space:nowrap}
   .d-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
   .act{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;
     font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:#31433f}
@@ -403,8 +404,8 @@
     var isMobile = window.innerWidth < 640;
     var peekPad = sheet.classList.contains('peek') ? 96 : 40;
     map.fitBounds(b, {
-      paddingTopLeft: isMobile ? [26, 220] : [40, 250],
-      paddingBottomRight: isMobile ? [26, peekPad] : [40, peekPad],
+      paddingTopLeft: isMobile ? [34, 220] : [40, 250],
+      paddingBottomRight: isMobile ? [34, peekPad] : [40, peekPad],
       maxZoom: list.length === 1 ? 16 : 13,
       animate: animate !== false
     });
@@ -563,8 +564,8 @@
       '<span class="tag">' + CAT_EMOJI[r.cat] + ' ' + CAT_LABEL[r.cat] + '</span>' +
       (dist != null ? '<span class="tag">📍 ' + fmtDist(dist) + '</span>' : '') +
       '</div>';
-    html += '<div class="d-row"><div class="d-k">주소</div><div class="d-v">' + esc(r.addr) +
-      '<button class="copy" id="copyAddr">복사</button></div></div>';
+    html += '<div class="d-row"><div class="d-k">주소</div><div class="d-v"><div class="addr-text">' + esc(r.addr) +
+      '</div><button class="copy" id="copyAddr">주소 복사</button></div></div>';
     html += '<div class="d-row"><div class="d-k">위치</div><div class="d-v' + (r.loc ? ' highlight' : '') + '">' +
       (r.loc ? esc(r.loc) : '<span style="color:#93a29e">상세위치 정보 없음</span>') + '</div></div>';
     html += '<div class="d-row"><div class="d-k">전화</div><div class="d-v">' +
