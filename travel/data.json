@@ -288,7 +288,7 @@
     }
   ],
   "titleTemplates": [
-    { "id": "story", "label": "경험·후기형", "pattern": "{dest} {cat} 3곳 비교하고 골랐어요 | {price}부터, 솔직 후기" },
+    { "id": "story", "label": "경험·후기형", "pattern": "{dest} {cat} 3곳 비교하고 골랐어요 | {price} 기준, 솔직 후기" },
     { "id": "criteria", "label": "실패 안 하는 선택 기준형", "pattern": "{dest} {cat} 고르는 기준 3가지 | 이 3개만 보세요" },
     { "id": "deal", "label": "최신 특가·예약 팁형", "pattern": "2026년 12월 {dest} {cat} 특가 뜨는 날 | 예약 전에 이것부터" }
   ]
