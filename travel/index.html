@@ -600,17 +600,17 @@
     var price = "";
     var d = dest();
     if(d){
-      var pool = (d.myrealtrip&&d.myrealtrip.products)||[];
-      var target = (d.klook&&d.klook.products)||[];
-      var all = pool.concat(target);
-      var hit = all.filter(function(p){ return p.cat===cat; })[0];
-      if(hit) price = hit.price;
+      if(cat === "숙소" && d.yeogi && d.yeogi.hotels && d.yeogi.hotels.length){
+        price = d.yeogi.hotels[0].price;
+      } else {
+        var all = ((d.myrealtrip&&d.myrealtrip.products)||[]).concat((d.klook&&d.klook.products)||[]);
+        var hit = all.filter(function(p){ return p.cat===cat; })[0];
+        if(hit) price = hit.price;
+      }
     }
-    var suffix = kw && kw!==name+" "+cat ? "("+kw+")" : "("+cat+")";
     return t.pattern
       .replace("{dest}", name)
       .replace("{cat}", cat)
-      .replace("{suffix}", suffix)
       .replace("{price}", price || "특가");
   }
 
