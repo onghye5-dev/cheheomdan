@@ -165,6 +165,7 @@
   .mclose{width:100%;height:44px;border-radius:12px;background:#f2f6f5;font-weight:700;font-size:14px;margin-top:14px}
 
   /* 토스트 */
+  body[data-sheet] .toast{bottom:calc(var(--safe-b) + 96px)}
   .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 26px);transform:translate(-50%,20px);z-index:1300;
     background:rgba(20,32,30,.92);color:#fff;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;
     opacity:0;pointer-events:none;transition:all .25s;max-width:86vw;text-align:center}
@@ -482,6 +483,7 @@
 
   function showList(list, title, opts) {
     opts = opts || {};
+    var wasExpanded = sheet.classList.contains('open') && !sheet.classList.contains('peek');
     sheet.classList.remove('detail');
     sheetTitle.innerHTML = esc(title || listTitle(list)) + '<span>' + list.length.toLocaleString() + '곳</span>';
     currentList = list;
@@ -494,7 +496,7 @@
       return;
     }
     appendListItems(list);
-    openSheet(opts.peek !== false);
+    openSheet(opts.peek !== false && !wasExpanded);
   }
 
   function appendListItems(list) {
@@ -715,6 +717,11 @@
       btn.textContent = '📍 내 주변'; btn.disabled = false; btn.classList.add('on');
       userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       state.nearby = true; state.radius = 0; state.sortDist = true;
+      if (state.zone || state.city) {
+        state.zone = ''; state.city = '';
+        document.getElementById('zoneSel').value = '';
+        fillCities('');
+      }
       if (userMarker) map.removeLayer(userMarker);
       userMarker = L.marker([userPos.lat, userPos.lng], {
         icon: L.divIcon({
