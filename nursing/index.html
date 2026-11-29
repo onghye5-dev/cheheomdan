@@ -339,7 +339,7 @@
 
   /* ── 분류 ── */
   function fmtHours(h) {
-    if (/^\d+\s*시간$/.test(h)) return '하루 ' + h.replace(/\s+/g, '');
+    if (/^\s*\d+\s*시간\s*$/.test(h)) return '하루 ' + h.replace(/[^0-9]/g, '') + '시간';
     if (h === '정시') return '정해진 시간에 개방(상세 정보 없음)';
     return h;
   }
