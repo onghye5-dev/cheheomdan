@@ -118,7 +118,7 @@
   .chip .x{font-size:11px;opacity:.6}
   .kw{display:flex;align-items:center;justify-content:space-between;gap:8px;
     border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fbfcff;margin-bottom:7px}
-  .kw .k{font-size:13px;font-weight:700;letter-spacing:-.2px;word-break:break-all}
+  .kw .k{font-size:13px;font-weight:700;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:break-word}
   .kw .act{display:flex;gap:6px;flex-shrink:0}
 
   /* input */
@@ -160,7 +160,7 @@
   .cl.on .cbd{background:var(--teal);border-color:var(--teal)}
   .cl.on .ctitle{color:var(--dim);text-decoration:line-through}
   .cl .cmain{flex:1;min-width:0}
-  .cl .ctitle{font-size:12.5px;font-weight:800;line-height:1.35;word-break:break-all}
+  .cl .ctitle{font-size:12.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
   .cl .cmeta{font-size:10px;color:var(--dim);margin-top:3px}
   .cl .cact{display:flex;gap:5px;margin-top:6px}
   .cl .del{color:#c2394f}
@@ -431,7 +431,7 @@
       inner = '<div class="empty">STEP 2에서 여행지를 먼저 선택해 주세요</div>';
     } else {
       inner += '<div class="btn-row">'+
-        '<button class="btn primary" data-mt-search>마이리얼트립 검색 열기</button>'+
+        '<button class="btn primary" data-mt-search>마이리얼트립 열기</button>'+
         '<button class="btn ghost" data-flag-link="s3" data-href="'+esc((d&&d.myrealtrip&&d.myrealtrip.cityUrl)||mtSearchUrl(name))+'">도시·상품 페이지</button>'+
         '</div>';
       if(d && d.myrealtrip && d.myrealtrip.products.length){
