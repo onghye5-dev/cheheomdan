@@ -132,9 +132,10 @@
     var b = L.latLngBounds([list[0].lat, list[0].lng], [list[0].lat, list[0].lng]);
     for (var i = 1; i < list.length; i++) b.extend([list[i].lat, list[i].lng]);
     var isMobile = window.innerWidth < 640;
+    var peekPad = sheet.classList.contains('peek') ? 96 : 40;
     map.fitBounds(b, {
-      paddingTopLeft: isMobile ? [26, 250] : [40, 250],
-      paddingBottomRight: isMobile ? [26, 40] : [40, 40],
+      paddingTopLeft: isMobile ? [26, 220] : [40, 250],
+      paddingBottomRight: isMobile ? [26, peekPad] : [40, peekPad],
       maxZoom: list.length === 1 ? 16 : 13,
       animate: animate !== false
     });
@@ -184,9 +185,19 @@
   }
 
   /* ── 시트 ── */
-  function openSheet() { sheet.classList.add('open'); }
+  function openSheet(peek) {
+    sheet.classList.add('open');
+    if (peek && window.innerWidth < 640) sheet.classList.add('peek'); else sheet.classList.remove('peek');
+    var chev = document.getElementById('sheetChevron');
+    if (chev) chev.textContent = sheet.classList.contains('peek') ? '⌃' : '⌄';
+  }
+  function expandSheet() {
+    sheet.classList.remove('peek');
+    var chev = document.getElementById('sheetChevron');
+    if (chev) chev.textContent = '⌄';
+  }
   function closeSheet() {
-    sheet.classList.remove('open', 'detail');
+    sheet.classList.remove('open', 'detail', 'peek');
     if (selectedId != null) { selectedId = null; renderMarkers(filtered()); }
   }
 
@@ -198,7 +209,8 @@
     return '전국 수유실';
   }
 
-  function showList(list, title) {
+  function showList(list, title, opts) {
+    opts = opts || {};
     sheet.classList.remove('detail');
     sheetTitle.innerHTML = esc(title || listTitle(list)) + '<span>' + list.length.toLocaleString() + '곳</span>';
     currentList = list;
@@ -207,11 +219,11 @@
     sheetBody.innerHTML = '';
     if (!list.length) {
       sheetBody.innerHTML = '<div class="empty"><b>조건에 맞는 수유실이 없어요</b>다른 동네 이름이나 시설 종류로 찾아보세요.<br>예: 동탄, 화성, 휴게소, 백화점</div>';
-      openSheet();
+      openSheet(false);
       return;
     }
     appendListItems(list);
-    openSheet();
+    openSheet(opts.peek !== false);
   }
 
   function appendListItems(list) {
@@ -308,7 +320,7 @@
         ta.remove();
       }
     };
-    openSheet();
+    openSheet(false);
     sheetBody.scrollTop = 0;
     map.panInside([r.lat, r.lng], {
       paddingTopLeft: [30, 260],
@@ -391,6 +403,15 @@
     });
 
     $('sheetClose').onclick = closeSheet;
+    $('sheetChevron').onclick = function () {
+      if (sheet.classList.contains('peek')) expandSheet();
+      else openSheet(true);
+    };
+    document.querySelector('.sheet-head').addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      if (sheet.classList.contains('detail')) return;
+      if (sheet.classList.contains('peek')) expandSheet(); else if (sheet.classList.contains('open')) openSheet(true);
+    });
     backBtn.onclick = function () {
       selectedId = null;
       renderMarkers(filtered());
@@ -451,7 +472,9 @@
       preferCanvas: false,
       worldCopyJump: true,
       minZoom: 6,
-      maxZoom: 19
+      maxZoom: 19,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5
     }).setView([36.3, 127.8], 7);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -501,12 +524,22 @@
     initMap();
     bindEvents();
     renderMarkers(rooms);
-    updateCounts(rooms);
+    updateCounts();
 
-    var isMobile = window.innerWidth < 640;
-    map.fitBounds([[33.1, 125.0], [38.6, 131.6]], {
-      paddingTopLeft: isMobile ? [10, 240] : [40, 240],
-      paddingBottomRight: isMobile ? [10, 20] : [40, 20]
+    // 상단 패널에 가리지 않도록 실제 패널 높이만큼 여백을 두고 전국이 한눈에 들어오게 맞춘다
+    requestAnimationFrame(function () {
+      map.invalidateSize();
+      var panel = document.querySelector('.top-inner');
+      var padTop = (panel ? panel.getBoundingClientRect().bottom : 210) + 8;
+      var wide = window.innerWidth >= 640;
+      // 모바일 세로 화면에서는 동해 바다·일본까지 담으면 나라가 작아 보여, 본토 폭에 맞춰 크게 보여준다
+      var box = wide ? [[33.05, 124.7], [38.65, 131.7]] : [[33.15, 124.85], [38.55, 129.8]];
+      map.fitBounds(box, {
+        paddingTopLeft: [wide ? 30 : 6, padTop],
+        paddingBottomRight: [wide ? 30 : 6, wide ? 14 : 56],
+        maxZoom: wide ? 8 : 7.5,
+        animate: false
+      });
     });
   }
 
