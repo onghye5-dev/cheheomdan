@@ -596,9 +596,12 @@
     openSheet(false);
     sheetBody.scrollTop = 0;
     var sheetH = sheet.getBoundingClientRect().height || Math.min(window.innerHeight * 0.6, 520);
+    var padTop = (document.querySelector('.top-inner').getBoundingClientRect().bottom || 210) + 16;
+    // 시트를 뺀 나머지가 너무 좁으면 핀이 보이지 않으므로 지도에 최소 110px은 남긴다
+    var padBottom = Math.min(sheetH + 16, Math.max(40, window.innerHeight - padTop - 110));
     map.panInside([r.lat, r.lng], {
-      paddingTopLeft: [24, (document.querySelector('.top-inner').getBoundingClientRect().bottom || 210) + 20],
-      paddingBottomRight: [24, sheetH + 18]
+      paddingTopLeft: [20, padTop],
+      paddingBottomRight: [20, padBottom]
     });
     if (map.getZoom() < 14) map.setView([r.lat, r.lng], 15, { animate: true });
   }
