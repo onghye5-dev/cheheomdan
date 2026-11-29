@@ -30,7 +30,8 @@
   .leaflet-container{font-family:inherit}
   .leaflet-control-attribution{font-size:9.5px;background:rgba(255,255,255,.82);padding:0 4px}
   .leaflet-control-attribution a{color:#4a7d76}
-  .leaflet-bottom.leaflet-right{margin-bottom:calc(var(--safe-b) + 10px)}
+  .leaflet-bottom.leaflet-right{margin-bottom:calc(var(--safe-b) + 10px);transition:margin-bottom .2s}
+  body[data-sheet="peek"] .leaflet-bottom.leaflet-right{margin-bottom:calc(var(--safe-b) + 86px)}
   .leaflet-control-zoom a{color:#14201e}
 
   /* ── 상단 패널 ── */
@@ -72,7 +73,8 @@
   .locate:active{background:var(--teal-dark);transform:scale(.98)}
   .locate.on{background:#fff;color:var(--teal);border:1px solid var(--teal);box-shadow:none}
 
-  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%);mask-image:linear-gradient(to right,#000 90%,transparent 100%)}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;height:31px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
     font-size:12.5px;font-weight:600;color:#465954;display:flex;align-items:center;gap:4px;white-space:nowrap}
@@ -454,16 +456,19 @@
   function openSheet(peek) {
     sheet.classList.add('open');
     if (peek && window.innerWidth < 640) sheet.classList.add('peek'); else sheet.classList.remove('peek');
+    document.body.dataset.sheet = sheet.classList.contains('peek') ? 'peek' : 'full';
     var chev = document.getElementById('sheetChevron');
     if (chev) chev.innerHTML = sheet.classList.contains('peek') ? '목록 ⌃' : '접기 ⌄';
   }
   function expandSheet() {
     sheet.classList.remove('peek');
+    document.body.dataset.sheet = 'full';
     var chev = document.getElementById('sheetChevron');
     if (chev) chev.innerHTML = '접기 ⌄';
   }
   function closeSheet() {
     sheet.classList.remove('open', 'detail', 'peek');
+    document.body.dataset.sheet = '';
     if (selectedId != null) { selectedId = null; renderMarkers(filtered()); }
   }
 
