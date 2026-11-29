@@ -96,6 +96,8 @@
   .sheet-close{width:30px;height:30px;border-radius:50%;background:#f2f6f5;color:#697874;font-size:16px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .back-btn{display:none;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--teal);flex-shrink:0;padding:4px 2px}
+  .chev{width:auto;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;gap:3px}
+  .sheet.detail .chev{display:none}
   .sheet.detail .back-btn{display:flex}
   .sheet.detail .sheet-title{font-size:14px}
   .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px 14px;flex:1}
@@ -233,7 +235,7 @@
   <div class="sheet-head">
     <button class="back-btn" id="backBtn">‹ 목록</button>
     <div class="sheet-title" id="sheetTitle">수유실 목록</div>
-    <button class="sheet-close" id="sheetChevron" aria-label="목록 펼치기">⌃</button>
+    <button class="sheet-close chev" id="sheetChevron" aria-label="목록 펼치기">목록 ⌃</button>
     <button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
   </div>
   <div class="radius" id="radius" style="display:none"></div>
@@ -452,12 +454,12 @@
     sheet.classList.add('open');
     if (peek && window.innerWidth < 640) sheet.classList.add('peek'); else sheet.classList.remove('peek');
     var chev = document.getElementById('sheetChevron');
-    if (chev) chev.textContent = sheet.classList.contains('peek') ? '⌃' : '⌄';
+    if (chev) chev.innerHTML = sheet.classList.contains('peek') ? '목록 ⌃' : '접기 ⌄';
   }
   function expandSheet() {
     sheet.classList.remove('peek');
     var chev = document.getElementById('sheetChevron');
-    if (chev) chev.textContent = '⌄';
+    if (chev) chev.innerHTML = '접기 ⌄';
   }
   function closeSheet() {
     sheet.classList.remove('open', 'detail', 'peek');
@@ -585,9 +587,10 @@
     };
     openSheet(false);
     sheetBody.scrollTop = 0;
+    var sheetH = sheet.getBoundingClientRect().height || Math.min(window.innerHeight * 0.6, 520);
     map.panInside([r.lat, r.lng], {
-      paddingTopLeft: [30, 260],
-      paddingBottomRight: [30, Math.min(window.innerHeight * 0.5, 380)]
+      paddingTopLeft: [24, (document.querySelector('.top-inner').getBoundingClientRect().bottom || 210) + 20],
+      paddingBottomRight: [24, sheetH + 18]
     });
     if (map.getZoom() < 14) map.setView([r.lat, r.lng], 15, { animate: true });
   }
