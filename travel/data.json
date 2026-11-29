@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "collected": "2026-11-29",
+    "collectedAt": "2026-11-29 (Asia/Seoul)",
+    "timezone": "Asia/Seoul",
+    "sources": [
+      "마이리얼트립 투어·티켓 (myrealtrip.com/main/experiences) — 특가 프로모션 13건, 여행지 도시 페이지·검색 결과 상품 가격/평점/리뷰수",
+      "클룩 (klook.com/ko) — 오사카 액티비티·티켓 판매가, 후쿠오카 상품 판매가",
+      "여기어때 (yeogi.com) — 오사카·제주 숙소 객실 최저가(세금·봉사료 포함 표기 기준)",
+      "네이버 자동완성(연관검색어) API — 여행지 9곳 및 '여행지+아기' 조합",
+      "네이버 블로그 검색 상위 글 — '오사카 호텔 추천', '후쿠오카 아기랑 숙소'",
+      "블랙키위(blackkiwi.net) 키워드 분석 — '오사카 호텔' 월간 검색량·발행량·포화지수"
+    ],
+    "priceNote": "가격은 2026-11-29 조회 시점의 표시가이며 날짜·객실·인원·재고에 따라 달라집니다. 결제 전 해당 링크에서 최종 금액을 확인하세요.",
+    "toolNote": "이 도구는 여행 블로그 글감을 '직접 확인하며' 고르는 실행 도구입니다. 수집 데이터는 출발점이고, 최종 확인은 각 단계의 링크에서 합니다."
+  },
+  "platforms": {
+    "yeogi": { "name": "여기어때", "color": "#f4557c", "home": "https://www.yeogi.com/" },
+    "myrealtrip": { "name": "마이리얼트립", "color": "#00b2b2", "home": "https://www.myrealtrip.com/main/experiences", "deal": "https://www.myrealtrip.com/main/experiences" },
+    "klook": { "name": "클룩", "color": "#ff5b00", "home": "https://www.klook.com/ko/", "deal": "https://www.klook.com/ko/" }
+  },
+  "promos": [
+    { "src": "마이리얼트립", "title": "일본 투어·티켓 최대 50% 할인", "period": "12.1 ~ 12.7", "dest": "오사카" },
+    { "src": "마이리얼트립", "title": "블랙프라이데이 투어·티켓 최대 50%", "period": "11.09 ~ 12.06", "dest": "도쿄" },
+    { "src": "마이리얼트립", "title": "나트랑 필수 투어 선착순 반값LIVE", "period": "알림신청 · 프로모션 종료 1일 남음", "dest": "나트랑" },
+    { "src": "마이리얼트립", "title": "다낭 투어 선착순 50%", "period": "알림신청 · 프로모션 종료 1일 남음", "dest": "다낭" },
+    { "src": "마이리얼트립", "title": "방콕 3대장 투어 선착순 반값LIVE", "period": "알림신청 · 프로모션 종료 1일 남음", "dest": "방콕" },
+    { "src": "마이리얼트립", "title": "일본 버스투어 1+1 LIVE", "period": "알림신청 · 프로모션 종료 1일 남음", "dest": "오사카" },
+    { "src": "마이리얼트립", "title": "유후인·사파리 투어 50% LIVE", "period": "12/2(수) 19:30 오픈", "dest": "후쿠오카" },
+    { "src": "마이리얼트립", "title": "후지산·가마쿠라투어 선착순 50%", "period": "12/2(수) 20:30 오픈", "dest": "도쿄" },
+    { "src": "마이리얼트립", "title": "세부 타임세일 최대 50%", "period": "프로모션 종료 1일 남음", "dest": "" },
+    { "src": "클룩", "title": "스페셜 특가 · 간사이 조이 패스 18,800원 (50% 할인)", "period": "오사카 페이지 특가 표시", "dest": "오사카" },
+    { "src": "클룩", "title": "스페셜 특가 · 교토&나라 당일 투어 60,200원 (40,100원 할인)", "period": "오사카 페이지 특가 표시", "dest": "오사카" },
+    { "src": "여기어때", "title": "제주신화월드 랜딩관 TIME SALE 138,600원~", "period": "객실 최저가 표시", "dest": "제주" }
+  ],
+  "blackkey": {
+    "urlTemplate": "https://blackkiwi.net/service/keyword-analysis?keyword={q}&platform=naver",
+    "home": "https://blackkiwi.net/",
+    "limitNote": "비회원은 1분에 1회까지 조회됩니다(화면 안내 기준). 무료 회원 3회, 베이직 10회.",
+    "verified": {
+      "keyword": "오사카 호텔",
+      "monthlySearch": { "pc": 7240, "mobile": 18200, "total": 25400 },
+      "monthlyContents": { "blog": 37900, "cafe": 244000, "total": 282000 },
+      "saturation": "148.82% (매우 높음)",
+      "grade": "D",
+      "expectedMonth": "11월 예상 검색량 25,400",
+      "checked": "2026-11-29 21:5x"
+    }
+  },
+  "destinations": [
+    {
+      "id": "osaka",
+      "name": "오사카",
+      "emoji": "🎡",
+      "region": "일본",
+      "summary": "USJ·교토 근교·먹방. 투어·티켓 상품이 가장 많고 특가 경쟁도 치열한 시장",
+      "naverRelated": ["오사카 날씨", "오사카 항공권", "오사카 가볼만한곳", "오사카 여행", "오사카 유니버셜", "오사카 맛집", "오사카 쇼핑", "오사카 도톤보리", "오사카성"],
+      "naverBaby": ["오사카 아기용품", "오사카 아기랑", "오사카 아기옷", "오사카 아기랑 숙소", "오사카 아기옷 쇼핑", "오사카 아기 쇼핑", "오사카 아기랑 호텔"],
+      "naverMemo": "네이버 통합검색 '오사카 여행'의 '함께 찾는 정보': 가볼만한곳 · 즐길거리 · 맛집 · 호텔 · 여행가이드 · 언제갈까 · 추천코스 (2026-11-29 확인)",
+      "blogMemo": "'오사카 호텔 추천' 상위 글: 대부분 1~5일 전 최신 글. 개인 여행 블로그의 '12월 평일 vs 토요일 가격 비교표', '대욕장·위치 기준' 비교 글이 강세(우구리·우미관·비줠 등). 가격 비교표+솔직 후기 구성이 상위에 오래 남는 형태.",
+      "myrealtrip": {
+        "cityUrl": "https://experiences.myrealtrip.com/cities/Osaka",
+        "products": [
+          { "cat": "티켓", "title": "[1일권] 오사카 유니버설 스튜디오 재팬 입장권", "price": "76,600원", "meta": "4.8 (8,574) · 즉시확정", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "티켓", "title": "[시간선택가능] USJ 익스프레스 패스 4 (닌텐도 에어리어 포함)", "price": "168,720원", "meta": "4.7 (1,577) · 즉시확정", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "티켓", "title": "오사카 주유패스 1일권 / 2일권 (디지털권)", "price": "28,183원", "meta": "4.8 (13,851) · 즉시확정", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "투어", "title": "[여행 한 그릇] 사진 촬영 포함 교토 버스 투어 (아라시야마·금각사·후시미·청수사)", "price": "39,000원 (20% 할인)", "meta": "4.9 (3,065) · 최저가보장 · 무료취소", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "투어", "title": "[인디고트래블] 오사카 교토 일일 버스투어", "price": "58,800원", "meta": "5.0 (4,500) · 우수판매자", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "투어", "title": "[매일출발] 오사카 출발 교토 1일 버스투어 (라쿠투어·한국인가이드)", "price": "46,900원", "meta": "4.9 (1,305) · 우수판매자", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "티켓", "title": "[오사카] 진짜 스모 선수와 대결하는 스모 체험 + 라이브 시연", "price": "62,580원 (6% 할인)", "meta": "4.9 (658) · 즉시확정", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "티켓", "title": "[오사카] 치이카와 베이커리 입장권 + 1,000엔 상품권", "price": "13,558원", "meta": "즉시확정 · 신규", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "투어", "title": "오사카 톤보리 리버 크루즈 티켓", "price": "4,390원", "meta": "4.7 (150) · 즉시확정", "url": "https://experiences.myrealtrip.com/cities/Osaka" },
+          { "cat": "티켓", "title": "[E티켓] 오사카 소라니와 온천 입장권", "price": "10,815원", "meta": "4.5 (63)", "url": "https://experiences.myrealtrip.com/cities/Osaka" }
+        ]
+      },
+      "klook": {
+        "url": "https://www.klook.com/ko/destination/c29-osaka/1-things-to-do/",
+        "products": [
+          { "cat": "티켓", "title": "유니버설 스튜디오 재팬 스튜디오 패스", "price": "₩70,300", "meta": "4.8 (91.6K) · 6M+ 선택 · 오늘부터 이용" },
+          { "cat": "티켓", "title": "유니버설 스튜디오 재팬 익스프레스 패스", "price": "₩81,900", "meta": "4.7 (53.9K) · 3M+ 선택" },
+          { "cat": "티켓", "title": "오사카 주유패스", "price": "₩28,200", "meta": "4.7 (22.3K) · 정가 ₩29,300" },
+          { "cat": "티켓", "title": "간사이 조이 패스", "price": "₩18,800", "meta": "4.7 (2.2K) · ₩18,800 할인(50%)" },
+          { "cat": "투어", "title": "[교토&나라 당일 투어] 아라시야마 토롯코 & 나라공원 & 후시미 이나리 (오사카 출발)", "price": "₩60,200", "meta": "4.9 (12.4K) · ₩40,100 할인" },
+          { "cat": "투어", "title": "[한국어 가이드] 매일출발 오사카 출발 교토 일일 버스투어 (라쿠투어)", "price": "₩39,900", "meta": "4.9 (2.6K) · 30K+ 선택" },
+          { "cat": "티켓", "title": "오사카성 입장권", "price": "₩2,500", "meta": "4.7 (12.6K) · 즉시확정" },
+          { "cat": "티켓", "title": "오사카 가이유칸 수족관 입장권", "price": "₩5,800", "meta": "4.8 (14.9K) · 600K+ 선택" },
+          { "cat": "티켓", "title": "오사카 스모 관람: 라이브 쇼 & 관객 챌린지", "price": "₩41,800", "meta": "5.0 (1.2K) · 내일부터 이용" },
+          { "cat": "투어", "title": "[일본 온천여행] 아리마온천 오사카·나라·고베 버스투어 (와쿠와쿠)", "price": "₩48,500", "meta": "4.9 (326) · 7K+ 선택" }
+        ]
+      },
+      "yeogi": {
+        "url": "https://www.yeogi.com/",
+        "searchNote": "여기어때 해외 숙소는 '해외여행' 탭에서 도시명으로 검색합니다(아래는 오늘 확인한 오사카 숙소 상세 페이지).",
+        "hotels": [
+          { "name": "호텔 몬토레 오사카", "price": "126,266원~", "meta": "8.2 (5,136리뷰) · 우메다", "url": "https://www.yeogi.com/overseas-accommodations/32562" },
+          { "name": "오사카 에어터미널 호텔", "price": "159,036원~", "meta": "7.9 (121리뷰) · 이타미공항 터미널", "url": "https://www.yeogi.com/overseas-accommodations/172254" },
+          { "name": "리버 호텔 오사카", "price": "385,778원~", "meta": "9.1 (22,069리뷰) · USJ 인접·천연온천", "url": "https://www.yeogi.com/overseas-accommodations/14630" },
+          { "name": "오사카 메리어트 미야코 호텔", "price": "515,953원~", "meta": "9.2 (2,977리뷰) · 아베노 하루카스", "url": "https://www.yeogi.com/overseas-accommodations/1198200" }
+        ]
+      }
+    },
+    {
+      "id": "tokyo",
+      "name": "도쿄",
+      "emoji": "🗼",
+      "region": "일본",
+      "summary": "후지산·가마쿠라 근교 버스투어가 주력. 12/2 20:30 선착순 50% 특가 예정",
+      "naverRelated": ["도쿄 날씨", "도쿄 항공권", "도쿄 가볼만한곳", "도쿄 여행", "도쿄 디즈니랜드", "도쿄 쇼핑", "도쿄 맛집"],
+      "naverBaby": [],
+      "naverMemo": "네이버 연관검색어(자동완성) 상위: 날씨·항공권·가볼만한곳·여행·디즈니랜드·쇼핑·맛집 — 여행 준비형 검색이 앞자리를 차지",
+      "blogMemo": "",
+      "myrealtrip": {
+        "cityUrl": "https://experiences.myrealtrip.com/cities/Tokyo",
+        "products": [
+          { "cat": "투어", "title": "도쿄 후지산 핵심코스 1일 버스투어 (한국어 가이드·센겐공원·가와구치호·오시노핫카이)", "price": "50,500원", "meta": "4.9 (4,123) · 인기 1위급", "url": "https://experiences.myrealtrip.com/cities/Tokyo" },
+          { "cat": "투어", "title": "[한국어 가이드/도쿄·신주쿠출발] 후지산 하이라이트 포토스팟 일일 버스투어 (1명도 출발)", "price": "53,738원", "meta": "4.9 (656)", "url": "https://experiences.myrealtrip.com/cities/Tokyo" },
+          { "cat": "투어", "title": "[전문 한국인 가이드+한국인 전용] 도쿄 후지산 1일 버스 투어 / DSLR 사진촬영 / WIFI", "price": "69,030원", "meta": "5.0 (621)", "url": "https://experiences.myrealtrip.com/cities/Tokyo" },
+          { "cat": "투어", "title": "[한국어 가이드] 후지산 인생샷 명소 일일 투어 (신쿠라야마+오시노+가와구치코)", "price": "38,900원", "meta": "4.9 (10) · 최저가 구간", "url": "https://experiences.myrealtrip.com/cities/Tokyo" },
+          { "cat": "투어", "title": "[프라이빗+스냅 촬영무료] 후지산 360도 한바퀴 투어", "price": "124,000원", "meta": "5.0 (72) · 프라이빗", "url": "https://experiences.myrealtrip.com/cities/Tokyo" }
+        ]
+      },
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "fukuoka",
+      "name": "후쿠오카",
+      "emoji": "⛩️",
+      "region": "일본",
+      "summary": "유후인·벳부 버스투어가 최대 시장. '아기랑 숙소' 검색이 실제로 돌고 있는 도시",
+      "naverRelated": ["후쿠오카 항공권", "후쿠오카 날씨", "후쿠오카 가볼만한곳", "후쿠오카 여행", "후쿠오카 숙소", "후쿠오카 맛집", "후쿠오카 쇼핑", "후쿠오카 배편", "후쿠오카 호텔"],
+      "naverBaby": ["후쿠오카 아기옷", "후쿠오카 아기랑 숙소", "후쿠오카 아기용품", "후쿠오카 아기랑", "후쿠오카 아기 쇼핑", "후쿠오카 아기띠", "후쿠오카 아기랑 일정", "후쿠오카 아기랑 갈만한곳"],
+      "naverMemo": "'후쿠오카 아기' 자동완성에 숙소·일정·갈만한곳까지 붙습니다. 아기 동반 검색 수요가 실제로 존재하는 도시",
+      "blogMemo": "'후쿠오카 아기랑 숙소' 상위 글: 2일 전 '5개월 아기랑 후쿠오카 3박4일 숙소 솔직 후기(9호텔 하카타·다다미)', 2일 전 '코코호텔 프리미어 하카타(아기침대 대여)', 5일 전 '에어비앤비 가성비(15개월)', 5일 전 '유아동반 호텔 TOP3', 2주 전 '숙소 고르는 기준 3가지'. 육아 개인 블로그가 계속 최신 글로 올라오는 중.",
+      "myrealtrip": {
+        "cityUrl": "https://experiences.myrealtrip.com/cities/Fukuoka",
+        "products": [
+          { "cat": "투어", "title": "[인디고트래블] 후쿠오카 유후인 벳부 히타 다자이후 버스투어", "price": "59,000원", "meta": "5.0 (7,684) · 리뷰 최다", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" },
+          { "cat": "투어", "title": "모찌특전·입장료포함 매일출발 후쿠오카버스투어 다자이후·유후인·벳푸 (라쿠투어)", "price": "52,900원", "meta": "4.9 (3,389)", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" },
+          { "cat": "투어", "title": "[초특가] 유후인·벳부·다자이후 1일 버스투어 입장료 포함 11가지 특전 (유투어버스)", "price": "48,290원", "meta": "4.7 (2,209) · 최저가 구간", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" },
+          { "cat": "투어", "title": "[유후인 온리] 후쿠오카 출발 유후인 1일 버스투어 자유여행", "price": "43,510원", "meta": "4.7 (71) · 유후인만", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" },
+          { "cat": "투어", "title": "[1명부터 매일출발] 후쿠오카 유유버스투어 (유후인 승하차 가능·히타·벳푸)", "price": "30,000원", "meta": "4.9 (42) · 최저가", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" },
+          { "cat": "투어", "title": "[노천탕] 유후인 쿠로카와 온천마을 후쿠오카 일일버스투어 (와쿠와쿠 2호선)", "price": "59,000원", "meta": "4.9 (137)", "url": "https://experiences.myrealtrip.com/cities/Fukuoka" }
+        ]
+      },
+      "klook": {
+        "url": "https://www.klook.com/ko/",
+        "products": [
+          { "cat": "티켓", "title": "후쿠오카 타워 입장권", "price": "₩7,500", "meta": "4.8 (1.9K) · 100K+ 선택 · 즉시확정" },
+          { "cat": "티켓", "title": "우미노나카미치 마린월드 입장권", "price": "₩20,100", "meta": "4.8 (1.4K) · 90K+ 선택" },
+          { "cat": "티켓", "title": "팀랩 포레스트 후쿠오카 티켓", "price": "₩19,400", "meta": "4.7 (2.0K) · 70K+ 선택" },
+          { "cat": "티켓", "title": "후쿠오카 보스 이조 테마파크 티켓", "price": "₩8,400", "meta": "4.7 (274) · 키즈 어트랙션" },
+          { "cat": "티켓", "title": "Sanrio characters Dream!ng Park", "price": "₩9,200", "meta": "4.4 (28) · 키즈 어트랙션" }
+        ]
+      },
+      "yeogi": null
+    },
+    {
+      "id": "nhatrang",
+      "name": "나트랑",
+      "emoji": "🏖️",
+      "region": "베트남",
+      "summary": "판랑 사막·호핑투어 중심. 11/26~11/30 빈원더스 15% 플래시세일 진행 중",
+      "naverRelated": ["나트랑 날씨", "나트랑 항공권", "나트랑 여행", "나트랑 리조트", "나트랑 사막투어", "나트랑 호핑투어", "나트랑 우기", "나트랑 호텔", "나트랑 야시장"],
+      "naverBaby": ["나트랑 아기랑", "나트랑 아기랑 숙소", "나트랑 아기랑 리조트", "나트랑 아기랑 마사지", "나트랑 아기랑 갈만한곳", "나트랑 아기랑 일정"],
+      "naverMemo": "통합검색 광고에 '나트랑투어 마이리얼트립 라이브 최대 50% 할인 12/7까지', '빈원더스 11.26~11.30 15% 플래시세일'이 걸려 있음 — 지금 특가가 실제로 도는 구간",
+      "blogMemo": "",
+      "myrealtrip": {
+        "cityUrl": "https://www.myrealtrip.com/search?q=%EB%82%98%ED%8A%B8%EB%9E%91&tab=tour",
+        "products": [
+          { "cat": "투어", "title": "[즉시확정/드론촬영+스냅사진 무료] 나트랑 판랑 사막 인생샷 투어 (한국인 상담)", "price": "18,000원", "meta": "실시간 인기 1위 · 최저가", "url": "https://www.myrealtrip.com/search?q=%EB%82%98%ED%8A%B8%EB%9E%91&tab=tour" },
+          { "cat": "투어", "title": "나트랑 반일투어 오전/오후 시내투어 (포나가르탑·담시장·롱손사)", "price": "23,000원", "meta": "4.6 (374)", "url": "https://www.myrealtrip.com/search?q=%EB%82%98%ED%8A%B8%EB%9E%91&tab=tour" },
+          { "cat": "티켓", "title": "나트랑 공항 픽업/샌딩", "price": "50,000원", "meta": "4.9 (438)", "url": "https://www.myrealtrip.com/search?q=%EB%82%98%ED%8A%B8%EB%9E%91&tab=tour" },
+          { "cat": "투어", "title": "나트랑 현지 투어 (4.7점·106리뷰 상품)", "price": "73,900원", "meta": "4.7 (106)", "url": "https://www.myrealtrip.com/search?q=%EB%82%98%ED%8A%B8%EB%9E%91&tab=tour" }
+        ]
+      },
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "danang",
+      "name": "다낭",
+      "emoji": "🌉",
+      "region": "베트남",
+      "summary": "바나힐 입장권·단독투어가 주력. 12월 인천-다낭 직항 최저 25만원대",
+      "naverRelated": ["베트남다낭", "다낭항공권", "다낭비행시간", "다낭자유여행", "다낭여행"],
+      "naverBaby": [],
+      "naverMemo": "네이버 항공 위젯(2026-11-29 조회): 12.13(일)~12.17(목) 인천-다낭 비엣젯 직항 257,776원~, 12.09~12.16 275,400원~",
+      "blogMemo": "",
+      "myrealtrip": {
+        "cityUrl": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour",
+        "products": [
+          { "cat": "티켓", "title": "다낭 바나힐 주간·야간 입장권 (QR·왕복 케이블카)", "price": "1만원대", "meta": "4.8 (2,419) · 최다 리뷰", "url": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour" },
+          { "cat": "투어", "title": "[올인원] 다낭 단독투어 — 바나힐+바구니배+호이안 야경투어", "price": "89,000원", "meta": "5.0 (55)", "url": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour" },
+          { "cat": "투어", "title": "[우리끼리] 다낭 바나힐 체크아웃 투어 (단독·12시간 차량·공항드랍)", "price": "69,000원", "meta": "4.8 (441)", "url": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour" },
+          { "cat": "투어", "title": "[단독차량] 다낭공항 픽업&샌딩 추가요금 없음", "price": "8,900원", "meta": "4.5 (265) · 최저가", "url": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour" },
+          { "cat": "티켓", "title": "다낭 공항 CIP 오키드 라운지 3시간 이용권", "price": "38,076원", "meta": "4.5 (490)", "url": "https://www.myrealtrip.com/search?q=%EB%8B%A4%EB%82%AD&tab=tour" }
+        ]
+      },
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "bangkok",
+      "name": "방콕",
+      "emoji": "🛺",
+      "region": "태국",
+      "summary": "왕궁·아유타야·쿠킹클래스. '방콕 3대장 투어 반값LIVE' 1일 남음",
+      "naverRelated": ["방콕 항공권", "방콕 날씨", "방콕 여행", "방콕 시간", "방콕 환율", "방콕 쇼핑"],
+      "naverBaby": [],
+      "naverMemo": "자동완성에 '방콕 시간·환율'이 붙음 — 여행 준비보다 시차·환전 실무 검색이 섞이는 시장",
+      "blogMemo": "",
+      "myrealtrip": {
+        "cityUrl": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour",
+        "products": [
+          { "cat": "투어", "title": "[특가][방콕출발] 니모섬 스노쿨링 (1일 정원제한·수중촬영)", "price": "36,900원", "meta": "한정 인원", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" },
+          { "cat": "투어", "title": "[단독투어] 방콕 왕궁·새벽사원·수상보트 탑승 (오전/오후)", "price": "32,000원", "meta": "4.8 (385)", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" },
+          { "cat": "투어", "title": "차오프라야 프린세스 선셋/디너 크루즈", "price": "25,000원", "meta": "4.4 (520)", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" },
+          { "cat": "투어", "title": "[특가][픽업/당일] 파타야 산호섬 반일투어 (오전/오후·드론촬영)", "price": "12,000원", "meta": "4.5 (728) · 최저가", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" },
+          { "cat": "투어", "title": "실롬 타이 쿠킹 스쿨", "price": "45,837원", "meta": "4.9 (779) · 클래스", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" },
+          { "cat": "투어", "title": "올인클루시브 왕궁·에메랄드 사원·새벽사원 반일 투어", "price": "38,887원", "meta": "입장료 포함", "url": "https://www.myrealtrip.com/search?q=%EB%B0%A9%EC%BD%95&tab=tour" }
+        ]
+      },
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "bali",
+      "name": "발리",
+      "emoji": "🌴",
+      "region": "인도네시아",
+      "summary": "이번 수집에서는 상품 데이터를 확인하지 못했습니다. 연관검색어만 수집",
+      "naverRelated": ["발리 여행", "발리 항공권", "발리 날씨", "발리 환율", "발리 비행시간", "발리 기념품", "발리 신혼여행"],
+      "naverBaby": [],
+      "naverMemo": "자동완성 상위에 '신혼여행'이 붙는 도시 — 아기 동반보다 허니문 서사가 강함",
+      "blogMemo": "",
+      "myrealtrip": null,
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "taipei",
+      "name": "타이베이",
+      "emoji": "🏙️",
+      "region": "대만",
+      "summary": "이번 수집에서는 상품 데이터를 확인하지 못했습니다. 연관검색어만 수집",
+      "naverRelated": ["타이베이 날씨", "타이베이 항공권", "타이베이 여행", "타이베이101", "타이베이 호텔", "타이베이 숙소", "타이베이 야시장", "타이베이 투어"],
+      "naverBaby": [],
+      "naverMemo": "호텔·숙소가 연관검색어에 나란히 붙음 — 숙소 비교 수요가 큰 도시",
+      "blogMemo": "",
+      "myrealtrip": null,
+      "klook": null,
+      "yeogi": null
+    },
+    {
+      "id": "jeju",
+      "name": "제주",
+      "emoji": "🍊",
+      "region": "국내",
+      "summary": "제주신화월드 TIME SALE 진행. '겨울 제주 아기랑' 검색이 실제로 있음",
+      "naverRelated": ["제주 날씨", "제주항공", "제주 항공권", "제주 가볼만한곳", "제주 렌트카", "제주 맛집", "제주도", "제주공항"],
+      "naverBaby": ["제주 아기랑 숙소", "제주 아기랑", "제주 아기랑 실내", "제주 아기랑 식당", "제주 아기랑 카페", "겨울 제주 아기랑", "제주 아기 스냅"],
+      "naverMemo": "'겨울 제주 아기랑'이 자동완성에 있음 — 12월 시즌 키워드로 바로 쓸 수 있음",
+      "blogMemo": "",
+      "myrealtrip": {
+        "cityUrl": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour",
+        "products": [
+          { "cat": "티켓", "title": "[제주] 아쿠아플라넷 입장권 + 심쿵혜택", "price": "37,000원", "meta": "4.8 (100) · 당일가능", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "티켓", "title": "[제주] 아르떼뮤지엄", "price": "11,000원", "meta": "4.7 (2,352) · 실내", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "티켓", "title": "[제주] 스누피가든", "price": "13,000원", "meta": "4.9 (1,216) · 즉시확정", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "티켓", "title": "[제주] 981 파크 입장권", "price": "1만원대", "meta": "4.7 (1,612) · 선착순쿠폰", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "티켓", "title": "[제주] 카멜리아힐 + 심쿵혜택", "price": "6,900원", "meta": "4.6 (1,125)", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "티켓", "title": "[제주 전지역] 제주올패스 24/48/72/120시간", "price": "10,400원 (13% 할인)", "meta": "4.7 (310)", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" },
+          { "cat": "투어", "title": "제주도 동부 리무진 버스 여행 (매일 출발·1인도 출발)", "price": "37,810원 (5% 할인)", "meta": "4.9 (948)", "url": "https://www.myrealtrip.com/search?q=%EC%A0%9C%EC%A3%BC&tab=tour" }
+        ]
+      },
+      "klook": null,
+      "yeogi": {
+        "url": "https://www.yeogi.com/domestic-accommodations?keyword=%EC%A0%9C%EC%A3%BC",
+        "searchNote": "여기어때 '제주' 검색 결과 2,021개 (2026-11-29 조회)",
+        "hotels": [
+          { "name": "서머셋 제주신화월드", "price": "116,160원~", "meta": "9.5 (914리뷰) · 패밀리스위트 5인 기준", "url": "https://www.yeogi.com/domestic-accommodations/46162" },
+          { "name": "랜딩관 제주신화월드", "price": "138,600원~", "meta": "9.4 (3,201리뷰) · TIME SALE", "url": "https://www.yeogi.com/domestic-accommodations/48099" },
+          { "name": "메리어트관 제주신화월드", "price": "173,880원~", "meta": "9.5 (490리뷰) · 8% 쿠폰 회원가", "url": "https://www.yeogi.com/domestic-accommodations/48101" },
+          { "name": "신화관 제주신화월드", "price": "178,200원~", "meta": "9.4 (2,479리뷰) · 스카이풀", "url": "https://www.yeogi.com/domestic-accommodations/54798" }
+        ]
+      }
+    }
+  ],
+  "titleTemplates": [
+    { "id": "story", "label": "경험·후기형", "pattern": "{dest} {cat} {suffix} 다녀왔어요 | {price} 쓰고 남은 솔직 후기" },
+    { "id": "criteria", "label": "실패 안 하는 선택 기준형", "pattern": "{dest} {cat} 고르는 기준 3가지 | 이 3개만 보세요" },
+    { "id": "deal", "label": "최신 특가·예약 팁형", "pattern": "2026년 12월 {dest} {cat} 특가 뜨는 날 | 예약 전에 이것부터" }
+  ]
+}

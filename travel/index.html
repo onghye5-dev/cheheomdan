@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#f7f8fb" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>여행 블로그 글감 발굴기 · 7단계</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f5f7fb; --ink:#151a26; --muted:#69718a; --dim:#9aa2b8;
+    --card:#ffffff; --line:#e8ecf4;
+    --blue:#3d5afe; --blue-soft:#eef1ff;
+    --teal:#0f9d8f; --teal-soft:#e5f7f4;
+    --pink:#e8558f; --pink-soft:#fdeaf2;
+    --amber:#b47400; --amber-soft:#fff4e0;
+    --radius:18px; --radius-sm:12px;
+    --shadow:0 6px 22px rgba(24,38,80,.08);
+    --safe-b:env(safe-area-inset-bottom,0px);
+    --safe-t:env(safe-area-inset-top,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;font-size:15px;line-height:1.45}
+  body{padding-bottom:calc(28px + var(--safe-b))}
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;font-size:inherit}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+
+  /* header */
+  .top{background:linear-gradient(160deg,#2f3b8f 0%,#3d5afe 55%,#4f7cff 100%);
+    color:#fff;padding:calc(14px + var(--safe-t)) 0 22px;border-radius:0 0 26px 26px;
+    box-shadow:0 10px 26px rgba(61,90,254,.22)}
+  .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .brand{display:flex;gap:9px;align-items:center;min-width:0}
+  .brand-emoji{font-size:22px}
+  .brand-title{font-size:18px;font-weight:800;letter-spacing:-.4px}
+  .brand-sub{font-size:11.5px;color:#d8e0ff;margin-top:2px}
+  .date-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+  .now-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:10px 12px;margin-top:14px;backdrop-filter:blur(6px)}
+  .now-label{font-size:10.5px;color:#d8e0ff;font-weight:700;letter-spacing:.2px}
+  .now-value{font-size:15px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .now-value .soft{font-weight:600;font-size:12px;color:#e7ebff}
+  .progress{height:6px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:10px;overflow:hidden}
+  .progress > i{display:block;height:100%;width:0;background:#8ff0d8;border-radius:99px;transition:width .25s}
+  .progress-txt{font-size:10.5px;color:#d8e0ff;margin-top:6px;display:flex;justify-content:space-between}
+
+  /* section */
+  .sec{margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:15px 14px;position:relative;overflow:hidden}
+  .card + .card{margin-top:12px}
+  .card.done{border-color:#cdeee6}
+  .step-head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .step-no{width:26px;height:26px;border-radius:9px;background:var(--blue-soft);color:var(--blue);
+    font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .card.done .step-no{background:var(--teal-soft);color:var(--teal)}
+  .step-title{font-size:14.5px;font-weight:800;letter-spacing:-.3px;flex:1;min-width:0}
+  .step-tag{font-size:10px;font-weight:800;color:var(--teal);background:var(--teal-soft);
+    border-radius:999px;padding:3px 7px}
+  .step-desc{font-size:12px;color:var(--muted);margin:2px 0 11px;padding-left:35px;line-height:1.5}
+  .body{padding-left:0}
+
+  h4{font-size:11.5px;color:var(--dim);font-weight:800;letter-spacing:.3px;margin:14px 0 7px}
+  h4:first-child{margin-top:0}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 12px;border-radius:12px;font-size:13px;font-weight:800;
+    background:#f1f4fb;color:#2b3b6b;border:1px solid #e3e9f6;min-height:40px}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .btn.pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .btn.ghost{background:#fff}
+  .btn.block{display:flex;width:100%}
+  .btn.sm{padding:7px 10px;min-height:34px;font-size:12px;border-radius:10px}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn-row.three{grid-template-columns:1fr 1fr 1fr}
+  .btn-row .btn{width:100%}
+  .mini{font-size:11px;color:var(--dim);line-height:1.5}
+
+  /* platform cards */
+  .plat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .plat a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;
+    border-radius:14px;border:1px solid var(--line);background:#fbfcff;font-weight:800;font-size:12px}
+  .plat .dot{width:8px;height:8px;border-radius:50%}
+  .plat .sub{font-size:9.5px;color:var(--dim);font-weight:600}
+
+  /* horizontal scroller */
+  .hscroll{display:flex;gap:9px;overflow-x:auto;padding:2px 0 6px;margin:0 -14px;padding-left:14px;padding-right:14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hscroll::-webkit-scrollbar{display:none}
+  .promo{flex:0 0 172px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fbfcff}
+  .promo .src{font-size:9.5px;font-weight:800;color:var(--blue)}
+  .promo .t{font-size:12px;font-weight:800;line-height:1.35;margin-top:3px;letter-spacing:-.2px}
+  .promo .p{font-size:10.5px;color:var(--muted);margin-top:5px}
+  .promo .go{font-size:10.5px;font-weight:800;color:var(--pink);margin-top:7px}
+
+  /* dest cards */
+  .destcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .destcard{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:left}
+  .destcard .n{font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px}
+  .destcard .r{font-size:10px;color:var(--dim);font-weight:700;margin-top:2px}
+  .destcard .s{font-size:10.5px;color:var(--muted);margin-top:5px;line-height:1.4;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:999px;
+    border:1px solid #e1e7f3;background:#f8fafe;font-size:12.5px;font-weight:700;color:#33406b}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip .x{font-size:11px;opacity:.6}
+  .kw{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fbfcff;margin-bottom:7px}
+  .kw .k{font-size:13px;font-weight:700;letter-spacing:-.2px;word-break:break-all}
+  .kw .act{display:flex;gap:6px;flex-shrink:0}
+
+  /* input */
+  .field{display:flex;gap:7px;margin-top:9px}
+  input[type=text],input[type=number],textarea,select{
+    width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);
+    border:1px solid #dfe5f2;background:#fff;border-radius:12px;padding:10px 11px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(61,90,254,.12)}
+  textarea{resize:vertical;min-height:62px;line-height:1.45}
+  label.lbl{font-size:11px;font-weight:800;color:var(--dim);display:block;margin:9px 0 4px}
+
+  /* product list */
+  .prod{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px;background:#fff}
+  .prod .top2{display:flex;gap:7px;align-items:baseline;justify-content:space-between}
+  .prod .t{font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:-.2px}
+  .prod .price{font-size:12.5px;font-weight:900;color:var(--blue);white-space:nowrap}
+  .prod .m{font-size:10.5px;color:var(--dim);margin-top:3px}
+  .badge{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;
+    background:#f0f3fa;color:#5a688f;margin-right:5px}
+  .badge.tour{background:#eaf6ff;color:#1f6fa8}
+  .badge.ticket{background:#fff0e6;color:#b95b12}
+  .badge.hotel{background:#fdeaf2;color:#b8306a}
+
+  /* note */
+  .note{background:var(--amber-soft);border:1px solid #f6e3bd;color:#7a5300;
+    border-radius:12px;padding:9px 10px;font-size:11.2px;line-height:1.5;margin-top:9px}
+  .note.blue{background:var(--blue-soft);border-color:#dbe3ff;color:#2c3d85}
+  .note b{font-weight:900}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .kv .box{border:1px solid var(--line);border-radius:12px;padding:8px 9px;background:#fbfcff}
+  .kv .k{font-size:10px;color:var(--dim);font-weight:800}
+  .kv .v{font-size:14px;font-weight:900;margin-top:2px}
+
+  /* library */
+  .cl{display:flex;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px 10px;margin-bottom:8px;background:#fff}
+  .cl .cb{flex-shrink:0;padding-top:1px}
+  .cl .cbd{width:20px;height:20px;border-radius:7px;border:1.5px solid #cfd8ea;display:flex;
+    align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .cl.on .cbd{background:var(--teal);border-color:var(--teal)}
+  .cl.on .ctitle{color:var(--dim);text-decoration:line-through}
+  .cl .cmain{flex:1;min-width:0}
+  .cl .ctitle{font-size:12.5px;font-weight:800;line-height:1.35;word-break:break-all}
+  .cl .cmeta{font-size:10px;color:var(--dim);margin-top:3px}
+  .cl .cact{display:flex;gap:5px;margin-top:6px}
+  .cl .del{color:#c2394f}
+  .empty{font-size:11.5px;color:var(--dim);text-align:center;padding:14px 6px;
+    border:1px dashed #dde3f0;border-radius:12px}
+
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,14px);
+    background:#151a26;color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:88%;text-align:center}
+  #toast.show{opacity:.95;transform:translate(-50%,0)}
+
+  .foot{margin:18px 0 0;font-size:10.5px;color:var(--dim);line-height:1.6;text-align:center;padding:0 8px}
+  .foot b{color:var(--muted)}
+  .loading{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-emoji">✈️</span>
+        <div>
+          <div class="brand-title">여행 글감 발굴기</div>
+          <div class="brand-sub">특가 확인 → 키워드 검증 → 글감 저장, 7단계</div>
+        </div>
+      </div>
+      <span class="date-chip" id="dateChip">2026.11.29</span>
+    </div>
+    <div class="now-card">
+      <div class="now-label">지금 작업 중인 여행지 / 소재</div>
+      <div class="now-value" id="nowValue">아직 선택 전 <span class="soft">STEP 2에서 고르면 전체 단계가 연결됩니다</span></div>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="progress-txt"><span id="progTxt">0 / 7 단계 완료</span><span id="progHint">오늘 수집 데이터 기준</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="loading">오늘 수집한 데이터를 불러오는 중…</div>
+</main>
+
+<div id="toast"></div>
+<p class="foot">
+  수집·확인일 <b id="footDate">2026-11-29</b> · 가격은 조회 시점 표시가이며 날짜·인원·재고에 따라 달라집니다.<br>
+  최종 금액과 예약 조건은 각 링크에서 확인하세요.
+</p>
+
+<script>
+(function(){
+  "use strict";
+
+  var LS_STATE = "travelBlogGen.state.v1";
+  var LS_MEMO  = "travelBlogGen.memos.v1";
+  var LS_LIB   = "travelBlogGen.library.v1";
+
+  var DATA = null;
+  var state = {
+    destId: "", destName: "", cat: "숙소", keyword: "",
+    baby: false,
+    flags: {s1:false,s3:false,s5:false,s6:false,s7:false}
+  };
+  var memos = {};   // keyword -> {vol, docs, blog}
+  var library = []; // items
+
+  /* ---------- utils ---------- */
+  function $(sel,root){ return (root||document).querySelector(sel); }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function load(key,fallback){
+    try{ var raw = localStorage.getItem(key); return raw?JSON.parse(raw):fallback; }catch(e){ return fallback; }
+  }
+  function save(key,val){
+    try{ localStorage.setItem(key,JSON.stringify(val)); }catch(e){}
+  }
+  function toast(msg){
+    var t = $("#toast"); if(!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1700);
+  }
+  function copy(text){
+    var done = function(){ toast("복사했어요 · " + text); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text); });
+    } else { legacyCopy(text); }
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      toast("복사했어요 · " + text);
+    }catch(e){ toast("복사가 안 됐어요. 길게 눌러 복사해 주세요."); }
+  }
+  function openUrl(url){
+    if(!url){ toast("연결된 링크가 없어요"); return; }
+    window.open(url,"_blank","noopener");
+  }
+  function naverSearchUrl(q){ return "https://search.naver.com/search.naver?query=" + encodeURIComponent(q); }
+  function naverBlogUrl(q){ return "https://search.naver.com/search.naver?ssc=tab.blog.all&query=" + encodeURIComponent(q); }
+  function naverViewUrl(q){ return "https://m.search.naver.com/search.naver?where=m_view&query=" + encodeURIComponent(q); }
+  function mtSearchUrl(q){ return "https://www.myrealtrip.com/search?q=" + encodeURIComponent(q) + "&tab=tour"; }
+  function blackkiwiUrl(q){
+    var tpl = (DATA && DATA.blackkey && DATA.blackkey.urlTemplate) || "https://blackkiwi.net/service/keyword-analysis?keyword={q}&platform=naver";
+    return tpl.replace("{q}", encodeURIComponent(q));
+  }
+
+  /* ---------- state ---------- */
+  function persistState(){ save(LS_STATE,state); }
+  function persistMemos(){ save(LS_MEMO,memos); }
+  function persistLib(){ save(LS_LIB,library); }
+
+  function dest(){ if(!DATA) return null; return DATA.destinations.filter(function(d){return d.id===state.destId;})[0] || null; }
+  function destLabel(){ return state.destName || ""; }
+  function currentKeyword(){
+    if(state.keyword) return state.keyword;
+    var d = destLabel();
+    if(!d) return "";
+    return d + " " + (state.cat==="숙소" ? "숙소" : state.cat==="투어" ? "투어" : "티켓");
+  }
+  function baseCombos(){
+    var d = destLabel(); if(!d) return [];
+    var arr = [d+" 숙소", d+" 투어", d+" 패스", d+" 호텔 추천"];
+    if(state.baby) arr.push(d+" 아기랑 숙소", d+" 아기랑");
+    else arr.push(d+" 아기랑");
+    return arr;
+  }
+
+  function progressCount(){
+    var n = 0;
+    if(state.flags.s1) n++;
+    if(state.destId) n++;
+    if(state.flags.s3) n++;
+    if(state.keyword) n++;
+    if(state.flags.s5) n++;
+    if(state.flags.s6) n++;
+    if(state.flags.s7) n++;
+    return n;
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    updateHeader();
+    var app = $("#app");
+    if(!DATA){ app.innerHTML = '<div class="loading">데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
+    app.innerHTML =
+      step1() + step2() + step3() + step4() + step5() + step6() + step7();
+    bind();
+    updateHeader();
+  }
+
+  function updateHeader(){
+    var nv = $("#nowValue"), bar = $("#bar"), pt = $("#progTxt");
+    if(nv){
+      if(state.destName){
+        nv.innerHTML = '<span>'+esc((dest()&&dest().emoji)||"📍")+' '+esc(state.destName)+'</span>'+
+          '<span class="soft">'+esc(state.cat)+' · '+(state.keyword? esc(state.keyword) : "키워드 미정")+'</span>';
+      } else {
+        nv.innerHTML = '아직 선택 전 <span class="soft">STEP 2에서 고르면 전체 단계가 연결됩니다</span>';
+      }
+    }
+    var c = progressCount();
+    if(bar) bar.style.width = Math.round(c/7*100) + "%";
+    if(pt) pt.textContent = c + " / 7 단계 완료";
+  }
+
+  function cardHead(no,title,desc,done,tag){
+    return '<div class="step-head">'+
+      '<div class="step-no">'+(done?'✓':no)+'</div>'+
+      '<div class="step-title">'+esc(title)+'</div>'+
+      (tag?'<span class="step-tag">'+esc(tag)+'</span>':'')+
+      '</div>'+
+      (desc?'<p class="step-desc">'+desc+'</p>':'');
+  }
+
+  function prodRow(p,shownUrl){
+    var catCls = p.cat==="투어" ? "tour" : p.cat==="티켓" ? "ticket" : "hotel";
+    var url = shownUrl || p.url;
+    return '<div class="prod">'+
+      '<div class="top2"><div class="t"><span class="badge '+catCls+'">'+esc(p.cat)+'</span>'+esc(p.title)+'</div>'+
+      '<div class="price">'+esc(p.price)+'</div></div>'+
+      '<div class="m">'+esc(p.meta||"")+(url?' · <a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#3d5afe;font-weight:800">열기</a>':'')+'</div>'+
+      '</div>';
+  }
+
+  function hotelRow(h){
+    return '<div class="prod">'+
+      '<div class="top2"><div class="t"><span class="badge hotel">숙소</span>'+esc(h.name)+'</div>'+
+      '<div class="price">'+esc(h.price)+'</div></div>'+
+      '<div class="m">'+esc(h.meta||"")+' · <a href="'+esc(h.url)+'" target="_blank" rel="noopener" style="color:#3d5afe;font-weight:800">여기어때에서 보기</a></div>'+
+      '</div>';
+  }
+
+  /* STEP 1 */
+  function step1(){
+    var plats = DATA.platforms;
+    var promos = DATA.promos.map(function(p){
+      return '<a class="promo" href="'+esc(plats.myrealtrip.deal)+'" target="_blank" rel="noopener">'+
+        '<div class="src">'+esc(p.src)+'</div>'+
+        '<div class="t">'+esc(p.title)+'</div>'+
+        '<div class="p">'+esc(p.period)+'</div>'+
+        '<div class="go">특가 페이지 열기 ›</div></a>';
+    }).join("");
+
+    var picks = DATA.destinations.filter(function(d){ return d.myrealtrip || d.klook || d.yeogi; });
+    var dc = picks.map(function(d){
+      return '<button class="destcard" data-pick="'+esc(d.id)+'">'+
+        '<div class="n">'+esc(d.emoji)+' '+esc(d.name)+'</div>'+
+        '<div class="r">'+esc(d.region)+'</div>'+
+        '<div class="s">'+esc(d.summary)+'</div>'+
+        '</button>';
+    }).join("");
+
+    return '<section class="sec"><div class="card '+(state.flags.s1?"done":"")+'">'+
+      cardHead("1","플랫폼 특가 · 인기 순위 확인",
+        "세 곳의 오늘 특가 페이지를 먼저 열어 <b>지금 실제로 팔리는 상품</b>을 봅니다.", state.flags.s1, "오늘 데이터")+
+      '<div class="plat">'+
+        '<a href="'+esc(plats.yeogi.home)+'" target="_blank" rel="noopener" data-flag="s1"><span class="dot" style="background:'+plats.yeogi.color+'"></span>여기어때<span class="sub">숙소·국내/해외</span></a>'+
+        '<a href="'+esc(plats.myrealtrip.home)+'" target="_blank" rel="noopener" data-flag="s1"><span class="dot" style="background:'+plats.myrealtrip.color+'"></span>마이리얼트립<span class="sub">투어·티켓 특가</span></a>'+
+        '<a href="'+esc(plats.klook.home)+'" target="_blank" rel="noopener" data-flag="s1"><span class="dot" style="background:'+plats.klook.color+'"></span>클룩<span class="sub">액티비티·패스</span></a>'+
+      '</div>'+
+      '<h4>오늘 걸려 있는 특가 (수집 '+esc(DATA.meta.collected)+')</h4>'+
+      '<div class="hscroll">'+promos+'</div>'+
+      '<h4>바로 눌러 여행지 정하기</h4>'+
+      '<div class="destcards">'+dc+'</div>'+
+      '<p class="mini" style="margin-top:9px">카드를 누르면 STEP 2의 여행지가 자동으로 선택돼요.</p>'+
+      '</div></section>';
+  }
+
+  /* STEP 2 */
+  function step2(){
+    var chips = DATA.destinations.map(function(d){
+      var on = d.id===state.destId ? " on" : "";
+      return '<button class="chip'+on+'" data-dest="'+esc(d.id)+'">'+esc(d.emoji)+' '+esc(d.name)+'</button>';
+    }).join("");
+    var d = dest();
+    return '<section class="sec"><div class="card '+(state.destId?"done":"")+'">'+
+      cardHead("2","지금 많이 보이는 여행지 선택",
+        "인기 여행지에서 고르거나 직접 입력하세요. 선택한 여행지로 3~7단계가 전부 연결됩니다.", !!state.destId)+
+      '<div class="chips">'+chips+'</div>'+
+      '<div class="field">'+
+        '<input type="text" id="customDest" placeholder="직접 입력 (예: 삿포로, 코타키나발루)" value="'+esc(isCustom()?state.destName:"")+'">'+
+        '<button class="btn primary" id="customGo" style="flex-shrink:0">적용</button>'+
+      '</div>'+
+      (d?'<div class="note blue" style="margin-top:11px"><b>'+esc(d.emoji+' '+d.name)+'</b> · '+esc(d.summary)+'</div>':'')+
+      '<div class="field" style="align-items:center;margin-top:10px">'+
+        '<button class="btn sm '+(state.baby?"teal":"ghost")+'" id="babyToggle" style="flex-shrink:0">'+(state.baby?"아기랑 모드 ON":"아기랑 모드 OFF")+'</button>'+
+        '<span class="mini">아기랑 키워드 조합을 4·5단계에 함께 넣습니다</span>'+
+      '</div>'+
+      '</div></section>';
+  }
+  function isCustom(){
+    if(!state.destId) return false;
+    return !DATA.destinations.some(function(d){return d.id===state.destId;});
+  }
+
+  /* STEP 3 */
+  function step3(){
+    var d = dest(); var name = destLabel();
+    var inner = '';
+    if(!name){
+      inner = '<div class="empty">STEP 2에서 여행지를 먼저 선택해 주세요</div>';
+    } else {
+      inner += '<div class="btn-row">'+
+        '<button class="btn primary" data-mt-search>마이리얼트립 검색 열기</button>'+
+        '<button class="btn ghost" data-flag-link="s3" data-href="'+esc((d&&d.myrealtrip&&d.myrealtrip.cityUrl)||mtSearchUrl(name))+'">도시·상품 페이지</button>'+
+        '</div>';
+      if(d && d.myrealtrip && d.myrealtrip.products.length){
+        inner += '<h4>오늘 확인된 인기 상품 · '+esc(name)+'</h4>' +
+          d.myrealtrip.products.slice(0,4).map(function(p){ return prodRow(p); }).join("") +
+          '<p class="mini">가격은 '+esc(DATA.meta.collected)+' 조회 기준. 실제 결제 금액은 검색 페이지에서 확인하세요.</p>';
+      } else {
+        inner += '<div class="note">이 여행지는 오늘 상품 데이터를 수집하지 못했어요. 위 <b>마이리얼트립 검색 열기</b>로 직접 확인하면 됩니다.</div>';
+      }
+    }
+    return '<section class="sec"><div class="card '+(state.flags.s3?"done":"")+'">'+
+      cardHead("3","마이리얼트립 검색 순위 · 수요 확인",
+        "선택한 여행지로 검색을 열어 <b>상품 수·리뷰 수·가격대</b>를 눈으로 확인합니다.", state.flags.s3)+
+      inner+'</div></section>';
+  }
+
+  /* STEP 4 */
+  function step4(){
+    var d = dest(); var name = destLabel();
+    var inner = '';
+    if(!name){
+      inner = '<div class="empty">STEP 2에서 여행지를 먼저 선택해 주세요</div>';
+    } else {
+      var combos = baseCombos();
+      inner += '<h4>자동 생성 조합 (눌러서 복사)</h4>';
+      inner += combos.map(function(k){
+        return '<div class="kw"><div class="k">'+esc(k)+'</div>'+
+          '<div class="act"><button class="btn sm" data-copy="'+esc(k)+'">복사</button>'+
+          '<button class="btn sm ghost" data-setkw="'+esc(k)+'">선택</button></div></div>';
+      }).join('');
+      if(d && d.naverRelated && d.naverRelated.length){
+        inner += '<h4>네이버 연관검색어 · 실제 수집 ('+esc(name)+')</h4><div class="chips">'+
+          d.naverRelated.map(function(k){ return '<button class="chip" data-copy="'+esc(k)+'">'+esc(k)+'</button>'; }).join('')+
+          '</div>';
+      }
+      if(d && d.naverBaby && d.naverBaby.length){
+        inner += '<h4>아기랑 조합 · 실제 수집</h4><div class="chips">'+
+          d.naverBaby.map(function(k){ return '<button class="chip" data-copy="'+esc(k)+'">'+esc(k)+'</button>'; }).join('')+
+          '</div>';
+      }
+      if(d && d.naverMemo){
+        inner += '<div class="note blue"><b>검색 결과 메모</b> · '+esc(d.naverMemo)+'</div>';
+      }
+      inner += '<div class="btn-row" style="margin-top:10px">'+
+        '<button class="btn" data-naver="total">네이버 통합검색</button>'+
+        '<button class="btn" data-naver="blog">네이버 블로그</button>'+
+        '</div>';
+    }
+    return '<section class="sec"><div class="card '+(state.keyword?"done":"")+'">'+
+      cardHead("4","네이버 연관검색어 확인",
+        "여행지 + 세부 조합을 만들어 <b>사람들이 실제로 검색하는 말</b>로 다듬습니다.", !!state.keyword)+
+      inner+'</div></section>';
+  }
+
+  /* STEP 5 */
+  function step5(){
+    var k = currentKeyword();
+    var inner = '';
+    if(!k){
+      inner = '<div class="empty">여행지를 고르면 검증할 키워드가 자동으로 만들어집니다</div>';
+    } else {
+      var m = memos[k] || {};
+      inner += '<div class="kw"><div class="k">'+esc(k)+'</div>'+
+        '<div class="act"><button class="btn sm" data-copy="'+esc(k)+'">복사</button></div></div>'+
+        '<button class="btn teal block" data-blackkiwi>블랙키위에서 이 키워드 분석 열기</button>'+
+        '<label class="lbl">월간 검색량 (블랙키위에서 확인한 숫자)</label>'+
+        '<input type="number" inputmode="numeric" id="mVol" placeholder="예: 25400" value="'+esc(m.vol||"")+'">'+
+        '<label class="lbl">문서 수 · 콘텐츠 발행량</label>'+
+        '<input type="number" inputmode="numeric" id="mDocs" placeholder="예: 37900" value="'+esc(m.docs||"")+'">'+
+        '<div class="field"><button class="btn primary" id="saveMemo" style="width:100%">이 키워드 수치 저장</button></div>';
+      if(DATA.blackkey && DATA.blackkey.verified){
+        var v = DATA.blackkey.verified;
+        inner += '<h4>오늘 직접 확인한 예시 · "'+esc(v.keyword)+'"</h4>'+
+          '<div class="kv">'+
+            '<div class="box"><div class="k">월간 검색량</div><div class="v">'+v.monthlySearch.total.toLocaleString()+'</div>'+
+              '<div class="k" style="margin-top:3px">PC '+v.monthlySearch.pc.toLocaleString()+' · 모바일 '+v.monthlySearch.mobile.toLocaleString()+'</div></div>'+
+            '<div class="box"><div class="k">월간 블로그 발행</div><div class="v">'+v.monthlyContents.blog.toLocaleString()+'</div>'+
+              '<div class="k" style="margin-top:3px">카페 '+v.monthlyContents.cafe.toLocaleString()+'</div></div>'+
+            '<div class="box"><div class="k">콘텐츠 포화지수</div><div class="v" style="font-size:12.5px">'+esc(v.saturation)+'</div></div>'+
+            '<div class="box"><div class="k">키워드 등급</div><div class="v">'+esc(v.grade)+'</div></div>'+
+          '</div>'+
+          '<div class="note"><b>읽는 법</b> · 검색량보다 발행량이 많으면 상위 노출이 어렵습니다. 포화지수가 100%를 넘으면 이미 포화 상태로 보고, 연관 키워드에서 더 좁은 말을 찾는 편이 낫습니다.</div>';
+      }
+      inner += '<div class="note"><b>참고</b> · '+esc((DATA.blackkey&&DATA.blackkey.limitNote)||"")+'</div>';
+    }
+    return '<section class="sec"><div class="card '+(state.flags.s5?"done":"")+'">'+
+      cardHead("5","블랙키위에서 검색량 확인",
+        "키워드를 복사해 블랙키위에서 <b>월간 검색량·발행량</b>을 보고, 숫자를 여기에 적어 둡니다.", state.flags.s5)+
+      inner+'</div></section>';
+  }
+
+  /* STEP 6 */
+  function step6(){
+    var k = currentKeyword(); var d = dest();
+    var inner = '';
+    if(!k){
+      inner = '<div class="empty">여행지를 고르면 검색할 키워드가 만들어집니다</div>';
+    } else {
+      inner += '<div class="kw"><div class="k">'+esc(k)+'</div><div class="act"><button class="btn sm" data-copy="'+esc(k)+'">복사</button></div></div>'+
+        '<div class="btn-row three">'+
+          '<button class="btn primary" data-nv="total">통합검색</button>'+
+          '<button class="btn" data-nv="blog">블로그 탭</button>'+
+          '<button class="btn" data-nv="view">VIEW</button>'+
+        '</div>'+
+        '<label class="lbl">상위 글 메모 (발행일·형식·부족한 점)</label>'+
+        '<textarea id="blogNote" placeholder="예: 상위 5개 중 3개가 1~3일 전 / 가격 비교표가 있는 글만 상위 / 아기 동반 정보는 비어 있음">'+esc((memos[k]&&memos[k].blog)||"")+'</textarea>'+
+        '<div class="field"><button class="btn ghost" id="saveBlogNote" style="width:100%">메모 저장</button></div>';
+      if(d && d.blogMemo){
+        inner += '<div class="note blue"><b>오늘 확인한 상위 글 분위기</b> · '+esc(d.blogMemo)+'</div>';
+      }
+    }
+    return '<section class="sec"><div class="card '+(state.flags.s6?"done":"")+'">'+
+      cardHead("6","네이버 실제 검색 결과 확인",
+        "같은 키워드로 <b>통합 · 블로그 · VIEW</b>를 열어 상위 글의 최신성과 수준을 눈으로 봅니다.", state.flags.s6)+
+      inner+'</div></section>';
+  }
+
+  /* STEP 7 */
+  function step7(){
+    var name = destLabel(); var k = currentKeyword();
+    var cats = ["숙소","투어","티켓"].map(function(c){
+      return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+    }).join('');
+    var inner = '';
+    if(!name){
+      inner = '<div class="empty">STEP 2에서 여행지를 먼저 선택해 주세요</div>';
+    } else {
+      inner += '<h4>카테고리</h4><div class="chips">'+cats+'</div>';
+      inner += '<label class="lbl">최종 키워드</label>'+
+        '<input type="text" id="finalKw" value="'+esc(k)+'" placeholder="STEP 5에서 고른 키워드를 붙여넣으세요">';
+      inner += '<label class="lbl">제목 / 각도 메모</label>'+
+        '<textarea id="finalTitle" placeholder="예: 5개월 아기랑 후쿠오카 3박4일, 다다미 숙소 고른 이유"></textarea>';
+      if(DATA.titleTemplates){
+        inner += '<h4>바로 쓸 수 있는 제목 3가지</h4>';
+        inner += DATA.titleTemplates.map(function(t){
+          var title = makeTitle(t, name, state.cat, k);
+          return '<div class="kw"><div class="k" style="font-size:12.5px"><span class="badge" style="margin-bottom:3px;display:inline-block">'+esc(t.label)+'</span><br>'+esc(title)+'</div>'+
+            '<div class="act"><button class="btn sm" data-copy="'+esc(title)+'">복사</button></div></div>';
+        }).join('');
+      }
+      inner += '<div class="field"><button class="btn pink" id="saveIdea" style="width:100%">글감 보관함에 저장</button></div>';
+    }
+
+    var items = library.slice().sort(function(a,b){ return b.ts-a.ts; });
+    var libHtml = items.length ? items.map(function(it){
+      return '<div class="cl '+(it.done?"on":"")+'">'+
+        '<div class="cb"><button class="cbd" data-toggle="'+esc(it.id)+'" aria-label="완료">'+(it.done?"✓":"")+'</button></div>'+
+        '<div class="cmain">'+
+          '<div class="ctitle">'+esc(it.title||("["+it.cat+"] "+it.keyword))+'</div>'+
+          '<div class="cmeta">'+esc(it.dest)+' · '+esc(it.cat)+' · '+esc(it.keyword)+' · '+esc(it.date)+'</div>'+
+          '<div class="cact"><button class="btn sm ghost" data-libcopy="'+esc(it.id)+'">복사</button>'+
+            '<button class="btn sm ghost del" data-del="'+esc(it.id)+'">삭제</button></div>'+
+        '</div>'+
+      '</div>';
+    }).join('') : '<div class="empty">아직 저장한 글감이 없어요. 오늘 1개만 저장해 두세요.</div>';
+
+    return '<section class="sec"><div class="card '+(state.flags.s7?"done":"")+'">'+
+      cardHead("7","숙소 / 투어 / 티켓 소재 확정 & 저장",
+        "확정한 소재를 제목까지 붙여 보관함에 저장합니다.", state.flags.s7)+
+      inner+
+      '<h4 style="margin-top:16px">글감 보관함 <span style="color:#3d5afe">'+library.length+'</span></h4>'+
+      libHtml+
+      '</div></section>';
+  }
+
+  function makeTitle(t, name, cat, kw){
+    var price = "";
+    var d = dest();
+    if(d){
+      var pool = (d.myrealtrip&&d.myrealtrip.products)||[];
+      var target = (d.klook&&d.klook.products)||[];
+      var all = pool.concat(target);
+      var hit = all.filter(function(p){ return p.cat===cat; })[0];
+      if(hit) price = hit.price;
+    }
+    var suffix = kw && kw!==name+" "+cat ? "("+kw+")" : "("+cat+")";
+    return t.pattern
+      .replace("{dest}", name)
+      .replace("{cat}", cat)
+      .replace("{suffix}", suffix)
+      .replace("{price}", price || "특가");
+  }
+
+  /* ---------- events ---------- */
+  /* delegated click handler — attached once so re-render never doubles it */
+  function bindGlobal(){
+    var app = $("#app");
+    if(app.dataset.bound === "1") return;
+    app.dataset.bound = "1";
+
+    app.addEventListener("click", function(e){
+      var el = e.target.closest("[data-dest],[data-pick],[data-copy],[data-setkw],[data-naver],[data-nv],[data-blackkiwi],[data-cat],[data-flag],[data-flag-link],[data-mt-search],[data-toggle],[data-del],[data-libcopy]");
+      if(!el) return;
+
+      if(el.hasAttribute("data-dest")){
+        var id = el.getAttribute("data-dest");
+        var d = DATA.destinations.filter(function(x){return x.id===id;})[0];
+        state.destId = id; state.destName = d?d.name:""; state.keyword = "";
+        persistState(); render(); return;
+      }
+      if(el.hasAttribute("data-pick")){
+        var pid = el.getAttribute("data-pick");
+        var pd = DATA.destinations.filter(function(x){return x.id===pid;})[0];
+        state.destId = pid; state.destName = pd?pd.name:""; state.keyword = "";
+        state.flags.s1 = true; persistState(); render();
+        var s2 = document.querySelectorAll(".sec")[1];
+        if(s2) s2.scrollIntoView({behavior:"smooth",block:"start"});
+        toast("STEP 2에 "+state.destName+" 선택됨");
+        return;
+      }
+      if(el.hasAttribute("data-copy")){ copy(el.getAttribute("data-copy")); return; }
+      if(el.hasAttribute("data-setkw")){
+        state.keyword = el.getAttribute("data-setkw"); persistState(); render();
+        toast("키워드 선택 · "+state.keyword); return;
+      }
+      if(el.hasAttribute("data-naver")){
+        var q = currentKeyword(); if(!q){ return; }
+        openUrl(naverSearchUrl(q)); state.flags.s1 = state.flags.s1; persistState(); return;
+      }
+      if(el.hasAttribute("data-nv")){
+        var q2 = currentKeyword(); if(!q2){ return; }
+        var kind = el.getAttribute("data-nv");
+        openUrl(kind==="blog" ? naverBlogUrl(q2) : kind==="view" ? naverViewUrl(q2) : naverSearchUrl(q2));
+        state.flags.s6 = true; persistState(); updateHeader(); return;
+      }
+      if(el.hasAttribute("data-blackkiwi")){
+        var q3 = currentKeyword(); if(!q3){ return; }
+        openUrl(blackkiwiUrl(q3)); return;
+      }
+      if(el.hasAttribute("data-cat")){
+        state.cat = el.getAttribute("data-cat");
+        if(state.keyword){ /* keep user keyword */ }
+        persistState(); render(); return;
+      }
+      if(el.hasAttribute("data-flag")){
+        var f = el.getAttribute("data-flag"); state.flags[f] = true; persistState(); updateHeader();
+        el.closest(".card").classList.add("done"); return;
+      }
+      if(el.hasAttribute("data-flag-link")){
+        state.flags[el.getAttribute("data-flag-link")] = true; persistState();
+        openUrl(el.getAttribute("data-href")); return;
+      }
+      if(el.hasAttribute("data-mt-search")){
+        var q4 = destLabel();
+        state.flags.s3 = true; persistState();
+        openUrl(mtSearchUrl(q4)); return;
+      }
+      if(el.hasAttribute("data-toggle")){
+        var tid = el.getAttribute("data-toggle");
+        library = library.map(function(x){ if(x.id===tid) x.done = !x.done; return x; });
+        persistLib(); render(); return;
+      }
+      if(el.hasAttribute("data-del")){
+        var did = el.getAttribute("data-del");
+        library = library.filter(function(x){ return x.id!==did; });
+        persistLib(); render(); toast("삭제했어요"); return;
+      }
+      if(el.hasAttribute("data-libcopy")){
+        var lid = el.getAttribute("data-libcopy");
+        var item = library.filter(function(x){return x.id===lid;})[0];
+        if(item) copy((item.title||"")+"\n\n키워드: "+item.keyword+"\n여행지: "+item.dest+" / "+item.cat);
+        return;
+      }
+    });
+  }
+
+  /* per-render handlers (inputs and id-based buttons are recreated each render) */
+  function bind(){
+    // custom destination
+    var cg = $("#customGo");
+    if(cg) cg.addEventListener("click", function(){
+      var v = ($("#customDest").value||"").trim();
+      if(!v){ toast("여행지를 입력해 주세요"); return; }
+      state.destId = "custom:"+v; state.destName = v; state.keyword = "";
+      persistState(); render(); toast(v+" 선택됨");
+    });
+
+    var bt = $("#babyToggle");
+    if(bt) bt.addEventListener("click", function(){
+      state.baby = !state.baby; persistState(); render();
+    });
+
+    var sm = $("#saveMemo");
+    if(sm) sm.addEventListener("click", function(){
+      var k = currentKeyword(); if(!k) return;
+      var vol = ($("#mVol").value||"").trim();
+      var docs = ($("#mDocs").value||"").trim();
+      memos[k] = memos[k] || {};
+      memos[k].vol = vol; memos[k].docs = docs;
+      persistMemos();
+      state.flags.s5 = true; persistState(); updateHeader();
+      var card = sm.closest(".card"); if(card) card.classList.add("done");
+      toast("수치 저장 · "+k);
+    });
+
+    var sbn = $("#saveBlogNote");
+    if(sbn) sbn.addEventListener("click", function(){
+      var k = currentKeyword(); if(!k) return;
+      memos[k] = memos[k] || {};
+      memos[k].blog = ($("#blogNote").value||"").trim();
+      persistMemos();
+      state.flags.s6 = true; persistState();
+      var card = sbn.closest(".card"); if(card) card.classList.add("done");
+      toast("상위 글 메모 저장");
+    });
+
+    var si = $("#saveIdea");
+    if(si) si.addEventListener("click", function(){
+      var name = destLabel(); if(!name){ toast("여행지를 먼저 선택해 주세요"); return; }
+      var kw = ($("#finalKw").value||"").trim() || currentKeyword();
+      var title = ($("#finalTitle").value||"").trim();
+      if(title) title = title; else {
+        var t0 = DATA.titleTemplates && DATA.titleTemplates[1];
+        title = t0 ? makeTitle(t0, name, state.cat, kw) : ("["+state.cat+"] "+kw);
+      }
+      var now = new Date();
+      var date = now.getFullYear()+"."+("0"+(now.getMonth()+1)).slice(-2)+"."+("0"+now.getDate()).slice(-2);
+      library.push({
+        id: "i"+now.getTime()+Math.floor(Math.random()*100),
+        dest: name, cat: state.cat, keyword: kw, title: title,
+        memo: "", done: false, ts: now.getTime(), date: date
+      });
+      state.keyword = kw;
+      state.flags.s7 = true;
+      persistLib(); persistState(); render();
+      toast("글감 보관함에 저장했어요");
+    });
+  }
+
+  /* ---------- boot ---------- */
+  function boot(){
+    state = load(LS_STATE,state) || state;
+    state.flags = state.flags || {s1:false,s3:false,s5:false,s6:false,s7:false};
+    if(!state.cat) state.cat = "숙소";
+    memos = load(LS_MEMO,{}) || {};
+    library = load(LS_LIB,[]) || [];
+    if(!Array.isArray(library)) library = [];
+
+    bindGlobal();
+
+    fetch("data.json",{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(json){
+        DATA = json;
+        if(DATA.meta && DATA.meta.collected){
+          $("#dateChip").textContent = DATA.meta.collected.replace(/-/g,".");
+          $("#footDate").textContent = DATA.meta.collected;
+        }
+        if(state.destId && !state.destName){
+          var d = DATA.destinations.filter(function(x){return x.id===state.destId;})[0];
+          if(d) state.destName = d.name;
+        }
+        render();
+      })
+      .catch(function(err){
+        $("#app").innerHTML = '<div class="loading">데이터 파일(data.json)을 불러오지 못했어요.<br><span style="font-size:11px">'+esc(err.message)+'</span></div>';
+      });
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
