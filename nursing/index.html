@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>전국 수유실 지도 · 기저귀 교환</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{
+    --bg:#f6f8f7; --ink:#14201e; --muted:#6a7b77; --dim:#93a29e;
+    --teal:#0e9488; --teal-dark:#0b7a70; --teal-soft:#e2f4f0;
+    --pink:#dd5f92; --pink-soft:#fdecf3;
+    --line:#e5ecea; --card:#ffffff;
+    --shadow:0 6px 24px rgba(16,40,36,.10);
+    --safe-b:env(safe-area-inset-bottom, 0px);
+    --safe-t:env(safe-area-inset-top, 0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;padding:0;overflow:hidden;overscroll-behavior:none;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;font-size:15px;line-height:1.4}
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+
+  #map{position:absolute;inset:0;background:#e8eeec;z-index:1}
+  .leaflet-container{font-family:inherit}
+  .leaflet-control-attribution{font-size:9.5px;background:rgba(255,255,255,.82);padding:0 4px}
+  .leaflet-control-attribution a{color:#4a7d76}
+  .leaflet-bottom.leaflet-right{margin-bottom:calc(var(--safe-b) + 10px)}
+  .leaflet-control-zoom a{color:#14201e}
+
+  /* ── 상단 패널 ── */
+  .top{position:absolute;left:0;right:0;top:0;z-index:900;
+    padding:calc(var(--safe-t) + 10px) 12px 10px;
+    background:linear-gradient(180deg,#ffffffee 0%,#ffffffdd 72%,#ffffff00 100%);
+    pointer-events:none}
+  .top-inner{pointer-events:auto;background:rgba(255,255,255,.96);border-radius:18px;
+    box-shadow:0 6px 22px rgba(16,40,36,.13);border:1px solid rgba(229,236,234,.9);
+    padding:11px 12px 10px;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+  .brand{display:flex;align-items:center;gap:8px}
+  .brand-emoji{font-size:19px;line-height:1}
+  .brand-text{min-width:0;flex:1}
+  .brand-title{font-size:16px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .brand-sub{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub b{color:var(--teal);font-weight:700}
+  .icon-btn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:15px;color:var(--muted);background:#f2f6f5;flex-shrink:0}
+  .icon-btn:active{background:#e6efed}
+
+  .search{display:flex;align-items:center;gap:7px;margin-top:9px;background:#f3f7f6;border:1px solid var(--line);
+    border-radius:12px;padding:0 10px;height:42px}
+  .search svg{width:16px;height:16px;flex-shrink:0;opacity:.45}
+  .search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:16px;color:var(--ink);height:100%}
+  .search input::placeholder{color:#a2b0ac;font-size:14px}
+  .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .search .clear{display:none;font-size:17px;color:#9aa8a4;padding:4px 2px}
+  .search.has-q .clear{display:block}
+
+  .row2{display:flex;gap:6px;margin-top:8px}
+  .selwrap{flex:1;min-width:0;position:relative}
+  .selwrap::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-right:1.6px solid #8a9a96;
+    border-bottom:1.6px solid #8a9a96;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  select{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:13px;font-weight:600;padding:0 22px 0 9px;appearance:none;-webkit-appearance:none;outline:none}
+  select:disabled{color:#aebbb7;background:#fafbfb}
+  .locate{flex-shrink:0;height:36px;border-radius:10px;background:var(--teal);color:#fff;font-size:13px;font-weight:700;
+    padding:0 11px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(14,148,136,.28);white-space:nowrap}
+  .locate:active{background:var(--teal-dark);transform:scale(.98)}
+  .locate.on{background:#fff;color:var(--teal);border:1px solid var(--teal);box-shadow:none}
+
+  .chips{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;height:31px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-size:12.5px;font-weight:600;color:#465954;display:flex;align-items:center;gap:4px;white-space:nowrap}
+  .chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 8px rgba(14,148,136,.22)}
+  .chip .n{font-size:10.5px;font-weight:700;opacity:.62}
+  .chip.active .n{opacity:.85}
+
+  /* ── 하단 시트 ── */
+  .sheet{position:absolute;left:0;right:0;bottom:0;z-index:1000;background:#fff;
+    border-radius:20px 20px 0 0;box-shadow:0 -8px 34px rgba(16,40,36,.16);
+    transform:translateY(calc(100% + 30px));transition:transform .28s cubic-bezier(.22,.8,.24,1);
+    display:flex;flex-direction:column;max-height:62vh;max-height:min(62dvh,560px);padding-bottom:var(--safe-b);will-change:transform}
+  .sheet.open{transform:translateY(0)}
+  .grip{width:38px;height:4px;border-radius:2px;background:#dbe4e1;margin:7px auto 2px;flex-shrink:0}
+  .sheet-head{display:flex;align-items:center;gap:8px;padding:4px 14px 8px;flex-shrink:0}
+  .sheet-title{font-size:14.5px;font-weight:800;letter-spacing:-.2px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet-title span{font-weight:600;color:var(--muted);font-size:12.5px;margin-left:4px}
+  .sheet-close{width:30px;height:30px;border-radius:50%;background:#f2f6f5;color:#697874;font-size:16px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .back-btn{display:none;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--teal);flex-shrink:0;padding:4px 2px}
+  .sheet.detail .back-btn{display:flex}
+  .sheet.detail .sheet-title{font-size:14px}
+  .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px 14px;flex:1}
+  .radius{display:flex;gap:6px;padding:0 14px 8px;overflow-x:auto;flex-shrink:0}
+  .radius::-webkit-scrollbar{display:none}
+  .rchip{flex:0 0 auto;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    font-size:12px;font-weight:600;color:#54655f}
+  .rchip.active{background:var(--teal-soft);border-color:#9ad8ce;color:var(--teal-dark)}
+
+  /* 리스트 아이템 */
+  .item{display:flex;gap:10px;padding:11px 2px;border-bottom:1px solid #f0f4f3}
+  .item:last-child{border-bottom:0}
+  .pin-dot{width:32px;height:32px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:15px;margin-top:1px}
+  .pin-dot.fam{background:var(--teal-soft)}
+  .pin-dot.mom{background:var(--pink-soft)}
+  .it-main{min-width:0;flex:1}
+  .it-top{display:flex;align-items:baseline;gap:6px}
+  .it-name{font-size:14.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  .it-dist{font-size:11.5px;font-weight:700;color:var(--teal);flex-shrink:0}
+  .it-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .it-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+  .tag{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;background:#f2f6f5;color:#5d6f6a}
+  .tag.fam{background:var(--teal-soft);color:var(--teal-dark)}
+  .tag.mom{background:var(--pink-soft);color:#b8446f}
+  .more-btn{width:100%;margin-top:10px;height:40px;border-radius:11px;background:#f3f7f6;border:1px solid var(--line);
+    font-size:13px;font-weight:700;color:#4a5e58}
+  .empty{padding:26px 14px 34px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  .empty b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:6px}
+
+  /* 상세 */
+  .d-name{font-size:18px;font-weight:800;letter-spacing:-.4px;margin:2px 0 0;line-height:1.3}
+  .d-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .d-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f4;font-size:13.5px;line-height:1.5}
+  .d-row:last-of-type{border-bottom:0}
+  .d-k{flex:0 0 44px;color:var(--dim);font-size:12px;font-weight:700;padding-top:2px}
+  .d-v{flex:1;min-width:0;color:#25322f;word-break:keep-all;overflow-wrap:anywhere}
+  .d-v.highlight{background:#fff8e6;border-radius:6px;padding:4px 6px;margin:-4px -6px}
+  .copy{font-size:11px;font-weight:700;color:var(--teal);border:1px solid #bfe2db;border-radius:6px;padding:2px 6px;margin-left:6px;white-space:nowrap}
+  .d-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+  .act{height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;
+    font-size:13.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:#31433f}
+  .act:active{transform:scale(.985);background:#f7fafa}
+  .act.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .act.naver{background:#03c75a;border-color:#03c75a;color:#fff}
+  .act.kakao{background:#fee500;border-color:#fee500;color:#3c1e1e}
+  .d-note{margin:12px 0 2px;font-size:11.5px;color:var(--muted);line-height:1.6;background:#f7faf9;
+    border:1px solid #edf2f1;border-radius:10px;padding:9px 10px}
+  .d-note b{color:#3b4d48}
+
+  /* 안내 모달 */
+  .modal{position:fixed;inset:0;z-index:1200;background:rgba(16,32,29,.42);display:none;align-items:flex-end}
+  .modal.open{display:flex}
+  .modal-card{background:#fff;width:100%;max-height:82dvh;overflow-y:auto;border-radius:20px 20px 0 0;
+    padding:18px 18px calc(20px + var(--safe-b));animation:up .26s ease}
+  @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:translateY(0);opacity:1}}
+  .modal-card h2{margin:0 0 4px;font-size:17px;letter-spacing:-.3px}
+  .modal-card p{font-size:13px;color:#4c5e58;line-height:1.65;margin:9px 0}
+  .modal-card .muted{color:var(--dim);font-size:11.5px}
+  .kv{display:grid;grid-template-columns:74px 1fr;gap:5px 8px;font-size:12.5px;margin:12px 0;color:#43554f}
+  .kv b{color:var(--dim);font-weight:700;font-size:11.5px}
+  .mclose{width:100%;height:44px;border-radius:12px;background:#f2f6f5;font-weight:700;font-size:14px;margin-top:14px}
+
+  /* 토스트 */
+  .toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 26px);transform:translate(-50%,20px);z-index:1300;
+    background:rgba(20,32,30,.92);color:#fff;font-size:12.5px;font-weight:600;padding:9px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .25s;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 지도 마커 */
+  .pin{width:20px;height:20px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(20,40,36,.35);position:relative}
+  .pin.fam{background:var(--teal)}
+  .pin.mom{background:var(--pink)}
+  .pin.sel{width:26px;height:26px;border-width:3px;box-shadow:0 0 0 5px rgba(14,148,136,.22),0 2px 8px rgba(0,0,0,.3)}
+  .pin.sel.mom{box-shadow:0 0 0 5px rgba(221,95,146,.22),0 2px 8px rgba(0,0,0,.3)}
+  .cluster{background:rgba(14,148,136,.92);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;box-shadow:0 2px 10px rgba(14,64,58,.35);border:2.5px solid #fff;letter-spacing:-.5px;
+    font-family:-apple-system,"Apple SD Gothic Neo",sans-serif}
+  .cluster.small{background:rgba(20,166,152,.9)}
+  .user-dot{width:16px;height:16px;border-radius:50%;background:#2f7cf6;border:3px solid #fff;
+    box-shadow:0 0 0 3px rgba(47,124,246,.22),0 1px 6px rgba(0,0,0,.3)}
+  .user-pulse{position:absolute;left:-9px;top:-9px;width:34px;height:34px;border-radius:50%;background:rgba(47,124,246,.16);
+    animation:pulse 2s infinite}
+  @keyframes pulse{0%{transform:scale(.6);opacity:.8}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+
+  @media (min-width:640px){
+    .top-inner{max-width:600px;margin:0 auto}
+    .sheet{left:50%;transform:translate(-50%,calc(100% + 30px));width:560px;border-radius:20px 20px 0 0}
+    .sheet.open{transform:translate(-50%,0)}
+  }
+</style>
+</head>
+<body>
+<div id="map" aria-label="전국 수유실 지도"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-emoji">🍼</span>
+      <div class="brand-text">
+        <div class="brand-title">전국 수유실 지도</div>
+        <div class="brand-sub">전국 <b id="totalCount">–</b>곳 · 인구보건복지협회 수유정보 알리미</div>
+      </div>
+      <button class="icon-btn" id="infoBtn" aria-label="데이터 안내">ⓘ</button>
+    </div>
+
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="시설명·주소·동네 검색 (예: 동탄, 휴게소)" aria-label="수유실 검색" />
+      <button class="clear" id="clearQ" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <div class="row2">
+      <div class="selwrap"><select id="zoneSel" aria-label="시도 선택"></select></div>
+      <div class="selwrap"><select id="citySel" aria-label="시군구 선택"></select></div>
+      <button class="locate" id="locateBtn">📍 내 주변</button>
+    </div>
+
+    <div class="chips" id="chips" role="tablist" aria-label="시설 필터">
+      <button class="chip active" data-chip="all" role="tab">전체 <span class="n" id="n-all"></span></button>
+      <button class="chip" data-chip="fam" role="tab">👨‍👩‍👧 가족수유실 <span class="n" id="n-fam"></span></button>
+      <button class="chip" data-chip="mom" role="tab">🤱 모유수유실 <span class="n" id="n-mom"></span></button>
+      <button class="chip" data-chip="shop" role="tab">🛍️ 쇼핑·휴게소 <span class="n" id="n-shop"></span></button>
+      <button class="chip" data-chip="transit" role="tab">🚇 역·터미널 <span class="n" id="n-transit"></span></button>
+      <button class="chip" data-chip="public" role="tab">🏛️ 공공기관 <span class="n" id="n-public"></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="sheet" id="sheet" aria-live="polite">
+  <div class="grip"></div>
+  <div class="sheet-head">
+    <button class="back-btn" id="backBtn">‹ 목록</button>
+    <div class="sheet-title" id="sheetTitle">수유실 목록</div>
+    <button class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="radius" id="radius" style="display:none"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<div class="modal" id="infoModal">
+  <div class="modal-card">
+    <h2>🍼 이 지도에 대하여</h2>
+    <p>전국 <b id="modalCount">–</b>곳의 수유실·가족수유실을 한 지도에서 찾아볼 수 있어요. 아빠도 들어갈 수 있는 <b>가족수유실</b>은 대부분 기저귀 교환대를 함께 갖추고 있어, 기저귀 갈 곳을 찾을 때도 도움이 됩니다.</p>
+    <div class="kv">
+      <b>데이터</b><span>인구보건복지협회 수유정보 알리미 (sooyusil.com) 공개 데이터</span>
+      <b>수집일</b><span id="modalDate">2026-11-29</span>
+      <b>포함 항목</b><span>시설명 · 주소 · 상세위치 · 시설 종류(가족/모유수유) · 아빠 이용 여부 · 전화 · 좌표</span>
+      <b>분류</b><span>쇼핑·역·공공기관 등의 유형은 시설명·주소 키워드로 나눈 참고 분류입니다.</span>
+    </div>
+    <p>· 시설 사정은 바뀔 수 있어요. 방문 전 전화로 확인하면 가장 정확합니다.<br>
+       · 목록에 없는 수유실은 수유정보 알리미 홈페이지에서 등록·수정 요청할 수 있어요.</p>
+    <p class="muted">지도: OpenStreetMap · Leaflet · Leaflet.markercluster</p>
+    <button class="mclose" id="modalClose">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var FALLBACK_CDN = [
+    'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+    'https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'
+  ];
+
+  var CAT_LABEL = {
+    transit: '역·터미널·공항', shopping: '쇼핑·마트', highway: '휴게소',
+    public: '공공·문화시설', medical: '병원·의료', education: '학교·교육',
+    hotel: '숙박시설', office: '오피스·사업장', etc: '기타 시설'
+  };
+  var CAT_EMOJI = { transit: '🚇', shopping: '🛍️', highway: '🛣️', public: '🏛️', medical: '🏥',
+    education: '🏫', hotel: '🏨', office: '🏢', etc: '🍼' };
+  var ZONE_FULL = {
+    '서울': '서울특별시', '부산': '부산광역시', '대구': '대구광역시', '인천': '인천광역시',
+    '광주': '광주광역시', '대전': '대전광역시', '울산': '울산광역시', '세종': '세종특별자치시',
+    '경기': '경기도', '강원': '강원특별자치도', '충북': '충청북도', '충남': '충청남도',
+    '전북': '전북특별자치도', '전남': '전라남도', '경북': '경상북도', '경남': '경상남도',
+    '제주': '제주특별자치도'
+  };
+  var ZONE_ORDER = ['서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
+
+  var rooms = [];            // {id,name,zone,city,addr,loc,tel,kind,father,lat,lng,cat,_s}
+  var zoneIndex = {};        // zone -> [cities]
+  var map, clusterLayer, userMarker = null;
+  var state = { q: '', zone: '', city: '', chip: 'all', radius: 0, nearby: false, sortDist: false };
+  var userPos = null;        // {lat,lng}
+  var selectedId = null;
+  var listShown = 0;
+  var currentList = [];
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheetBody');
+  var sheetTitle = document.getElementById('sheetTitle');
+  var radiusBar = document.getElementById('radius');
+  var backBtn = document.getElementById('backBtn');
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 거리 ── */
+  function haversine(a, b) {
+    var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function fmtDist(km) {
+    if (km == null) return '';
+    if (km < 1) return Math.max(10, Math.round(km * 1000 / 10) * 10) + 'm';
+    if (km < 10) return km.toFixed(1) + 'km';
+    return Math.round(km) + 'km';
+  }
+
+  /* ── 필터 ── */
+  function matchesChip(r, chip) {
+    if (chip === 'all') return true;
+    if (chip === 'fam') return r.kind === '3';
+    if (chip === 'mom') return r.kind === '4';
+    if (chip === 'shop') return r.cat === 'shopping' || r.cat === 'highway';
+    if (chip === 'transit') return r.cat === 'transit';
+    if (chip === 'public') return r.cat === 'public';
+    return true;
+  }
+  function searchTokens(q) { return q.trim().toLowerCase().split(/\s+/).filter(Boolean); }
+  function matchesQuery(r, tokens) {
+    if (!tokens.length) return true;
+    for (var i = 0; i < tokens.length; i++) { if (r._s.indexOf(tokens[i]) === -1) return false; }
+    return true;
+  }
+  function filtered() {
+    var tokens = searchTokens(state.q);
+    var out = [];
+    for (var i = 0; i < rooms.length; i++) {
+      var r = rooms[i];
+      if (state.zone && r.zone !== state.zone) continue;
+      if (state.city && r.city !== state.city) continue;
+      if (!matchesChip(r, state.chip)) continue;
+      if (!matchesQuery(r, tokens)) continue;
+      out.push(r);
+    }
+    if (state.nearby && userPos) {
+      for (var j = 0; j < out.length; j++) out[j]._d = haversine(userPos, out[j]);
+      out.sort(function (a, b) { return a._d - b._d; });
+      if (state.radius > 0) out = out.filter(function (r) { return r._d <= state.radius; });
+    } else {
+      for (var k = 0; k < out.length; k++) out[k]._d = null;
+    }
+    return out;
+  }
+
+  /* ── 지도 ── */
+  function pinIcon(kind, sel) {
+    return L.divIcon({
+      className: '', iconSize: sel ? [26, 26] : [20, 20],
+      iconAnchor: sel ? [13, 13] : [10, 10],
+      html: '<div class="pin ' + (kind === '3' ? 'fam' : 'mom') + (sel ? ' sel' : '') + '"></div>'
+    });
+  }
+  function clusterIcon(c) {
+    var n = c.getChildCount(), size = n < 10 ? 34 : n < 100 ? 40 : 48;
+    var cls = 'cluster' + (n < 10 ? ' small' : '');
+    return L.divIcon({
+      html: '<div class="' + cls + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + (n < 100 ? 12.5 : 12) + 'px">' + n + '</div>',
+      className: '', iconSize: [size, size]
+    });
+  }
+
+  function renderMarkers(list) {
+    clusterLayer.clearLayers();
+    var markers = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var m = L.marker([r.lat, r.lng], { icon: pinIcon(r.kind, r.id === selectedId), title: r.name, riseOnHover: true });
+      m._rid = r.id;
+      m.on('click', (function (room) { return function () { openDetail(room, true); }; })(r));
+      markers.push(m);
+    }
+    clusterLayer.addLayers(markers);
+  }
+
+  function fitToList(list, animate) {
+    if (!list.length) return;
+    var b = L.latLngBounds([list[0].lat, list[0].lng], [list[0].lat, list[0].lng]);
+    for (var i = 1; i < list.length; i++) b.extend([list[i].lat, list[i].lng]);
+    var isMobile = window.innerWidth < 640;
+    map.fitBounds(b, {
+      paddingTopLeft: isMobile ? [26, 250] : [40, 250],
+      paddingBottomRight: isMobile ? [26, 40] : [40, 40],
+      maxZoom: list.length === 1 ? 16 : 13,
+      animate: animate !== false
+    });
+  }
+
+  function applyFilter(opts) {
+    opts = opts || {};
+    var list = filtered();
+    renderMarkers(list);
+    updateCounts();
+    if (opts.openList !== false && (state.nearby || state.q || state.zone || state.chip !== 'all')) {
+      showList(list, opts.title);
+    } else if (sheet.classList.contains('open')) {
+      showList(list, opts.title);
+    }
+    if (opts.fit && list.length) fitToList(list, opts.animate);
+    if (opts.fit && list.length === 0) { /* keep view */ }
+  }
+
+  function baseFiltered() {
+    var tokens = searchTokens(state.q), out = [];
+    for (var i = 0; i < rooms.length; i++) {
+      var r = rooms[i];
+      if (state.zone && r.zone !== state.zone) continue;
+      if (state.city && r.city !== state.city) continue;
+      if (!matchesQuery(r, tokens)) continue;
+      out.push(r);
+    }
+    return out;
+  }
+
+  function updateCounts() {
+    var base = baseFiltered();
+    var c = { all: base.length, fam: 0, mom: 0, shop: 0, transit: 0, public: 0 };
+    for (var i = 0; i < base.length; i++) {
+      var r = base[i];
+      if (r.kind === '3') c.fam++;
+      if (r.kind === '4') c.mom++;
+      if (r.cat === 'shopping' || r.cat === 'highway') c.shop++;
+      if (r.cat === 'transit') c.transit++;
+      if (r.cat === 'public') c.public++;
+    }
+    ['all','fam','mom','shop','transit','public'].forEach(function (k) {
+      var el = document.getElementById('n-' + k);
+      if (el) el.textContent = c[k].toLocaleString();
+    });
+  }
+
+  /* ── 시트 ── */
+  function openSheet() { sheet.classList.add('open'); }
+  function closeSheet() {
+    sheet.classList.remove('open', 'detail');
+    if (selectedId != null) { selectedId = null; renderMarkers(filtered()); }
+  }
+
+  function listTitle(list) {
+    if (state.nearby && userPos && !state.q && !state.zone) return '내 주변 수유실';
+    if (state.q) return '‘' + state.q + '’ 검색 결과';
+    if (state.city) return state.city + ' 수유실';
+    if (state.zone) return (ZONE_FULL[state.zone] || state.zone) + ' 수유실';
+    return '전국 수유실';
+  }
+
+  function showList(list, title) {
+    sheet.classList.remove('detail');
+    sheetTitle.innerHTML = esc(title || listTitle(list)) + '<span>' + list.length.toLocaleString() + '곳</span>';
+    currentList = list;
+    listShown = 0;
+    renderRadiusBar();
+    sheetBody.innerHTML = '';
+    if (!list.length) {
+      sheetBody.innerHTML = '<div class="empty"><b>조건에 맞는 수유실이 없어요</b>다른 동네 이름이나 시설 종류로 찾아보세요.<br>예: 동탄, 화성, 휴게소, 백화점</div>';
+      openSheet();
+      return;
+    }
+    appendListItems(list);
+    openSheet();
+  }
+
+  function appendListItems(list) {
+    var chunk = list.slice(listShown, listShown + 60);
+    if (listShown === 0) { sheetBody.innerHTML = ''; }
+    var html = '';
+    for (var i = 0; i < chunk.length; i++) {
+      var r = chunk[i];
+      html += '<div class="item" data-id="' + r.id + '" role="button" tabindex="0">' +
+        '<div class="pin-dot ' + (r.kind === '3' ? 'fam' : 'mom') + '">' + (r.kind === '3' ? '👨‍👩‍👧' : '🤱') + '</div>' +
+        '<div class="it-main"><div class="it-top"><div class="it-name">' + esc(r.name) + '</div>' +
+        (r._d != null ? '<div class="it-dist">' + fmtDist(r._d) + '</div>' : '') + '</div>' +
+        '<div class="it-sub">' + esc(r.addr) + (r.loc ? ' · ' + esc(r.loc) : '') + '</div>' +
+        '<div class="it-tags"><span class="tag ' + (r.kind === '3' ? 'fam' : 'mom') + '">' + (r.kind === '3' ? '가족수유실' : '모유수유실') + '</span>' +
+        (r.kind === '3' ? '<span class="tag">아빠 OK</span>' : '') +
+        '<span class="tag">' + CAT_EMOJI[r.cat] + ' ' + CAT_LABEL[r.cat] + '</span></div></div></div>';
+    }
+    var oldMore = sheetBody.querySelector('.more-btn');
+    if (oldMore) oldMore.remove();
+    sheetBody.insertAdjacentHTML('beforeend', html);
+    listShown += chunk.length;
+    if (listShown < list.length) {
+      var btn = document.createElement('button');
+      btn.className = 'more-btn';
+      btn.textContent = '더 보기 (' + listShown.toLocaleString() + ' / ' + list.length.toLocaleString() + ')';
+      btn.onclick = function () { appendListItems(currentList); };
+      sheetBody.appendChild(btn);
+    }
+  }
+
+  function renderRadiusBar() {
+    if (state.nearby && userPos) {
+      radiusBar.style.display = 'flex';
+      var opts = [[0, '전체'], [1, '1km'], [3, '3km'], [5, '5km'], [10, '10km']];
+      radiusBar.innerHTML = opts.map(function (o) {
+        return '<button class="rchip' + (state.radius === o[0] ? ' active' : '') + '" data-r="' + o[0] + '">' + o[1] + '</button>';
+      }).join('');
+    } else {
+      radiusBar.style.display = 'none';
+      radiusBar.innerHTML = '';
+    }
+  }
+
+  function openDetail(r, fromMap) {
+    selectedId = r.id;
+    document.querySelectorAll('.pin.sel').forEach(function (el) { el.classList.remove('sel'); });
+    // 선택 핀 강조를 위해 마커 다시 그림
+    renderMarkers(filtered());
+    var dist = userPos ? haversine(userPos, r) : null;
+    var tel = (r.tel || '').replace(/[^0-9]/g, '');
+    var fullName = esc(r.name);
+    var naver = 'https://map.naver.com/p/search/' + encodeURIComponent(r.name + ' ' + r.addr);
+    var kakao = 'https://map.kakao.com/link/map/' + encodeURIComponent(r.name) + ',' + r.lat + ',' + r.lng;
+    var kakaoTo = 'https://map.kakao.com/link/to/' + encodeURIComponent(r.name) + ',' + r.lat + ',' + r.lng;
+
+    sheet.classList.add('detail');
+    sheetTitle.textContent = '수유실 정보';
+    radiusBar.style.display = 'none';
+    var html = '';
+    html += '<div class="d-name">' + fullName + '</div>';
+    html += '<div class="d-tags">' +
+      '<span class="tag ' + (r.kind === '3' ? 'fam' : 'mom') + '">' + (r.kind === '3' ? '👨‍👩‍👧 가족수유실' : '🤱 모유수유/착유실') + '</span>' +
+      '<span class="tag">' + (r.father === '1' ? '👨 아빠 이용 가능' : '아빠 이용 불가') + '</span>' +
+      '<span class="tag">' + CAT_EMOJI[r.cat] + ' ' + CAT_LABEL[r.cat] + '</span>' +
+      (dist != null ? '<span class="tag">📍 ' + fmtDist(dist) + '</span>' : '') +
+      '</div>';
+    html += '<div class="d-row"><div class="d-k">주소</div><div class="d-v">' + esc(r.addr) +
+      '<button class="copy" id="copyAddr">복사</button></div></div>';
+    html += '<div class="d-row"><div class="d-k">위치</div><div class="d-v' + (r.loc ? ' highlight' : '') + '">' +
+      (r.loc ? esc(r.loc) : '<span style="color:#93a29e">상세위치 정보 없음</span>') + '</div></div>';
+    html += '<div class="d-row"><div class="d-k">전화</div><div class="d-v">' +
+      (r.tel ? '<a href="tel:' + tel + '" style="color:var(--teal);font-weight:600">' + esc(r.tel) + '</a>' : '<span style="color:#93a29e">등록된 번호 없음</span>') +
+      '</div></div>';
+    html += '<div class="d-actions">';
+    if (r.tel) html += '<a class="act primary" href="tel:' + tel + '">📞 전화하기</a>';
+    html += '<a class="act naver" href="' + naver + '" target="_blank" rel="noopener">네이버지도</a>';
+    html += '<a class="act kakao" href="' + kakao + '" target="_blank" rel="noopener">카카오맵</a>';
+    html += '<a class="act" href="' + kakaoTo + '" target="_blank" rel="noopener">🚗 길찾기</a>';
+    html += '</div>';
+    if (r.kind === '3') {
+      html += '<div class="d-note"><b>가족수유실</b>이라 아빠도 함께 들어갈 수 있어요. 이런 수유실은 <b>기저귀 교환대</b>를 함께 갖춘 경우가 많습니다. 방문 전 전화로 확인하면 더 확실해요.</div>';
+    } else {
+      html += '<div class="d-note">모유수유·착유를 위한 공간이에요. 기저귀 교환대가 따로 있는지는 방문 전 전화로 확인해 보세요.</div>';
+    }
+    sheetBody.innerHTML = html;
+    var cp = $('copyAddr');
+    if (cp) cp.onclick = function () {
+      var txt = r.addr;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { toast('주소를 복사했어요'); });
+      } else {
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('주소를 복사했어요'); } catch (e) {}
+        ta.remove();
+      }
+    };
+    openSheet();
+    sheetBody.scrollTop = 0;
+    map.panInside([r.lat, r.lng], {
+      paddingTopLeft: [30, 260],
+      paddingBottomRight: [30, Math.min(window.innerHeight * 0.5, 380)]
+    });
+    if (map.getZoom() < 14) map.setView([r.lat, r.lng], 15, { animate: true });
+  }
+
+  /* ── 선택 UI ── */
+  function fillZones() {
+    var html = '<option value="">시/도 전체</option>';
+    ZONE_ORDER.forEach(function (z) {
+      if (!zoneIndex[z]) return;
+      html += '<option value="' + z + '">' + (ZONE_FULL[z] || z) + '</option>';
+    });
+    $('zoneSel').innerHTML = html;
+  }
+  function fillCities(zone) {
+    var sel = $('citySel');
+    if (!zone) {
+      sel.innerHTML = '<option value="">시/군/구 전체</option>';
+      sel.disabled = true;
+      return;
+    }
+    sel.disabled = false;
+    var cities = zoneIndex[zone] || [];
+    var html = '<option value="">시/군/구 전체</option>';
+    cities.forEach(function (c) { html += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+    sel.innerHTML = html;
+  }
+
+  /* ── 이벤트 ── */
+  function bindEvents() {
+    var q = $('q'), box = $('searchBox'), deb;
+    q.addEventListener('input', function () {
+      box.classList.toggle('has-q', !!q.value);
+      clearTimeout(deb);
+      deb = setTimeout(function () {
+        state.q = q.value.trim();
+        applyFilter({ openList: true, fit: state.q.length >= 2 });
+      }, 160);
+    });
+    q.addEventListener('search', function () { if (!q.value) { state.q = ''; applyFilter({ openList: true, fit: false }); } });
+
+    $('clearQ').onclick = function () {
+      q.value = ''; box.classList.remove('has-q'); state.q = '';
+      applyFilter({ openList: !!sheet.classList.contains('open'), fit: false });
+    };
+
+    $('zoneSel').onchange = function () {
+      state.zone = this.value; state.city = '';
+      fillCities(state.zone);
+      applyFilter({ openList: true, fit: !!state.zone });
+    };
+    $('citySel').onchange = function () {
+      state.city = this.value;
+      applyFilter({ openList: true, fit: !!state.city });
+    };
+
+    document.getElementById('chips').addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip'); if (!chip) return;
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      state.chip = chip.dataset.chip;
+      applyFilter({ openList: state.chip !== 'all' || !!state.q || !!state.zone, fit: state.chip !== 'all' });
+    });
+
+    radiusBar.addEventListener('click', function (e) {
+      var b = e.target.closest('.rchip'); if (!b) return;
+      state.radius = Number(b.dataset.r) || 0;
+      applyFilter({ openList: true, fit: state.radius > 0 });
+    });
+
+    sheetBody.addEventListener('click', function (e) {
+      var it = e.target.closest('.item');
+      if (!it) return;
+      var id = Number(it.dataset.id);
+      var r = rooms.find(function (x) { return x.id === id; });
+      if (r) openDetail(r, false);
+    });
+
+    $('sheetClose').onclick = closeSheet;
+    backBtn.onclick = function () {
+      selectedId = null;
+      renderMarkers(filtered());
+      var list = (currentList && currentList.length) ? currentList : filtered();
+      showList(list, listTitle(list));
+    };
+
+    $('locateBtn').onclick = locateMe;
+
+    $('infoBtn').onclick = function () { $('infoModal').classList.add('open'); };
+    $('modalClose').onclick = function () { $('infoModal').classList.remove('open'); };
+    $('infoModal').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+
+    // 지도 빈 곳 클릭 시 상세 닫기
+    map.on('click', function () {
+      if (sheet.classList.contains('detail')) {
+        selectedId = null; renderMarkers(filtered());
+        if (currentList.length) showList(currentList, listTitle(currentList)); else closeSheet();
+      }
+    });
+  }
+
+  function locateMe() {
+    var btn = $('locateBtn');
+    if (!navigator.geolocation) { toast('이 브라우저에서는 위치를 사용할 수 없어요'); return; }
+    btn.textContent = '찾는 중…';
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      btn.textContent = '📍 내 주변'; btn.disabled = false; btn.classList.add('on');
+      userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      state.nearby = true; state.radius = 0; state.sortDist = true;
+      if (userMarker) map.removeLayer(userMarker);
+      userMarker = L.marker([userPos.lat, userPos.lng], {
+        icon: L.divIcon({
+          className: '', iconSize: [16, 16], iconAnchor: [8, 8],
+          html: '<div class="user-pulse"></div><div class="user-dot"></div>'
+        }),
+        interactive: false, zIndexOffset: 1000
+      }).addTo(map);
+      var list = filtered();
+      renderMarkers(list);
+      updateCounts();
+      showList(list, '내 주변 수유실');
+      map.setView([userPos.lat, userPos.lng], 14, { animate: true });
+      toast('현재 위치에서 가까운 순으로 정렬했어요');
+    }, function (err) {
+      btn.textContent = '📍 내 주변'; btn.disabled = false;
+      if (err && err.code === 1) toast('위치 권한을 허용하면 가까운 수유실을 찾아드려요');
+      else toast('위치를 확인하지 못했어요. 잠시 후 다시 시도해 주세요');
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
+
+  /* ── 초기화 ── */
+  function initMap() {
+    map = L.map('map', {
+      zoomControl: false,
+      attributionControl: true,
+      preferCanvas: false,
+      worldCopyJump: true,
+      minZoom: 6,
+      maxZoom: 19
+    }).setView([36.3, 127.8], 7);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    clusterLayer = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+      disableClusteringAtZoom: 17,
+      maxClusterRadius: 52,
+      iconCreateFunction: clusterIcon,
+      removeOutsideVisibleBounds: true,
+      animate: true
+    });
+    map.addLayer(clusterLayer);
+  }
+
+  function loadData() {
+    return fetch('data.json?v=3', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) { return d; });
+  }
+
+  function boot(data) {
+    var rows = data.rooms;
+    var byZone = {};
+    rooms = rows.map(function (a) {
+      var r = {
+        id: a[0], name: a[1], zone: a[2], city: a[3], addr: a[4], loc: a[5] || '',
+        tel: a[6] || '', kind: String(a[7]), father: String(a[8]), lat: a[9], lng: a[10], cat: a[11] || 'etc'
+      };
+      r._s = (r.name + ' ' + r.addr + ' ' + r.loc + ' ' + r.city + ' ' + (ZONE_FULL[r.zone] || r.zone)).toLowerCase();
+      if (!byZone[r.zone]) byZone[r.zone] = {};
+      byZone[r.zone][r.city] = 1;
+      return r;
+    });
+    zoneIndex = {};
+    Object.keys(byZone).forEach(function (z) { zoneIndex[z] = Object.keys(byZone[z]).sort(); });
+
+    $('totalCount').textContent = rooms.length.toLocaleString();
+    $('modalCount').textContent = rooms.length.toLocaleString();
+    if (data.meta && data.meta.collected) $('modalDate').textContent = data.meta.collected + ' 수집';
+
+    fillZones();
+    fillCities('');
+    initMap();
+    bindEvents();
+    renderMarkers(rooms);
+    updateCounts();
+
+    var isMobile = window.innerWidth < 640;
+    map.fitBounds([[33.1, 125.0], [38.6, 131.6]], {
+      paddingTopLeft: isMobile ? [10, 240] : [40, 240],
+      paddingBottomRight: isMobile ? [10, 20] : [40, 20]
+    });
+  }
+
+  function fail(err) {
+    console.error('[수유실 지도] 데이터 로드 실패', err);
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;' +
+      'background:#f6f8f7;padding:28px;text-align:center;font-size:14px;line-height:1.7;color:#42544f';
+    el.innerHTML = '<div><div style="font-size:34px;margin-bottom:10px">🍼</div>' +
+      '<b style="font-size:16px">수유실 데이터를 불러오지 못했어요</b><br>' +
+      '잠시 후 새로고침 해 주세요.<br><span style="font-size:11.5px;color:#93a29e">' + esc(err && err.message || err) + '</span></div>';
+    document.body.appendChild(el);
+  }
+
+  function ensureLeaflet() {
+    return new Promise(function (resolve, reject) {
+      var tries = 0;
+      (function check() {
+        if (window.L && L.markerClusterGroup) return resolve();
+        if (tries >= 20) return reject(new Error('지도 라이브러리를 불러오지 못했어요'));
+        tries++;
+        setTimeout(check, 250);
+      })();
+    });
+  }
+
+  window.addEventListener('load', function () {
+    ensureLeaflet().then(loadData).then(boot).catch(fail);
+  });
+})();
+</script>
+</body>
+</html>
