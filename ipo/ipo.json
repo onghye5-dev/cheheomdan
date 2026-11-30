@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30 08:23",
+ "updated_at": "2026-12-01 08:22",
  "sources": [
   "38커뮤니케이션(38.co.kr)",
   "아이피오스탁(ipostock.co.kr)"
@@ -20,16 +20,16 @@
     13000,
     16500
    ],
-   "price": null,
+   "price": 16500,
    "brokers": [
     "신영증권"
    ],
    "sub_competition": null,
-   "inst_competition": null,
-   "lockup": null,
+   "inst_competition": "933.57:1",
+   "lockup": "1.78%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2343",
    "is_spac": false,
-   "status": "청약예정"
+   "status": "청약중"
   },
   {
    "id": "2354",
@@ -46,7 +46,7 @@
     2000,
     2000
    ],
-   "price": null,
+   "price": 2000,
    "brokers": [
     "우리투자증권"
    ],
@@ -426,7 +426,7 @@
    "lockup": "0.57%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2352",
    "is_spac": false,
-   "status": "상장대기"
+   "status": "상장완료"
   },
   {
    "id": "2357",
