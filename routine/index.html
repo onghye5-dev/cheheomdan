@@ -114,9 +114,10 @@
   tr.k-bath .t-name{color:var(--peach)}
   tr.k-wake .t-name{color:#7a4b00}
   tr.k-wake td{background:#fff9ec}
-  tr.k-now td{background:#fff;border-top:1.5px dashed #9edfd4;border-bottom:1.5px dashed #9edfd4}
+  tr.k-now td{background:#f4fbf9;border-top:1.5px dashed #9edfd4;border-bottom:1.5px dashed #9edfd4;padding:6px 0}
   .now-pill{display:inline-block;background:var(--teal);color:#fff;font-size:9.5px;font-weight:800;
-    border-radius:999px;padding:2px 7px}
+    border-radius:999px;padding:2px 7px;margin-right:6px}
+  .now-sub{font-size:10.5px;color:var(--teal-deep);font-weight:700}
   .lock-dot{font-size:9px;color:var(--teal);margin-left:3px}
 
   .ww td{font-size:12.5px;padding:7px 0;border-bottom:1px solid #f1f6f5}
@@ -645,9 +646,27 @@
     });
     rows.sort(function (a, b) { return a.t - b.t; });
 
+    // 지금 시각 표시줄
+    if (now >= plan.wake && now <= plan.night.start + 180) {
+      var nInfo = nowInfo(plan, now);
+      var insertAt = rows.length;
+      for (var z = 0; z < rows.length; z++) { if (rows[z].t > now) { insertAt = z; break; } }
+      rows.splice(insertAt, 0, {
+        t: now, kind: 'now', nowRow: true,
+        time: '', name: '', right: '',
+        label: '지금 ' + E.fmt(now),
+        sub: nInfo.value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+      });
+    }
+
     var html = '';
     for (var r = 0; r < rows.length; r++) {
       var row = rows[r];
+      if (row.nowRow) {
+        html += '<tr class="k-now"><td colspan="3"><span class="now-pill">' + row.label + '</span>' +
+          '<span class="now-sub">' + esc(row.sub) + '</span></td></tr>';
+        continue;
+      }
       html += '<tr class="k-' + row.kind + '">' +
         '<td class="t-time">' + row.time + '</td>' +
         '<td class="t-name">' + row.name + (row.badge ? '<span class="badge">' + row.badge + '</span>' : '') +
@@ -667,7 +686,7 @@
       var w = plan.windows[i];
       var out = (w.minutes < S.wwMin - 1 || w.minutes > S.wwMax + 1);
       html += '<tr><td class="wl">' + w.label + '</td><td class="wv ' + (out ? 'warn-v' : 'ok-v') + '">' +
-        E.fmtDur(w.minutes) + '<small>' + w.minutes + '분</small></td></tr>';
+        E.fmtDur(w.minutes) + '<small>(' + w.minutes + '분)</small></td></tr>';
     }
     $('wwRows').innerHTML = html;
   }
@@ -701,6 +720,8 @@
     for (var i = 0; i < plan.feeds.length; i++) if (plan.feeds[i].locked) count++;
     for (var j = 0; j < plan.naps.length; j++) if (plan.naps[j].locked) count++;
     $('lockCount').textContent = count + '개';
+    $('lockCount').style.background = count ? 'var(--teal)' : '#dbe6e4';
+    $('lockCount').style.color = count ? '#fff' : '#7d938f';
     $('lockHint').textContent = count ? '남은 일과만 다시 맞췄어요' : '아직 고정 없음';
 
     var html = '';
