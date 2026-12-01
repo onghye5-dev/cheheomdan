@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01 08:22",
+ "updated_at": "2026-12-02 08:22",
  "sources": [
   "38커뮤니케이션(38.co.kr)",
   "아이피오스탁(ipostock.co.kr)"
@@ -51,11 +51,11 @@
     "우리투자증권"
    ],
    "sub_competition": null,
-   "inst_competition": null,
-   "lockup": null,
+   "inst_competition": "1150.14:1",
+   "lockup": "0.00%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2354",
    "is_spac": true,
-   "status": "청약예정"
+   "status": "청약중"
   },
   {
    "id": "2351",
