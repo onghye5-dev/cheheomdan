@@ -878,21 +878,23 @@
     if (!el.classList.contains('tin')) return;
     var kind = el.getAttribute('data-kind');
     var idx = +el.getAttribute('data-idx');
+    var val = el.value;
     if (kind === 'feed') {
-      if (el.value) state.feedLocks[idx] = el.value;
-    } else {
-      var part = el.getAttribute('data-part');
-      var cur = state.napLocks[idx] || {
-        start: E.fmt(lastPlan.naps[idx].start), end: E.fmt(lastPlan.naps[idx].end)
-      };
-      cur[part] = el.value;
-      if (cur.start && cur.end) {
-        if (E.parseTime(cur.end) <= E.parseTime(cur.start)) {
-          toast('시작보다 종료가 빨라 그 낮잠은 자동으로 계산했어요');
-        } else {
-          state.napLocks[idx] = { start: cur.start, end: cur.end };
-        }
-      }
+      if (val) state.feedLocks[idx] = val;
+      save(); render();
+      return;
+    }
+    var part = el.getAttribute('data-part');
+    var stored = state.napLocks[idx];
+    var cur = stored
+      ? { start: stored.start, end: stored.end }
+      : { start: E.fmt(lastPlan.naps[idx].start), end: E.fmt(lastPlan.naps[idx].end) };
+    if (val) cur[part] = val;
+    var s = E.parseTime(cur.start), en = E.parseTime(cur.end);
+    if (s !== null && en !== null && en > s) {
+      state.napLocks[idx] = { start: cur.start, end: cur.end };
+    } else if (val) {
+      toast('시작보다 종료가 빨라 그 낮잠은 그대로 두었어요');
     }
     save(); render();
   });
