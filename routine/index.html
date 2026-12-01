@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#f2f7f6" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>이도 하루 일과표 · 5개월 아기 루틴 계산기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BC%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f2f7f6; --ink:#10201e; --muted:#5d716e; --dim:#90a3a0;
+    --card:#ffffff; --line:#e3ecea;
+    --teal:#0f9d8f; --teal-soft:#e2f5f1; --teal-deep:#0b7a70;
+    --mint:#12b886; --mint-soft:#e6f8f1;
+    --peach:#e8824f; --peach-soft:#fdeee5;
+    --night:#4b4f9e; --night-soft:#eeeefb;
+    --amber:#9a6a00; --amber-soft:#fff5e2;
+    --pink:#d94f86; --pink-soft:#fdeaf2;
+    --radius:18px; --radius-sm:12px;
+    --shadow:0 6px 20px rgba(16,60,54,.07);
+    --safe-b:env(safe-area-inset-bottom,0px);
+    --safe-t:env(safe-area-inset-top,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;font-size:15px;line-height:1.45;word-break:keep-all}
+  body{padding-bottom:calc(86px + var(--safe-b))}
+  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;font-size:inherit}
+  input,textarea,select{font-family:inherit;color:var(--ink)}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+
+  /* ---------- header ---------- */
+  .top{background:linear-gradient(158deg,#0b6a62 0%,#0f9d8f 52%,#2ec4a6 100%);
+    color:#fff;padding:calc(13px + var(--safe-t)) 0 20px;border-radius:0 0 26px 26px;
+    box-shadow:0 10px 26px rgba(15,157,143,.22)}
+  .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .brand{display:flex;gap:9px;align-items:center;min-width:0}
+  .brand-emoji{font-size:23px;line-height:1}
+  .brand-title{font-size:18px;font-weight:800;letter-spacing:-.5px}
+  .brand-sub{font-size:11.5px;color:#d3f2ec;margin-top:2px}
+  .chips-top{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+  .date-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+  .now-card{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.24);
+    border-radius:16px;padding:11px 13px;margin-top:13px;backdrop-filter:blur(6px)}
+  .now-label{font-size:10.5px;color:#d3f2ec;font-weight:800;letter-spacing:.2px;display:flex;justify-content:space-between}
+  .now-value{font-size:16px;font-weight:800;margin-top:3px;line-height:1.35}
+  .now-value .soft{font-weight:600;font-size:12px;color:#e2faf5}
+  .progress{height:6px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:9px;overflow:hidden}
+  .progress > i{display:block;height:100%;width:0;background:#a8f5df;border-radius:99px;transition:width .3s}
+  .progress-txt{font-size:10.5px;color:#d3f2ec;margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+
+  /* ---------- cards ---------- */
+  .sec{margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 13px}
+  .card + .card{margin-top:11px}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .card-h .ic{width:26px;height:26px;border-radius:9px;background:var(--teal-soft);color:var(--teal-deep);
+    display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .card-t{font-size:14.5px;font-weight:800;letter-spacing:-.3px;flex:1}
+  .card-s{font-size:10.5px;color:var(--dim);font-weight:700}
+  .sub-t{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.3px;margin:14px 0 6px}
+
+  /* ---------- inputs ---------- */
+  .fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .fcell{min-width:0}
+  .flabel{font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:4px;display:flex;
+    align-items:center;justify-content:space-between;gap:2px;padding-left:2px}
+  .xbtn{font-size:10px;color:var(--dim);padding:0 2px;line-height:1}
+  .xbtn:active{color:var(--pink)}
+  input[type=time]{width:100%;font-size:14px;font-weight:700;color:var(--ink);
+    border:1px solid #dfe9e7;background:#fbfdfc;border-radius:11px;padding:9px 6px;outline:none;
+    text-align:center;min-height:40px;-webkit-appearance:none}
+  input[type=time]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,157,143,.11);background:#fff}
+  input[type=time].locked{border-color:var(--teal);background:var(--teal-soft);font-weight:800}
+  .fhint{font-size:10.5px;color:var(--dim);margin:8px 2px 0;line-height:1.5}
+  .memo-toggle{display:flex;align-items:center;gap:6px;margin-top:11px;font-size:12px;
+    font-weight:800;color:var(--teal-deep);padding:2px 0}
+  .memowrap{margin-top:8px;display:none}
+  .memowrap.on{display:block}
+  textarea{width:100%;font-size:13px;line-height:1.5;border:1px solid #dfe9e7;background:#fbfdfc;
+    border-radius:12px;padding:10px 11px;outline:none;resize:vertical;min-height:58px}
+  textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,157,143,.11);background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{padding:6px 10px;border-radius:999px;border:1px solid #e0e9e7;background:#f8fbfa;
+    font-size:11.5px;font-weight:700;color:#41615c}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse}
+  .tl{table-layout:fixed}
+  .tl th{font-size:10px;color:var(--dim);font-weight:800;text-align:left;padding:0 0 6px;
+    border-bottom:1px solid var(--line);letter-spacing:.2px}
+  .tl th.c3{text-align:right}
+  .tl td{padding:8px 0;border-bottom:1px solid #f1f6f5;vertical-align:middle;font-size:12.5px}
+  .tl tr:last-child td{border-bottom:0}
+  .c1{width:86px}
+  .c3{width:104px;text-align:right}
+  .t-time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px;font-size:12px;white-space:nowrap}
+  .t-name{font-weight:700;color:#22302e;padding-right:4px}
+  .t-right{text-align:right;font-size:12px;font-weight:800;color:#2c403d}
+  .t-right .s{display:block;font-size:10px;font-weight:700;color:var(--dim);margin-top:1px}
+  .badge{display:inline-block;font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px;
+    background:var(--teal-soft);color:var(--teal-deep);margin-left:4px;vertical-align:1px}
+  tr.k-nap .t-name{color:var(--teal-deep)}
+  tr.k-nap td{background:linear-gradient(90deg,rgba(226,245,241,.55),rgba(255,255,255,0))}
+  tr.k-feed .t-name{color:#2b3a37}
+  tr.k-night .t-name{color:var(--night)}
+  tr.k-night td{background:var(--night-soft)}
+  tr.k-bath .t-name{color:var(--peach)}
+  tr.k-wake .t-name{color:#7a4b00}
+  tr.k-wake td{background:#fff9ec}
+  tr.k-now td{background:#fff;border-top:1.5px dashed #9edfd4;border-bottom:1.5px dashed #9edfd4}
+  .now-pill{display:inline-block;background:var(--teal);color:#fff;font-size:9.5px;font-weight:800;
+    border-radius:999px;padding:2px 7px}
+  .lock-dot{font-size:9px;color:var(--teal);margin-left:3px}
+
+  .ww td{font-size:12.5px;padding:7px 0;border-bottom:1px solid #f1f6f5}
+  .ww tr:last-child td{border-bottom:0}
+  .ww .wl{font-weight:700;color:#2b3a37}
+  .ww .wv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ww .wv small{font-weight:700;color:var(--dim);font-size:10px;margin-left:3px}
+  .ok-v{color:var(--teal-deep)}
+  .warn-v{color:var(--peach)}
+
+ /* ---------- summary ---------- */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .stat{border:1px solid var(--line);border-radius:13px;padding:9px 10px;background:#fbfdfc}
+  .stat .k{font-size:10px;font-weight:800;color:var(--dim)}
+  .stat .v{font-size:15px;font-weight:900;margin-top:2px;letter-spacing:-.4px}
+  .stat .x{font-size:10px;color:var(--dim);margin-top:1px;font-weight:600;line-height:1.35}
+  .stat.wide{grid-column:1 / -1}
+  .strip{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+  .strip i{display:block;height:100%}
+  .strip .night{background:#6468b8}
+  .strip .awake{background:#d8f3ec}
+  .strip .nap{background:var(--teal)}
+  .strip-axis{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);margin-top:3px;font-weight:700}
+  .legend{display:flex;gap:12px;margin-top:7px;font-size:10px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+  .legend span{display:flex;align-items:center;gap:4px}
+  .legend b{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  /* ---------- notices ---------- */
+  .notice{display:flex;gap:7px;border-radius:12px;padding:9px 10px;font-size:11.5px;line-height:1.5;
+    margin-bottom:7px;border:1px solid}
+  .notice:last-child{margin-bottom:0}
+  .notice.info{background:var(--amber-soft);border-color:#f4e4c2;color:#7a5500}
+  .notice.warn{background:var(--peach-soft);border-color:#f8d9c7;color:#8b3f14}
+  .notice .ni{flex-shrink:0;font-size:12px}
+  .note-line{display:flex;gap:6px;font-size:11.5px;color:var(--teal-deep);background:var(--teal-soft);
+    border-radius:10px;padding:8px 10px;margin-top:7px;line-height:1.45}
+
+  /* ---------- lock panel ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel + .panel{margin-top:11px}
+  .panel-h{display:flex;align-items:center;gap:8px;padding:13px;width:100%;text-align:left}
+  .panel-h .ic{width:26px;height:26px;border-radius:9px;background:var(--teal-soft);display:flex;
+    align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+  .panel-h .tt{font-size:14px;font-weight:800;letter-spacing:-.3px;flex:1;min-width:0}
+  .panel-h .cnt{font-size:10px;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;
+    padding:2px 7px;white-space:nowrap}
+  .panel-h .arw{font-size:11px;color:var(--dim);transition:transform .18s}
+  .panel.open .panel-h .arw{transform:rotate(180deg)}
+  .panel-b{display:none;padding:0 13px 13px}
+  .panel.open .panel-b{display:block}
+  .phint{font-size:10.5px;color:var(--muted);line-height:1.5;margin:0 0 9px;padding:8px 9px;
+    background:#f6faf9;border-radius:10px}
+  .lrow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #f2f7f6}
+  .lrow:last-child{border-bottom:0}
+  .lrow.wrap{flex-wrap:wrap;align-items:center}
+  .lname{font-size:12px;font-weight:800;color:#2b3a37;width:52px;flex-shrink:0}
+  .lrow input[type=time]{padding:7px 4px;min-height:34px;font-size:12.5px;border-radius:9px;width:78px;flex:0 0 auto}
+  .lrow input[type=time].e{width:78px}
+  .tilde{color:var(--dim);font-size:11px;font-weight:800}
+  .mini-btn{font-size:10.5px;font-weight:800;color:#41615c;background:#f1f6f5;border:1px solid #e2ebe9;
+    border-radius:8px;padding:6px 7px;min-height:32px;white-space:nowrap}
+  .mini-btn:active{background:#e6f2ef}
+  .pin{font-size:10.5px;font-weight:800;border:1px solid #dde8e6;background:#fff;color:var(--dim);
+    border-radius:8px;padding:6px 8px;min-height:32px;white-space:nowrap}
+  .pin.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .lock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+  .linkbtn{font-size:11px;font-weight:800;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- settings ---------- */
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sgrid .fcell label{display:block;font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:4px;padding-left:2px}
+  input[type=number],select{width:100%;font-size:13.5px;font-weight:700;border:1px solid #dfe9e7;
+    background:#fbfdfc;border-radius:11px;padding:9px 10px;outline:none;min-height:40px;-webkit-appearance:none}
+  input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,157,143,.11);background:#fff}
+
+  /* ---------- guide ---------- */
+  .guide{font-size:11.8px;line-height:1.65;color:#3b524e}
+  .guide b{color:var(--teal-deep)}
+  .guide .g{border-left:2.5px solid #cfeee7;padding:2px 0 2px 10px;margin-bottom:9px}
+  .guide .g:last-child{margin-bottom:0}
+  .guide .gt{font-weight:800;color:#1f3833;display:block;margin-bottom:1px}
+
+  /* ---------- bottom bar ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 14px calc(9px + var(--safe-b))}
+  .bar-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 14px;
+    border-radius:13px;font-size:14px;font-weight:800;min-height:46px;border:1px solid transparent}
+  .btn.primary{background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(15,157,143,.28)}
+  .btn.primary:active{background:var(--teal-deep)}
+  .btn.ghost{background:#f2f7f6;border-color:#e2ebe9;color:#41615c;font-size:13px;padding:12px 12px}
+  .save{font-size:10px;color:var(--dim);text-align:center;margin-top:6px;font-weight:700}
+
+  #toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translate(-50%,14px);
+    background:#0f2b27;color:#fff;font-size:12.5px;font-weight:700;padding:10px 15px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:88%;text-align:center}
+  #toast.show{opacity:.96;transform:translate(-50%,0)}
+
+  .modal{position:fixed;inset:0;z-index:80;background:rgba(10,30,27,.45);display:none;
+    align-items:flex-end;justify-content:center;padding:0}
+  .modal.on{display:flex}
+  .modal-in{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;
+    padding:16px 14px calc(16px + var(--safe-b));max-height:86vh;display:flex;flex-direction:column}
+  .modal-t{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .modal textarea{flex:1;min-height:240px;font-size:12px;line-height:1.5;font-family:-apple-system,sans-serif}
+  .modal-acts{display:flex;gap:8px;margin-top:10px}
+  .modal-acts .btn{flex:1}
+  .foot{margin:16px 0 4px;font-size:10px;color:var(--dim);text-align:center;line-height:1.65;padding:0 8px}
+  .empty{font-size:11.5px;color:var(--dim);text-align:center;padding:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-emoji">🍼</div>
+        <div>
+          <div class="brand-title">이도 하루 일과표</div>
+          <div class="brand-sub" id="brandSub">5개월 · 분 단위 자동 계산</div>
+        </div>
+      </div>
+      <div class="chips-top">
+        <span class="date-chip" id="dateChip">12/1 (화)</span>
+        <span class="date-chip" id="dplus">D+157</span>
+      </div>
+    </div>
+    <div class="now-card">
+      <div class="now-label"><span>지금 <span id="nowTime">--:--</span></span><span id="nowTag">오늘</span></div>
+      <div class="now-value" id="nowValue">계산 중…</div>
+      <div class="progress"><i id="nowBar"></i></div>
+      <div class="progress-txt"><span id="nowFrom"></span><span id="nowTo"></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 오늘의 일과 입력 -->
+  <section class="sec">
+    <div class="card">
+      <div class="card-h">
+        <span class="ic">✏️</span>
+        <span class="card-t">오늘의 일과</span>
+        <span class="card-s">바꾸면 바로 다시 계산</span>
+      </div>
+      <div class="fgrid">
+        <div class="fcell">
+          <div class="flabel"><span>기상</span></div>
+          <input type="time" id="wake" value="07:30" step="60" />
+        </div>
+        <div class="fcell">
+          <div class="flabel"><span>첫수</span><button class="xbtn" data-clear="firstFeed" aria-label="첫수 지우기">✕</button></div>
+          <input type="time" id="firstFeed" step="60" />
+        </div>
+        <div class="fcell">
+          <div class="flabel"><span>첫 낮잠</span><button class="xbtn" data-clear="nap1Start" aria-label="첫 낮잠 지우기">✕</button></div>
+          <input type="time" id="nap1Start" step="60" />
+        </div>
+      </div>
+      <p class="fhint">첫수·첫 낮잠을 비우면 <b>기상 직후 수유</b> · <b>첫 깨시 기준 자동</b>으로 계산해요.</p>
+      <div class="memo-toggle" id="memoToggle">
+        <span>＋ 특이사항 적기</span>
+      </div>
+      <div class="memowrap" id="memoWrap">
+        <textarea id="memo" placeholder="예: 낮잠 30분 만에 깼어요 / 오후에 예방접종 / 이앓이로 보챘어요"></textarea>
+        <div class="chips" id="tagChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 알림 -->
+  <section class="sec" id="noticeSec" style="display:none">
+    <div id="notices"></div>
+    <div id="adjustNotes"></div>
+  </section>
+
+  <!-- 일과표 -->
+  <section class="sec">
+    <div class="card">
+      <div class="card-h">
+        <span class="ic">📋</span>
+        <span class="card-t">시간 · 일과</span>
+        <span class="card-s" id="tlSub"></span>
+      </div>
+      <table class="tl">
+        <thead>
+          <tr><th class="c1">시간</th><th>일과</th><th class="c3">소요 · 간격</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 깨시 -->
+  <section class="sec">
+    <div class="card">
+      <div class="card-h">
+        <span class="ic">⏳</span>
+        <span class="card-t">깨시 (깨어 있는 시간)</span>
+        <span class="card-s">권장 2시간~2시간 15분</span>
+      </div>
+      <table class="ww">
+        <tbody id="wwRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 총정리 -->
+  <section class="sec">
+    <div class="card">
+      <div class="card-h">
+        <span class="ic">🌙</span>
+        <span class="card-t">하루 총정리</span>
+        <span class="card-s" id="sumSub"></span>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="strip-axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>24시</span></div>
+      <div class="legend">
+        <span><b style="background:#6468b8"></b>밤잠</span>
+        <span><b style="background:#d8f3ec"></b>깨시</span>
+        <span><b style="background:#0f9d8f"></b>낮잠</span>
+      </div>
+      <div class="stats" id="stats" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 이미 진행한 일과 고정 -->
+  <section class="sec">
+    <div class="panel" id="lockPanel">
+      <button class="panel-h" id="lockToggle">
+        <span class="ic">⏱</span>
+        <span class="tt">이미 진행한 일과 고정</span>
+        <span class="cnt" id="lockCount">0</span>
+        <span class="arw">▼</span>
+      </button>
+      <div class="panel-b">
+        <p class="phint">실제로 먹인·잔 시간을 넣고 <b>고정</b>을 누르면, 그 일과는 건드리지 않고 <b>남은 수유·낮잠·목욕·밤잠</b>만 다시 맞춰요.</p>
+        <div id="lockBody"></div>
+        <div class="lock-foot">
+          <button class="linkbtn" id="lockClear">고정 전체 해제</button>
+          <span class="card-s" id="lockHint"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기본 조건 -->
+  <section class="sec">
+    <div class="panel" id="setPanel">
+      <button class="panel-h" id="setToggle">
+        <span class="ic">⚙️</span>
+        <span class="tt">기본 조건 조정</span>
+        <span class="card-s">기본값 그대로 쓰면 돼요</span>
+        <span class="arw">▼</span>
+      </button>
+      <div class="panel-b">
+        <div class="sgrid">
+          <div class="fcell"><label>막수 시간</label><input type="time" id="sLastFeed" step="60" /></div>
+          <div class="fcell"><label>밤잠 목표</label><input type="time" id="sNight" step="60" /></div>
+          <div class="fcell"><label>깨시 최소(분)</label><input type="number" id="sWwMin" min="60" max="300" step="5" /></div>
+          <div class="fcell"><label>깨시 최대(분)</label><input type="number" id="sWwMax" min="70" max="360" step="5" /></div>
+          <div class="fcell"><label>수유 횟수</label>
+            <select id="sFeedCount"><option value="4">4회</option><option value="5">5회</option><option value="6">6회</option></select>
+          </div>
+          <div class="fcell"><label>목욕 소요(분)</label><input type="number" id="sBathDur" min="5" max="40" step="5" /></div>
+        </div>
+        <div class="lock-foot">
+          <button class="linkbtn" id="setReset">기본값으로</button>
+          <span class="card-s">낮잠 4회 · 총 2시간 40분~3시간 목표</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 변동 대응 -->
+  <section class="sec">
+    <div class="panel" id="tipPanel">
+      <button class="panel-h" id="tipToggle">
+        <span class="ic">💡</span>
+        <span class="tt">변동 생겼을 때 이렇게</span>
+        <span class="arw">▼</span>
+      </button>
+      <div class="panel-b">
+        <div class="guide" id="guide"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    모든 시간은 분 단위로 계산해요. 하루 두 번(낮잠·수유 후) 실제 시간을 고정하면 남은 일과가 다시 맞춰져요.<br />
+    입력한 내용은 이 기기에만 저장돼요.
+  </p>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <button class="btn primary" id="copyBtn">📋 텍스트 복사</button>
+    <button class="btn ghost" id="resetBtn">초기화</button>
+  </div>
+  <div class="save" id="saveDot">자동 저장 켜짐</div>
+</div>
+
+<div id="toast"></div>
+
+<div class="modal" id="copyModal">
+  <div class="modal-in">
+    <div class="modal-t">
+      <span>복사할 내용</span>
+      <button class="linkbtn" id="copyClose">닫기</button>
+    </div>
+    <textarea id="copyText" readonly></textarea>
+    <div class="modal-acts">
+      <button class="btn primary" id="copyAgain">전체 선택 후 복사</button>
+    </div>
+  </div>
+</div>
+
+<script src="./engine.js"></script>
+<script>
+(function () {
+  var E = window.RoutineEngine;
+  var KEY = 'ido-routine-v1';
+  var BIRTH = new Date(2026, 5, 27);      // 이도 2026-06-27 출생
+  var TAGS = ['낮잠 짧음', '밤에 자주 깸', '외출 예정', '이앓이', '예방접종', '어제 늦게 잠', '컨디션 좋음'];
+  var TAG_TIP = {
+    '낮잠 짧음': '낮잠이 30분 안에 깼다면 다음 낮잠을 15~20분 앞당기면 하루가 덜 밀려요.',
+    '밤에 자주 깸': '낮잠을 조금 줄이고 마지막 깨시를 2시간 안쪽으로 맞추면 밤잠이 깊어져요.',
+    '외출 예정': '외출은 수유 직후에 나서고 낮잠 2는 집·차 안에서 맞추면 하루가 유지돼요.',
+    '이앓이': '잇몸이 아픈 날은 깨시를 10분씩 줄이고 쪽잠을 조금 늘려 주세요.',
+    '예방접종': '접종 당일은 낮잠을 넉넉히, 밤잠은 30분 일찍 재워도 좋아요.',
+    '어제 늦게 잠': '기상이 늦었으면 첫 낮잠을 조금 줄이고 낮잠 4까지로 회복해요.',
+    '컨디션 좋음': '컨디션이 좋으면 깨시를 2시간 15분까지 늘려도 괜찮아요.'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function defaultState() {
+    return {
+      wake: '07:30', firstFeed: '', nap1Start: '', memo: '', tags: [],
+      feedLocks: [null, null, null, null, null],
+      napLocks: [null, null, null, null],
+      settings: {}, openMemo: false, openLock: false, openSet: false, openTip: false
+    };
+  }
+
+  var state = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return defaultState();
+      var s = JSON.parse(raw);
+      var d = defaultState();
+      var out = Object.assign(d, s || {});
+      out.feedLocks = (s.feedLocks || d.feedLocks).slice(0, 5);
+      out.napLocks = (s.napLocks || d.napLocks).slice(0, 4);
+      out.settings = s.settings || {};
+      out.tags = Array.isArray(s.tags) ? s.tags : [];
+      return out;
+    } catch (e) { return defaultState(); }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      var d = new Date();
+      $('saveDot').textContent = '자동 저장됨 · ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    } catch (e) { $('saveDot').textContent = '저장 공간을 쓸 수 없어요'; }
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+  /* ---------- 상태 → 엔진 입력 ---------- */
+  function planInput() {
+    return {
+      wake: state.wake, firstFeed: state.firstFeed, nap1Start: state.nap1Start,
+      memo: state.memo, tags: state.tags,
+      feedLocks: state.feedLocks,
+      napLocks: state.napLocks.map(function (l) { return l ? { start: l.start, end: l.end } : null; }),
+      settings: state.settings
+    };
+  }
+
+  /* ---------- 렌더 ---------- */
+  var lastPlan = null;
+
+  function render() {
+    var plan = E.buildPlan(planInput());
+    lastPlan = plan;
+    renderHeader(plan);
+    renderNotices(plan);
+    renderTimeline(plan);
+    renderWindows(plan);
+    renderSummary(plan);
+    renderLocks(plan);
+    renderGuide(plan);
+    document.title = '이도 하루 일과표 · 기상 ' + E.fmt(plan.wake) + ' / 밤잠 ' + E.fmt(plan.night.start);
+  }
+
+  function renderHeader(plan) {
+    var d = new Date();
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    $('dateChip').textContent = (d.getMonth() + 1) + '/' + d.getDate() + ' (' + wk + ')';
+    var days = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - BIRTH) / 86400000);
+    $('dplus').textContent = 'D+' + days;
+    $('brandSub').textContent = '5개월 · D+' + days + ' · 분 단위 자동 계산';
+
+    var now = nowMin();
+    var info = nowInfo(plan, now);
+    $('nowTime').textContent = E.fmt(now);
+    $('nowValue').innerHTML = info.value;
+    $('nowBar').style.width = Math.max(0, Math.min(100, info.pct)) + '%';
+    $('nowFrom').textContent = info.from || '';
+    $('nowTo').textContent = info.to || '';
+    $('nowTag').textContent = info.tag || '';
+  }
+
+  function nowInfo(plan, now) {
+    var w = plan.wake, ns = plan.night.start;
+    if (now < w) {
+      var span = (1440 - ns) + w;
+      var el = (1440 - ns) + now;
+      return {
+        value: '밤잠 자는 중 <span class="soft">· ' + E.fmt(w) + ' 기상까지 ' + E.fmtDur(Math.max(0, w - now)) + '</span>',
+        pct: span ? (el / span * 100) : 0, from: '밤잠 ' + E.fmt(ns), to: '기상 ' + E.fmt(w), tag: '밤'
+      };
+    }
+    if (now >= ns) {
+      return {
+        value: '밤잠 자는 중 <span class="soft">· 내일 기상 ' + E.fmt(w) + '</span>',
+        pct: Math.min(100, (now - ns) / Math.max(1, (1440 - ns) + w) * 100),
+        from: '밤잠 ' + E.fmt(ns), to: '기상 ' + E.fmt(w), tag: '밤'
+      };
+    }
+    for (var i = 0; i < plan.naps.length; i++) {
+      var n = plan.naps[i];
+      if (now >= n.start && now < n.end) {
+        return {
+          value: '낮잠 ' + n.n + ' 자는 중 <span class="soft">· ' + (n.end - now) + '분 남음</span>',
+          pct: (now - n.start) / n.dur * 100,
+          from: '낮잠 ' + n.n + ' ' + E.fmt(n.start), to: E.fmt(n.end) + ' 깨우기', tag: '낮잠'
+        };
+      }
+    }
+    // 다음 일과 찾기
+    var items = [];
+    for (var f = 0; f < plan.feeds.length; f++) items.push({ t: plan.feeds[f].time, name: plan.feeds[f].n + '회 수유', kind: 'feed' });
+    for (var k = 0; k < plan.naps.length; k++) items.push({ t: plan.naps[k].start, name: '낮잠 ' + plan.naps[k].n, kind: 'nap', end: plan.naps[k].end });
+    if (plan.bath) items.push({ t: plan.bath.start, name: '목욕', kind: 'bath' });
+    items.push({ t: plan.night.start, name: '밤잠', kind: 'night' });
+    items.sort(function (a, b) { return a.t - b.t; });
+    var next = null, prevEnd = w;
+    for (var q = 0; q < items.length; q++) {
+      if (items[q].t > now) { next = items[q]; break; }
+      prevEnd = items[q].end || items[q].t;
+    }
+    if (!next) {
+      return { value: '오늘 일과 끝 <span class="soft">· 밤잠 ' + E.fmt(ns) + '</span>', pct: 100, from: '', to: '', tag: '' };
+    }
+    var gap = next.t - now;
+    return {
+      value: next.name + '까지 <span class="soft">' + E.fmtDur(gap) + ' (' + E.fmt(next.t) + ')</span>',
+      pct: (now - prevEnd) / Math.max(1, next.t - prevEnd) * 100,
+      from: (prevEnd === w ? '기상 ' : '') + E.fmt(prevEnd), to: next.name + ' ' + E.fmt(next.t), tag: '다음'
+    };
+  }
+
+  function renderNotices(plan) {
+    var box = $('notices'), notes = $('adjustNotes');
+    box.innerHTML = '';
+    notes.innerHTML = '';
+    var list = plan.warnings || [];
+    if (!list.length) { $('noticeSec').style.display = 'none'; return; }
+    $('noticeSec').style.display = 'block';
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      html += '<div class="notice ' + (list[i].level === 'warn' ? 'warn' : 'info') + '">' +
+        '<span class="ni">' + (list[i].level === 'warn' ? '⚠️' : '💬') + '</span><span>' + esc(list[i].text) + '</span></div>';
+    }
+    box.innerHTML = html;
+    if (plan.notes && plan.notes.length) {
+      notes.innerHTML = plan.notes.map(function (t) {
+        return '<div class="note-line"><span>🔄</span><span>' + esc(t) + '</span></div>';
+      }).join('');
+    }
+  }
+
+  function renderTimeline(plan) {
+    var rows = [];
+    var now = nowMin();
+    rows.push({
+      t: plan.wake, kind: 'wake', time: E.fmt(plan.wake), name: '기상',
+      right: '밤잠 ' + E.fmtDur(plan.summary.nightLen), sub: '마치고'
+    });
+    for (var i = 0; i < plan.feeds.length; i++) {
+      var f = plan.feeds[i];
+      rows.push({
+        t: f.time, kind: 'feed', time: E.fmt(f.time),
+        name: f.n + '회 수유',
+        badge: (i === 0 ? '첫수' : (i === plan.feeds.length - 1 ? '막수' : '')),
+        locked: f.locked,
+        right: f.gap === null ? '' : E.fmtDur(f.gap),
+        sub: f.gap === null ? '' : '수유텀 ' + f.gap + '분'
+      });
+    }
+    for (var k = 0; k < plan.naps.length; k++) {
+      var n = plan.naps[k];
+      rows.push({
+        t: n.start, kind: 'nap', time: E.fmt(n.start) + '~' + E.fmt(n.end),
+        name: '낮잠 ' + n.n, locked: n.locked,
+        right: n.dur + '분',
+        sub: '깨시 ' + E.fmtDur(plan.windows[k].minutes)
+      });
+    }
+    if (plan.bath) {
+      rows.push({
+        t: plan.bath.start, kind: 'bath', time: E.fmt(plan.bath.start) + '~' + E.fmt(plan.bath.end),
+        name: '목욕', right: plan.bath.dur + '분', sub: '막수 ' + (plan.feeds[plan.feeds.length - 1].time - plan.bath.end) + '분 전'
+      });
+    }
+    rows.push({
+      t: plan.night.start, kind: 'night', time: E.fmt(plan.night.start), name: '밤잠',
+      right: E.fmtDur(plan.summary.nightLen),
+      sub: '깨시 ' + E.fmtDur(plan.windows[plan.windows.length - 1].minutes)
+    });
+    rows.sort(function (a, b) { return a.t - b.t; });
+
+    var html = '';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      html += '<tr class="k-' + row.kind + '">' +
+        '<td class="t-time">' + row.time + '</td>' +
+        '<td class="t-name">' + row.name + (row.badge ? '<span class="badge">' + row.badge + '</span>' : '') +
+        (row.locked ? '<span class="lock-dot">🔒</span>' : '') + '</td>' +
+        '<td class="t-right">' + (row.right || '') + (row.sub ? '<span class="s">' + row.sub + '</span>' : '') + '</td></tr>';
+    }
+    $('rows').innerHTML = html;
+    var feedGaps = plan.summary.feedGaps;
+    $('tlSub').textContent = '수유 ' + plan.feeds.length + ' · 낮잠 ' + plan.naps.length +
+      ' · 텀 ' + (feedGaps.avg ? E.fmtDur(feedGaps.avg) : '-');
+  }
+
+  function renderWindows(plan) {
+    var S = plan.settings;
+    var html = '';
+    for (var i = 0; i < plan.windows.length; i++) {
+      var w = plan.windows[i];
+      var out = (w.minutes < S.wwMin - 1 || w.minutes > S.wwMax + 1);
+      html += '<tr><td class="wl">' + w.label + '</td><td class="wv ' + (out ? 'warn-v' : 'ok-v') + '">' +
+        E.fmtDur(w.minutes) + '<small>' + w.minutes + '분</small></td></tr>';
+    }
+    $('wwRows').innerHTML = html;
+  }
+
+  function renderSummary(plan) {
+    var s = plan.summary;
+    var total = 1440;
+    $('strip').innerHTML = plan.strip.map(function (g) {
+      return '<i class="' + g.type + '" style="width:' + (g.min / total * 100).toFixed(3) + '%"></i>';
+    }).join('');
+    $('sumSub').textContent = '기상 ' + E.fmt(plan.wake) + ' ~ 밤잠 ' + E.fmt(plan.night.start);
+
+    var gaps = s.feedGaps;
+    var html = '';
+    html += stat('총 낮잠', E.fmtDur(s.totalNap), '낮잠 ' + s.napDurList.join('·') + '분');
+    html += stat('총 깨시', E.fmtDur(s.totalAwake), s.totalAwake + '분 깨어 있음');
+    html += stat('예상 밤잠', E.fmtDur(s.nightLen), E.fmt(plan.night.start) + '~' + E.fmt(plan.wake) + ' (내일 기상 기준)');
+    html += stat('하루 총 수면', E.fmtDur(s.totalSleep), '밤잠 + 낮잠');
+    html += stat('총 수유', s.feedCount + '회', gaps.list.join('·') + '분');
+    html += stat('수유텀 평균', E.fmtDur(gaps.avg), E.fmtDur(gaps.min) + '~' + E.fmtDur(gaps.max));
+    $('stats').innerHTML = html;
+  }
+
+  function stat(k, v, x) {
+    return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="x">' + esc(x) + '</div></div>';
+  }
+
+  function renderLocks(plan) {
+    var body = $('lockBody');
+    var count = 0;
+    for (var i = 0; i < plan.feeds.length; i++) if (plan.feeds[i].locked) count++;
+    for (var j = 0; j < plan.naps.length; j++) if (plan.naps[j].locked) count++;
+    $('lockCount').textContent = count + '개';
+    $('lockHint').textContent = count ? '남은 일과만 다시 맞췄어요' : '아직 고정 없음';
+
+    var html = '';
+    for (var f = 0; f < plan.feeds.length; f++) {
+      var fd = plan.feeds[f];
+      html += '<div class="lrow" data-kind="feed" data-idx="' + f + '">' +
+        '<span class="lname">수유 ' + fd.n + '</span>' +
+        '<input type="time" class="tin' + (fd.locked ? ' locked' : '') + '" data-kind="feed" data-idx="' + f + '" value="' + E.fmt(fd.time) + '" step="60" />' +
+        '<button class="mini-btn" data-now="feed" data-idx="' + f + '">지금</button>' +
+        '<button class="pin' + (fd.locked ? ' on' : '') + '" data-pin="feed" data-idx="' + f + '">' + (fd.locked ? '고정됨' : '고정') + '</button>' +
+        '</div>';
+    }
+    for (var n = 0; n < plan.naps.length; n++) {
+      var nd = plan.naps[n];
+      html += '<div class="lrow wrap" data-kind="nap" data-idx="' + n + '">' +
+        '<span class="lname">낮잠 ' + nd.n + '</span>' +
+        '<input type="time" class="tin s' + (nd.locked ? ' locked' : '') + '" data-kind="naps" data-idx="' + n + '" data-part="start" value="' + E.fmt(nd.start) + '" step="60" />' +
+        '<span class="tilde">~</span>' +
+        '<input type="time" class="tin e' + (nd.locked ? ' locked' : '') + '" data-kind="naps" data-idx="' + n + '" data-part="end" value="' + E.fmt(nd.end) + '" step="60" />' +
+        '<button class="mini-btn" data-now="napStart" data-idx="' + n + '">시작</button>' +
+        '<button class="mini-btn" data-now="napEnd" data-idx="' + n + '">종료</button>' +
+        '<button class="pin' + (nd.locked ? ' on' : '') + '" data-pin="nap" data-idx="' + n + '">' + (nd.locked ? '고정됨' : '고정') + '</button>' +
+        '</div>';
+    }
+    body.innerHTML = html;
+  }
+
+  function renderGuide(plan) {
+    var tips = [];
+    var S = plan.settings;
+    tips.push({ t: '낮잠이 일찍 깼을 때 (20~30분)', b: '다음 낮잠을 최대 20분 앞당기고, 마지막 쪽잠은 15분으로 줄여 밤잠을 지켜요.' });
+    tips.push({ t: '낮잠이 밀렸을 때 (30분 이상)', b: '다음 깨시에서 10~15분만 회수하고, 막수 20:00은 그대로 두고 밤잠을 20:30 넘기지 않아요.' });
+    tips.push({ t: '수유가 밀렸을 때', b: '막수 20:00은 고정, 남은 텀을 ±20분 안에서 나눠요. 텀이 2시간 30분보다 짧아지면 오늘은 4회로 줄여도 괜찮아요.' });
+    tips.push({ t: '과피로 신호가 보이면', b: '하품·귀 만지기·눈 비비기·보챔이 나오면 시계보다 신호를 먼저 보고 10분 일찍 재워요.' });
+    tips.push({ t: '목욕은 막수 30~40분 전', b: '15~20분 안에 끝내고, 늦어지면 무리하지 말고 다음 날로 미뤄요.' });
+    tips.push({ t: '낮잠 4회 → 3회로 넘어가는 중이면', b: '쪽잠이 15분 안에 안 자고 보채면 낮잠 3회로 줄이고 그만큼 깨시를 2시간 15분까지 늘려요.' });
+
+    var extra = (plan.tags || []).filter(function (t) { return TAG_TIP[t]; });
+    if (extra.length) {
+      tips = extra.map(function (t) { return { t: t, b: TAG_TIP[t] }; }).concat(tips);
+    }
+    $('guide').innerHTML = tips.map(function (x) {
+      return '<div class="g"><span class="gt">' + esc(x.t) + '</span>' + esc(x.b) + '</div>';
+    }).join('');
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+
+  /* ---------- 입력 이벤트 ---------- */
+  function bindTime(id, key) {
+    var el = $(id);
+    el.value = state[key] || '';
+    el.addEventListener('change', function () { state[key] = el.value || ''; save(); render(); });
+    el.addEventListener('input', function () { state[key] = el.value || ''; save(); render(); });
+  }
+  bindTime('wake', 'wake');
+  bindTime('firstFeed', 'firstFeed');
+  bindTime('nap1Start', 'nap1Start');
+
+  document.querySelectorAll('[data-clear]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-clear');
+      state[k] = ''; $(k).value = ''; save(); render(); toast('자동 계산으로 바꿨어요');
+    });
+  });
+
+  $('memo').value = state.memo || '';
+  $('memo').addEventListener('input', function () { state.memo = $('memo').value; save(); });
+  $('memoWrap').classList.toggle('on', !!state.openMemo);
+
+  $('tagChips').innerHTML = TAGS.map(function (t) {
+    return '<button class="chip' + (state.tags.indexOf(t) >= 0 ? ' on' : '') + '" data-tag="' + t + '">' + t + '</button>';
+  }).join('');
+  $('tagChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tag]');
+    if (!b) return;
+    var t = b.getAttribute('data-tag');
+    var i = state.tags.indexOf(t);
+    if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t);
+    b.classList.toggle('on');
+    save(); render();
+  });
+
+  $('memoToggle').addEventListener('click', function () {
+    state.openMemo = !state.openMemo;
+    $('memoWrap').classList.toggle('on', state.openMemo);
+    save();
+  });
+
+  /* 고정 패널 */
+  $('lockToggle').addEventListener('click', function () {
+    state.openLock = !state.openLock; $('lockPanel').classList.toggle('open', state.openLock); save();
+  });
+  $('setToggle').addEventListener('click', function () {
+    state.openSet = !state.openSet; $('setPanel').classList.toggle('open', state.openSet); save();
+  });
+  $('tipToggle').addEventListener('click', function () {
+    state.openTip = !state.openTip; $('tipPanel').classList.toggle('open', state.openTip); save();
+  });
+
+  $('lockBody').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-pin')) {
+      var kind = b.getAttribute('data-pin');
+      var idx = +b.getAttribute('data-idx');
+      if (kind === 'feed') {
+        if (state.feedLocks[idx]) state.feedLocks[idx] = null;
+        else state.feedLocks[idx] = E.fmt(lastPlan.feeds[idx].time);
+      } else {
+        if (state.napLocks[idx]) state.napLocks[idx] = null;
+        else {
+          var n = lastPlan.naps[idx];
+          state.napLocks[idx] = { start: E.fmt(n.start), end: E.fmt(n.end) };
+        }
+      }
+      save(); render();
+      return;
+    }
+    if (b.hasAttribute('data-now')) {
+      var what = b.getAttribute('data-now');
+      var i2 = +b.getAttribute('data-idx');
+      var t = nowMin();
+      if (what === 'feed') {
+        state.feedLocks[i2] = E.fmt(t);
+      } else if (what === 'napStart') {
+        var cur = state.napLocks[i2] || { start: E.fmt(lastPlan.naps[i2].start), end: E.fmt(lastPlan.naps[i2].end) };
+        var endMin = E.parseTime(cur.end);
+        if (endMin <= t) endMin = t + 30;
+        state.napLocks[i2] = { start: E.fmt(t), end: E.fmt(endMin) };
+      } else if (what === 'napEnd') {
+        var c2 = state.napLocks[i2] || { start: E.fmt(lastPlan.naps[i2].start), end: E.fmt(lastPlan.naps[i2].end) };
+        var st = E.parseTime(c2.start);
+        if (st >= t) st = t - 30;
+        state.napLocks[i2] = { start: E.fmt(st), end: E.fmt(t) };
+      }
+      save(); render();
+      toast('지금 시각으로 고정했어요');
+      return;
+    }
+  });
+
+  $('lockBody').addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el.classList.contains('tin')) return;
+    var kind = el.getAttribute('data-kind');
+    var idx = +el.getAttribute('data-idx');
+    if (kind === 'feed') {
+      if (el.value) state.feedLocks[idx] = el.value;
+    } else {
+      var part = el.getAttribute('data-part');
+      var cur = state.napLocks[idx] || {
+        start: E.fmt(lastPlan.naps[idx].start), end: E.fmt(lastPlan.naps[idx].end)
+      };
+      cur[part] = el.value;
+      if (cur.start && cur.end) {
+        if (E.parseTime(cur.end) <= E.parseTime(cur.start)) {
+          toast('시작보다 종료가 빨라 그 낮잠은 자동으로 계산했어요');
+        } else {
+          state.napLocks[idx] = { start: cur.start, end: cur.end };
+        }
+      }
+    }
+    save(); render();
+  });
+
+  $('lockClear').addEventListener('click', function () {
+    state.feedLocks = [null, null, null, null, null];
+    state.napLocks = [null, null, null, null];
+    save(); render(); toast('고정을 모두 풀었어요');
+  });
+
+  /* 기본 조건 */
+  function bindSetting(id, key, isTime, dflt) {
+    var el = $(id);
+    var v = state.settings[key];
+    el.value = (v === undefined || v === null || v === '') ? dflt : v;
+    var ev = isTime ? 'change' : 'input';
+    el.addEventListener(ev, function () {
+      var val = el.value;
+      if (val === '' || (isNaN(Number(val)) && !isTime)) delete state.settings[key];
+      else state.settings[key] = isTime ? val : Number(val);
+      save(); render();
+    });
+  }
+  bindSetting('sLastFeed', 'lastFeed', true, '20:00');
+  bindSetting('sNight', 'night', true, '20:30');
+  bindSetting('sWwMin', 'wwMin', false, 120);
+  bindSetting('sWwMax', 'wwMax', false, 135);
+  bindSetting('sFeedCount', 'feedCount', false, 5);
+  bindSetting('sBathDur', 'bathDur', false, 20);
+  $('setReset').addEventListener('click', function () {
+    state.settings = {};
+    $('sLastFeed').value = '20:00'; $('sNight').value = '20:30';
+    $('sWwMin').value = 120; $('sWwMax').value = 135;
+    $('sFeedCount').value = 5; $('sBathDur').value = 20;
+    save(); render(); toast('기본 조건으로 돌렸어요');
+  });
+
+  /* 복사 */
+  function copyPayload() {
+    var d = new Date();
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    var label = (d.getMonth() + 1) + '/' + d.getDate() + ' (' + wk + ')';
+    return E.toText(lastPlan, { dateLabel: label });
+  }
+  $('copyBtn').addEventListener('click', function () {
+    var text = copyPayload();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('복사했어요 · 카톡에 붙여넣기');
+      }, function () { openCopyModal(text); });
+    } else {
+      openCopyModal(text);
+    }
+  });
+  function openCopyModal(text) {
+    $('copyText').value = text;
+    $('copyModal').classList.add('on');
+    setTimeout(function () { $('copyText').focus(); $('copyText').select(); }, 60);
+  }
+  $('copyClose').addEventListener('click', function () { $('copyModal').classList.remove('on'); });
+  $('copyAgain').addEventListener('click', function () {
+    var el = $('copyText');
+    el.focus(); el.select();
+    try { document.execCommand('copy'); toast('복사했어요'); } catch (e) { toast('길게 눌러 복사해 주세요'); }
+  });
+
+  /* 초기화 */
+  $('resetBtn').addEventListener('click', function () {
+    if (!confirm('오늘 입력한 시간과 고정을 모두 지울까요?')) return;
+    state = defaultState();
+    $('wake').value = state.wake;
+    $('firstFeed').value = '';
+    $('nap1Start').value = '';
+    $('memo').value = '';
+    $('memoWrap').classList.remove('on');
+    document.querySelectorAll('#tagChips .chip').forEach(function (c) { c.classList.remove('on'); });
+    ['sLastFeed', 'sNight', 'sWwMin', 'sWwMax', 'sFeedCount', 'sBathDur'].forEach(function (id) {
+      if (id === 'sLastFeed') $(id).value = '20:00';
+      else if (id === 'sNight') $(id).value = '20:30';
+      else if (id === 'sWwMin') $(id).value = 120;
+      else if (id === 'sWwMax') $(id).value = 135;
+      else if (id === 'sFeedCount') $(id).value = 5;
+      else if (id === 'sBathDur') $(id).value = 20;
+    });
+    save(); render(); toast('처음 상태로 돌렸어요');
+  });
+
+  var toastT = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  /* 시작 */
+  $('lockPanel').classList.toggle('open', !!state.openLock);
+  $('setPanel').classList.toggle('open', !!state.openSet);
+  $('tipPanel').classList.toggle('open', !!state.openTip);
+  render();
+  $('saveDot').textContent = '자동 저장 켜짐';
+  setInterval(function () { if (lastPlan) renderHeader(lastPlan); }, 30000);
+})();
+</script>
+</body>
+</html>
