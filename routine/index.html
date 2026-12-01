@@ -72,9 +72,10 @@
     align-items:center;justify-content:space-between;gap:2px;padding-left:2px}
   .xbtn{font-size:10px;color:var(--dim);padding:0 2px;line-height:1}
   .xbtn:active{color:var(--pink)}
-  input[type=time]{width:100%;font-size:14px;font-weight:700;color:var(--ink);
-    border:1px solid #dfe9e7;background:#fbfdfc;border-radius:11px;padding:9px 6px;outline:none;
+  input[type=time]{width:100%;font-size:13.5px;font-weight:700;color:var(--ink);
+    border:1px solid #dfe9e7;background:#fbfdfc;border-radius:11px;padding:9px 4px;outline:none;
     text-align:center;min-height:40px;-webkit-appearance:none}
+  input[type=time]::-webkit-calendar-picker-indicator{width:14px;margin:0;padding:0;opacity:.45}
   input[type=time]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,157,143,.11);background:#fff}
   input[type=time].locked{border-color:var(--teal);background:var(--teal-soft);font-weight:800}
   .fhint{font-size:10.5px;color:var(--dim);margin:8px 2px 0;line-height:1.5}
@@ -170,12 +171,15 @@
   .panel.open .panel-b{display:block}
   .phint{font-size:10.5px;color:var(--muted);line-height:1.5;margin:0 0 9px;padding:8px 9px;
     background:#f6faf9;border-radius:10px}
-  .lrow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #f2f7f6}
+  .lrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #f2f7f6}
   .lrow:last-child{border-bottom:0}
-  .lrow.wrap{flex-wrap:wrap;align-items:center}
-  .lname{font-size:12px;font-weight:800;color:#2b3a37;width:52px;flex-shrink:0}
-  .lrow input[type=time]{padding:7px 4px;min-height:34px;font-size:12.5px;border-radius:9px;width:78px;flex:0 0 auto}
-  .lrow input[type=time].e{width:78px}
+  .lname{font-size:12px;font-weight:800;color:#2b3a37;width:48px;flex-shrink:0}
+  .lrow input[type=time]{padding:7px 3px;min-height:34px;font-size:11.5px;border-radius:9px;
+    width:96px;flex:0 0 auto;font-weight:700}
+  .lrow input[type=time]::-webkit-calendar-picker-indicator{width:12px;margin:0;padding:0;opacity:.4}
+  .naprow{display:block;padding:7px 0}
+  .lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .ltime{display:flex;align-items:center;gap:5px}
   .tilde{color:var(--dim);font-size:11px;font-weight:800}
   .mini-btn{font-size:10.5px;font-weight:800;color:#41615c;background:#f1f6f5;border:1px solid #e2ebe9;
     border-radius:8px;padding:6px 7px;min-height:32px;white-space:nowrap}
@@ -736,15 +740,16 @@
     }
     for (var n = 0; n < plan.naps.length; n++) {
       var nd = plan.naps[n];
-      html += '<div class="lrow wrap" data-kind="nap" data-idx="' + n + '">' +
-        '<span class="lname">낮잠 ' + nd.n + '</span>' +
+      html += '<div class="lrow naprow" data-kind="nap" data-idx="' + n + '">' +
+        '<div class="lhead"><span class="lname">낮잠 ' + nd.n + '</span>' +
+        '<button class="pin' + (nd.locked ? ' on' : '') + '" data-pin="nap" data-idx="' + n + '">' + (nd.locked ? '고정됨' : '고정') + '</button></div>' +
+        '<div class="ltime">' +
         '<input type="time" class="tin s' + (nd.locked ? ' locked' : '') + '" data-kind="naps" data-idx="' + n + '" data-part="start" value="' + E.fmt(nd.start) + '" step="60" />' +
         '<span class="tilde">~</span>' +
         '<input type="time" class="tin e' + (nd.locked ? ' locked' : '') + '" data-kind="naps" data-idx="' + n + '" data-part="end" value="' + E.fmt(nd.end) + '" step="60" />' +
-        '<button class="mini-btn" data-now="napStart" data-idx="' + n + '">시작</button>' +
-        '<button class="mini-btn" data-now="napEnd" data-idx="' + n + '">종료</button>' +
-        '<button class="pin' + (nd.locked ? ' on' : '') + '" data-pin="nap" data-idx="' + n + '">' + (nd.locked ? '고정됨' : '고정') + '</button>' +
-        '</div>';
+        '<button class="mini-btn" data-now="napStart" data-idx="' + n + '">⏱시작</button>' +
+        '<button class="mini-btn" data-now="napEnd" data-idx="' + n + '">⏱종료</button>' +
+        '</div></div>';
     }
     body.innerHTML = html;
   }
