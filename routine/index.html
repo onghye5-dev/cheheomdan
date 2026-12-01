@@ -99,12 +99,22 @@
   .tl th.c3{text-align:right}
   .tl td{padding:8px 0;border-bottom:1px solid #f1f6f5;vertical-align:middle;font-size:12.5px}
   .tl tr:last-child td{border-bottom:0}
-  .c1{width:86px}
-  .c3{width:104px;text-align:right}
+  .c1{width:84px}
+  .c3{width:96px;text-align:right}
+  .c4{width:48px;text-align:right;padding-left:4px !important}
+  .tl th.c4{text-align:right}
   .t-time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px;font-size:12px;white-space:nowrap}
   .t-name{font-weight:700;color:#22302e;padding-right:4px}
   .t-right{text-align:right;font-size:12px;font-weight:800;color:#2c403d}
   .t-right .s{display:block;font-size:10px;font-weight:700;color:var(--dim);margin-top:1px}
+  .edit-btn{display:inline-flex;align-items:center;justify-content:center;gap:2px;
+    font-size:9.5px;font-weight:800;color:var(--teal-deep);background:var(--teal-soft);
+    border:1px solid #c9e9e1;border-radius:8px;padding:5px 6px;min-height:27px;line-height:1;white-space:nowrap}
+  .edit-btn:active{background:#cdeee7}
+  .edit-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  tr.rowedit{cursor:pointer}
+  tr.rowedit:active td{background:#eaf8f5}
+  tr.k-nap.rowedit td{background-image:linear-gradient(90deg,rgba(226,245,241,.85),rgba(226,245,241,.15))}
   .badge{display:inline-block;font-size:9px;font-weight:800;padding:2px 5px;border-radius:6px;
     background:var(--teal-soft);color:var(--teal-deep);margin-left:4px;vertical-align:1px}
   tr.k-nap .t-name{color:var(--teal-deep)}
@@ -229,6 +239,25 @@
   .modal textarea{flex:1;min-height:240px;font-size:12px;line-height:1.5;font-family:-apple-system,sans-serif}
   .modal-acts{display:flex;gap:8px;margin-top:10px}
   .modal-acts .btn{flex:1}
+
+  /* ---------- 행 편집 시트 ---------- */
+  .modal-in.sheet{padding-bottom:calc(14px + var(--safe-b))}
+  .sheet-sub{font-size:11px;color:var(--muted);margin:-2px 0 11px;line-height:1.5}
+  .efig{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:8px}
+  .efig .flabel{font-size:10.5px;font-weight:800;color:var(--dim);margin-bottom:4px;padding-left:2px}
+  .efig input[type=time]{font-size:14px;padding:10px 3px}
+  .durwrap{position:relative}
+  .durwrap input{padding-right:26px;text-align:center}
+  .durwrap .u{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:11px;
+    font-weight:800;color:var(--dim);pointer-events:none}
+  .echips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .echips .chip{padding:5px 9px;font-size:11px}
+  .ehint{font-size:11.5px;line-height:1.5;border-radius:10px;padding:8px 10px;margin-top:10px;
+    background:#f4faf8;border:1px solid #e2efec;color:#3f5a55}
+  .ehint.flat{background:var(--amber-soft);border-color:#f4e4c2;color:#7a5500}
+  .ehint b{font-weight:800}
+  .erow{display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .erow .linkbtn{margin-left:auto}
   .foot{margin:16px 0 4px;font-size:10px;color:var(--dim);text-align:center;line-height:1.65;padding:0 8px}
   .empty{font-size:11.5px;color:var(--dim);text-align:center;padding:10px}
 </style>
@@ -310,10 +339,11 @@
       </div>
       <table class="tl">
         <thead>
-          <tr><th class="c1">시간</th><th>일과</th><th class="c3">소요 · 간격</th></tr>
+          <tr><th class="c1">시간</th><th>일과</th><th class="c3">소요 · 간격</th><th class="c4"></th></tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
+      <p class="fhint">낮잠·수유 줄의 <b>수정</b>을 누르면 그 자리에서 바로 시간을 바꿀 수 있어요(앞 일과는 그대로 고정).</p>
     </div>
   </section>
 
@@ -360,7 +390,7 @@
         <span class="arw">▼</span>
       </button>
       <div class="panel-b">
-        <p class="phint">실제로 먹인·잔 시간을 넣고 <b>고정</b>을 누르면, 그 일과는 건드리지 않고 <b>남은 수유·낮잠·목욕·밤잠</b>만 다시 맞춰요.</p>
+        <p class="phint">실제로 먹인·잔 시간을 넣고 <b>고정</b>을 누르면, 그 일과는 건드리지 않고 <b>남은 수유·낮잠·목욕·밤잠</b>만 다시 맞춰요.<br />일과표의 낮잠 줄을 눌러도 여기와 똑같이 고칠 수 있어요.</p>
         <div id="lockBody"></div>
         <div class="lock-foot">
           <button class="linkbtn" id="lockClear">고정 전체 해제</button>
@@ -437,6 +467,21 @@
     <textarea id="copyText" readonly></textarea>
     <div class="modal-acts">
       <button class="btn primary" id="copyAgain">전체 선택 후 복사</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="editModal">
+  <div class="modal-in sheet">
+    <div class="modal-t">
+      <span id="editTitle">낮잠 수정</span>
+      <button class="linkbtn" id="editClose">닫기</button>
+    </div>
+    <div class="sheet-sub" id="editSub"></div>
+    <div id="editBody"></div>
+    <div class="modal-acts">
+      <button class="btn ghost" id="editCancel">취소</button>
+      <button class="btn primary" id="editApply">이 시간으로 고정</button>
     </div>
   </div>
 </div>
@@ -625,7 +670,8 @@
         badge: (i === 0 ? '첫수' : (i === plan.feeds.length - 1 ? '막수' : '')),
         locked: f.locked,
         right: f.gap === null ? '' : E.fmtDur(f.gap),
-        sub: f.gap === null ? '' : '수유텀 ' + f.gap + '분'
+        sub: f.gap === null ? '' : '수유텀 ' + f.gap + '분',
+        edit: 'feed', idx: i
       });
     }
     for (var k = 0; k < plan.naps.length; k++) {
@@ -634,7 +680,8 @@
         t: n.start, kind: 'nap', time: E.fmt(n.start) + '~' + E.fmt(n.end),
         name: '낮잠 ' + n.n, locked: n.locked,
         right: n.dur + '분',
-        sub: '깨시 ' + E.fmtDur(plan.windows[k].minutes)
+        sub: '깨시 ' + E.fmtDur(plan.windows[k].minutes),
+        edit: 'nap', idx: k
       });
     }
     if (plan.bath) {
@@ -667,15 +714,20 @@
     for (var r = 0; r < rows.length; r++) {
       var row = rows[r];
       if (row.nowRow) {
-        html += '<tr class="k-now"><td colspan="3"><span class="now-pill">' + row.label + '</span>' +
+        html += '<tr class="k-now"><td colspan="4"><span class="now-pill">' + row.label + '</span>' +
           '<span class="now-sub">' + esc(row.sub) + '</span></td></tr>';
         continue;
       }
-      html += '<tr class="k-' + row.kind + '">' +
+      var canEdit = !!row.edit;
+      html += '<tr class="k-' + row.kind + (canEdit ? ' rowedit' : '') + '"' +
+        (canEdit ? ' data-edit="' + row.edit + '" data-idx="' + row.idx + '"' : '') + '>' +
         '<td class="t-time">' + row.time + '</td>' +
         '<td class="t-name">' + row.name + (row.badge ? '<span class="badge">' + row.badge + '</span>' : '') +
         (row.locked ? '<span class="lock-dot">🔒</span>' : '') + '</td>' +
-        '<td class="t-right">' + (row.right || '') + (row.sub ? '<span class="s">' + row.sub + '</span>' : '') + '</td></tr>';
+        '<td class="t-right">' + (row.right || '') + (row.sub ? '<span class="s">' + row.sub + '</span>' : '') + '</td>' +
+        '<td class="c4">' + (canEdit
+          ? '<button class="edit-btn' + (row.locked ? ' on' : '') + '" data-edit="' + row.edit + '" data-idx="' + row.idx + '" aria-label="' + esc(row.name) + ' 시간 수정">' + (row.locked ? '수정' : '✎ 수정') + '</button>'
+          : '') + '</td></tr>';
     }
     $('rows').innerHTML = html;
     var feedGaps = plan.summary.feedGaps;
@@ -931,6 +983,242 @@
     state.feedLocks = [null, null, null, null, null];
     state.napLocks = [null, null, null, null];
     save(); render(); toast('고정을 모두 풀었어요');
+  });
+
+  /* ---------- 일과표 줄에서 바로 수정(바텀시트) ---------- */
+  var edit = null;
+
+  function openEditor(kind, idx) {
+    if (!lastPlan) return;
+    if (kind === 'nap') {
+      var n = lastPlan.naps[idx];
+      if (!n) return;
+      edit = { kind: 'nap', idx: idx, start: n.start, end: n.end, dur: n.dur, locked: !!n.locked };
+    } else {
+      var f = lastPlan.feeds[idx];
+      if (!f) return;
+      edit = { kind: 'feed', idx: idx, time: f.time, locked: !!f.locked };
+    }
+    renderEditor();
+    $('editModal').classList.add('on');
+  }
+  function closeEditor() {
+    $('editModal').classList.remove('on');
+    edit = null;
+  }
+
+  /* 이 수정을 그대로 적용했다면 어떻게 될지 미리 계산 */
+  function planWithEdit() {
+    var fl = state.feedLocks.slice();
+    var nl = state.napLocks.map(function (l) { return l ? { start: l.start, end: l.end } : null; });
+    if (edit.kind === 'nap') {
+      for (var j = 0; j < edit.idx; j++) {
+        if (!nl[j]) nl[j] = { start: E.fmt(lastPlan.naps[j].start), end: E.fmt(lastPlan.naps[j].end) };
+      }
+      nl[edit.idx] = { start: E.fmt(edit.start), end: E.fmt(edit.end) };
+    } else {
+      for (var i = 0; i < edit.idx; i++) {
+        if (!fl[i]) fl[i] = E.fmt(lastPlan.feeds[i].time);
+      }
+      fl[edit.idx] = E.fmt(edit.time);
+    }
+    return E.buildPlan({
+      wake: state.wake, firstFeed: state.firstFeed, nap1Start: state.nap1Start,
+      memo: state.memo, tags: state.tags, feedLocks: fl, napLocks: nl, settings: state.settings
+    });
+  }
+
+  function renderEditor() {
+    if (!edit) return;
+    var chips = [20, 30, 40, 45, 60, 75, 90].map(function (d) {
+      return '<button class="chip" data-dur="' + d + '">' + d + '분</button>';
+    }).join('');
+    if (edit.kind === 'nap') {
+      $('editTitle').textContent = '낮잠 ' + (edit.idx + 1) + ' 수정';
+      $('editSub').textContent = edit.locked
+        ? '지금 고정된 시간이에요. 바꾸면 그 시간으로 다시 고정해요.'
+        : '시작·종료·길이 중 아무거나 바꾸면 나머지는 자동으로 따라가요.';
+      $('editBody').innerHTML =
+        '<div class="efig">' +
+        '<div><div class="flabel">시작</div><input type="time" id="edStart" step="60" value="' + E.fmt(edit.start) + '" /></div>' +
+        '<div><div class="flabel">종료</div><input type="time" id="edEnd" step="60" value="' + E.fmt(edit.end) + '" /></div>' +
+        '<div><div class="flabel">낮잠 길이</div><div class="durwrap"><input type="number" id="edDur" min="5" max="180" step="5" value="' + edit.dur + '" /><span class="u">분</span></div></div>' +
+        '</div>' +
+        '<div class="echips" id="edChips">' + chips + '</div>' +
+        '<div class="ehint" id="edHint"></div>' +
+        '<div class="erow">' +
+        '<button class="mini-btn" id="edNowStart">지금 시작</button>' +
+        '<button class="mini-btn" id="edNowEnd">지금 종료</button>' +
+        (edit.locked ? '<button class="linkbtn" id="edUnlock">고정 해제</button>' : '') +
+        '</div>';
+      $('edStart').addEventListener('change', function () {
+        var v = E.parseTime(this.value);
+        if (v === null) { this.value = E.fmt(edit.start); return; }
+        edit.start = v;
+        edit.end = edit.start + edit.dur;
+        syncEditInputs();
+      });
+      $('edEnd').addEventListener('change', function () {
+        var v = E.parseTime(this.value);
+        if (v === null) { this.value = E.fmt(edit.end); return; }
+        edit.end = v;
+        if (edit.end - edit.start < 5) edit.end = edit.start + Math.max(10, edit.dur);
+        edit.dur = edit.end - edit.start;
+        syncEditInputs();
+      });
+      $('edDur').addEventListener('input', function () {
+        var v = Number(this.value);
+        if (!isFinite(v) || v <= 0) return;
+        edit.dur = Math.max(5, Math.min(180, Math.round(v)));
+        edit.end = edit.start + edit.dur;
+        syncEditInputs();
+      });
+      $('edChips').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-dur]');
+        if (!b) return;
+        edit.dur = +b.getAttribute('data-dur');
+        edit.end = edit.start + edit.dur;
+        syncEditInputs();
+      });
+      $('edNowStart').addEventListener('click', function () {
+        edit.start = nowMin();
+        edit.end = edit.start + edit.dur;
+        syncEditInputs();
+      });
+      $('edNowEnd').addEventListener('click', function () {
+        edit.end = nowMin();
+        if (edit.end - edit.start < 5) edit.start = Math.max(lastPlan.wake, edit.end - Math.max(10, edit.dur));
+        edit.dur = edit.end - edit.start;
+        syncEditInputs();
+      });
+      if (edit.locked) {
+        $('edUnlock').addEventListener('click', function () {
+          var i3 = edit.idx;
+          state.napLocks[i3] = null;
+          save(); render(); closeEditor(); toast('낮잠 ' + (i3 + 1) + ' 고정을 풀었어요');
+        });
+      }
+      syncEditInputs();
+      return;
+    }
+
+    /* 수유 */
+    $('editTitle').textContent = (edit.idx + 1) + '회 수유 수정';
+    $('editSub').textContent = '실제로 먹인 시간을 넣으면 그 수유는 고정되고 남은 수유·낮잠만 다시 맞춰요.';
+    $('editBody').innerHTML =
+      '<div class="efig" style="grid-template-columns:1fr">' +
+      '<div><div class="flabel">수유 시간</div><input type="time" id="edFeed" step="60" value="' + E.fmt(edit.time) + '" /></div>' +
+      '</div>' +
+      '<div class="ehint" id="edHint"></div>' +
+      '<div class="erow">' +
+      '<button class="mini-btn" id="edFeedNow">지금</button>' +
+      (edit.locked ? '<button class="linkbtn" id="edUnlock">고정 해제</button>' : '') +
+      '</div>';
+    $('edFeed').addEventListener('change', function () {
+      var v = E.parseTime(this.value);
+      if (v === null) { this.value = E.fmt(edit.time); return; }
+      edit.time = v;
+      syncFeedHint();
+    });
+    $('edFeedNow').addEventListener('click', function () {
+      edit.time = nowMin();
+      $('edFeed').value = E.fmt(edit.time);
+      syncFeedHint();
+    });
+    if (edit.locked) {
+      $('edUnlock').addEventListener('click', function () {
+        var idx2 = edit.idx;
+        state.feedLocks[idx2] = null;
+        save(); render(); closeEditor(); toast((idx2 + 1) + '회 수유 고정을 풀었어요');
+      });
+    }
+    syncFeedHint();
+  }
+
+  function syncEditInputs() {
+    if (!edit || edit.kind !== 'nap') return;
+    $('edStart').value = E.fmt(edit.start);
+    $('edEnd').value = E.fmt(edit.end);
+    $('edDur').value = edit.dur;
+    var prevEnd = edit.idx === 0 ? lastPlan.wake : lastPlan.naps[edit.idx - 1].end;
+    var hint = $('edHint');
+    var pv = planWithEdit();
+    var got = pv.naps[edit.idx];
+    var kept = got && Math.abs(got.start - edit.start) <= 1 && Math.abs(got.end - edit.end) <= 1;
+    var t = '낮잠 ' + (edit.idx + 1) + '을 <b>' + E.fmt(edit.start) + '~' + E.fmt(edit.end) + ' (' + edit.dur + '분)</b>으로';
+    if (edit.start < prevEnd + 5) {
+      hint.className = 'ehint flat';
+      hint.innerHTML = '앞 낮잠이 <b>' + E.fmt(prevEnd) + '</b>에 끝나요. 그보다 빨리 시작할 수는 없어서 이대로면 고정되지 않아요.';
+      return;
+    }
+    if (kept) {
+      hint.className = 'ehint';
+      hint.innerHTML = t + ' 고정해요. 남은 낮잠·밤잠은 <b>' + E.fmt(pv.night.start) + '</b> 목표로 다시 맞춰요 ' +
+        '(총 낮잠 ' + E.fmtDur(pv.summary.totalNap) + ').';
+    } else if (got) {
+      hint.className = 'ehint flat';
+      hint.innerHTML = '이 시간은 뒤 낮잠·밤잠과 겹쳐 그대로 고정되지 않아요. 적용하면 <b>' + E.fmt(got.start) + '~' + E.fmt(got.end) + '</b>으로 계산돼요.';
+    } else {
+      hint.className = 'ehint flat';
+      hint.innerHTML = '이 시간으로는 계산이 안 돼요. 시작 시각을 조금 옮겨 보세요.';
+    }
+  }
+
+  function syncFeedHint() {
+    if (!edit || edit.kind !== 'feed') return;
+    $('edFeed').value = E.fmt(edit.time);
+    var hint = $('edHint');
+    var pv = planWithEdit();
+    var got = pv.feeds[edit.idx];
+    var kept = got && Math.abs(got.time - edit.time) <= 1;
+    var t = (edit.idx + 1) + '회 수유를 <b>' + E.fmt(edit.time) + '</b>으로 고정해요. ';
+    var after = pv.feeds[edit.idx + 1];
+    if (kept) {
+      hint.className = 'ehint';
+      hint.innerHTML = t + (after ? '다음 수유는 <b>' + E.fmt(after.time) + '</b>으로 다시 맞춰요.' : '막수는 ' + E.fmt(edit.time) + '으로 고정돼요.');
+    } else {
+      hint.className = 'ehint flat';
+      hint.innerHTML = '앞뒤 수유와 순서가 맞지 않아 그대로 고정되지 않아요. 수유 시간을 조금 옮겨 보세요.';
+    }
+  }
+
+  function applyEdit() {
+    if (!edit) return;
+    var kind = edit.kind, idx = edit.idx;
+    if (kind === 'nap') {
+      if (edit.end - edit.start < 5) { toast('종료가 시작보다 빨라요'); return; }
+      var sTxt = E.fmt(edit.start), eTxt = E.fmt(edit.end);
+      freezeEarlier('nap', idx);
+      state.napLocks[idx] = { start: sTxt, end: eTxt };
+      save(); render(); closeEditor();
+      if (Math.abs(lastPlan.naps[idx].start - E.parseTime(sTxt)) > 1 || Math.abs(lastPlan.naps[idx].end - E.parseTime(eTxt)) > 1) {
+        toast('앞뒤 일과와 겹쳐 ' + E.fmt(lastPlan.naps[idx].start) + '~' + E.fmt(lastPlan.naps[idx].end) + '으로 맞췄어요');
+      } else {
+        toast('낮잠 ' + (idx + 1) + ' ' + sTxt + '~' + eTxt + '으로 고정했어요 · 남은 일과만 다시 계산');
+      }
+      return;
+    }
+    var fTxt = E.fmt(edit.time);
+    freezeEarlier('feed', idx);
+    state.feedLocks[idx] = fTxt;
+    save(); render(); closeEditor();
+    if (Math.abs(lastPlan.feeds[idx].time - E.parseTime(fTxt)) > 1) {
+      toast('수유 순서와 맞지 않아 ' + E.fmt(lastPlan.feeds[idx].time) + '으로 맞췄어요');
+    } else {
+      toast((idx + 1) + '회 수유 ' + fTxt + ' 고정 · 남은 일과만 다시 계산');
+    }
+  }
+
+  $('rows').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-edit]');
+    if (!el) return;
+    openEditor(el.getAttribute('data-edit'), +el.getAttribute('data-idx'));
+  });
+  $('editApply').addEventListener('click', applyEdit);
+  $('editCancel').addEventListener('click', closeEditor);
+  $('editClose').addEventListener('click', closeEditor);
+  $('editModal').addEventListener('click', function (e) {
+    if (e.target === $('editModal')) closeEditor();
   });
 
   /* 기본 조건 */

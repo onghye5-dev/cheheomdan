@@ -196,6 +196,19 @@ console.log('\n=== 이상 입력 ===');
   ok('이상입력' + i + ': 유한값', isFinite(q.night.start) && q.feeds.every(x => isFinite(x.time)));
 });
 
+console.log('\n=== 낮잠 고정 겹침(깨시 0분) 방지 ===');
+// 앞 낮잠과 0분 간격으로 붙는 고정이 들어와도 낮잠 사이 깨시는 반드시 양수여야 한다.
+['08:44|11:21|11:56~12:44', '08:51|11:25|12:18~13:18', '07:30||09:30~09:50'].forEach((spec, i) => {
+  const [w, n1, napSpec] = spec.split('|');
+  const [s, e] = napSpec.split('~');
+  const napLocks = new Array(4).fill(null);
+  napLocks[i === 2 ? 0 : 2] = { start: s, end: e };
+  const q = E.buildPlan({ wake: w, nap1Start: n1, napLocks: napLocks });
+  invariants(q, '깨시0방지' + i);
+  ok('깨시0방지' + i + ': 깨시 전부 양수', q.windows.every(x => x.minutes > 0), JSON.stringify(q.windows.map(x => x.minutes)));
+  console.log('  ' + spec + ' → 깨시 ' + q.windows.map(x => x.minutes).join('/'));
+});
+
 console.log('\n=== 무작위 6,000회 ===');
 function rnd(n) { return Math.floor(Math.random() * n); }
 let randFail = 0;

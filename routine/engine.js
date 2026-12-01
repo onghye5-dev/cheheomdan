@@ -308,6 +308,8 @@
   }
 
   /* ---------- 낮잠 ---------- */
+  var MIN_AWAKE = 10;   // 낮잠 사이 최소 깨시(분) — 0분 깨시가 생기지 않게
+
   function planNaps(args) {
     var locks = args.locks.slice();
     var attempts = 0;
@@ -315,14 +317,14 @@
       var res = placeNapsOnce({ wake: args.wake, night: args.night, nap1Start: args.nap1Start, S: args.S, locks: locks, warnings: args.warnings });
       var bad = -1;
       for (var i = 1; i < res.length; i++) {
-        if (res[i].start < res[i - 1].end) { bad = i; break; }
+        if (res[i].start < res[i - 1].end + MIN_AWAKE) { bad = i; break; }
       }
       if (bad < 0) return res;
       attempts++;
       if (attempts > res.length + 3) {
         // 마지막 안전망: 순서만 강제
         for (var k = 1; k < res.length; k++) {
-          if (res[k].start < res[k - 1].end + 5) res[k].start = res[k - 1].end + 5;
+          if (res[k].start < res[k - 1].end + MIN_AWAKE) res[k].start = res[k - 1].end + MIN_AWAKE;
           if (res[k].end <= res[k].start) res[k].end = res[k].start + 10;
           res[k].dur = res[k].end - res[k].start;
         }
@@ -340,7 +342,7 @@
       }
       // 둘 다 자동 계산인데 겹쳤다면 뒤 낮잠을 밀어낸다
       args.warnings.push({ level: 'warn', text: '낮잠 시간이 서로 겹쳐 뒤 낮잠을 조금 밀었어요.' });
-      res[bad].start = res[bad - 1].end + 5;
+      res[bad].start = res[bad - 1].end + MIN_AWAKE;
       if (res[bad].end <= res[bad].start) res[bad].end = res[bad].start + 10;
       for (var z = bad; z < res.length; z++) res[z].dur = res[z].end - res[z].start;
       return res;
@@ -408,12 +410,12 @@
     }
     for (var b = 1; b < n; b++) {
       if (!out[b - 1] || !out[b]) continue;
-      if (out[b].start < out[b - 1].end + 5) {
+      if (out[b].start < out[b - 1].end + MIN_AWAKE) {
         if (!locked[b]) {
-          out[b].start = out[b - 1].end + 5;
+          out[b].start = out[b - 1].end + MIN_AWAKE;
           if (out[b].end <= out[b].start) out[b].end = out[b].start + 10;
         } else if (!locked[b - 1]) {
-          out[b - 1].end = Math.max(out[b - 1].start + 10, out[b].start - 5);
+          out[b - 1].end = Math.max(out[b - 1].start + 10, out[b].start - MIN_AWAKE);
         }
       }
     }
