@@ -817,8 +817,13 @@
   $('memoToggle').addEventListener('click', function () {
     state.openMemo = !state.openMemo;
     $('memoWrap').classList.toggle('on', state.openMemo);
+    syncMemoLabel();
     save();
   });
+  function syncMemoLabel() {
+    $('memoToggle').innerHTML = state.openMemo ? '－ 특이사항 접기' : '＋ 특이사항 적기';
+  }
+  syncMemoLabel();
 
   /* 고정 패널 */
   $('lockToggle').addEventListener('click', function () {
