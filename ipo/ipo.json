@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02 08:24",
+ "updated_at": "2026-12-03 08:22",
  "sources": [
   "38커뮤니케이션(38.co.kr)",
   "아이피오스탁(ipostock.co.kr)"
@@ -29,7 +29,7 @@
    "lockup": "1.78%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2343",
    "is_spac": false,
-   "status": "청약중"
+   "status": "상장대기"
   },
   {
    "id": "2354",
@@ -452,7 +452,7 @@
    "lockup": "0.00%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2357",
    "is_spac": true,
-   "status": "상장대기"
+   "status": "상장완료"
   },
   {
    "id": "2325",
