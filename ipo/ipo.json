@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03 08:22",
+ "updated_at": "2026-12-04 08:23",
  "sources": [
   "38커뮤니케이션(38.co.kr)",
   "아이피오스탁(ipostock.co.kr)"
@@ -24,7 +24,7 @@
    "brokers": [
     "신영증권"
    ],
-   "sub_competition": null,
+   "sub_competition": "523.63:1",
    "inst_competition": "933.57:1",
    "lockup": "1.78%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2343",
@@ -50,12 +50,12 @@
    "brokers": [
     "우리투자증권"
    ],
-   "sub_competition": null,
+   "sub_competition": "145.33:1",
    "inst_competition": "1150.14:1",
    "lockup": "0.00%",
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2354",
    "is_spac": true,
-   "status": "청약중"
+   "status": "상장대기"
   },
   {
    "id": "2351",
@@ -373,6 +373,32 @@
    "lockup": null,
    "link": "https://www.38.co.kr/html/fund/?o=v&no=2364",
    "is_spac": false,
+   "status": "청약예정"
+  },
+  {
+   "id": "2365",
+   "name": "BNK스팩4호",
+   "market": "코스닥",
+   "code": "0259N0",
+   "demand_start": "2027-01-05",
+   "demand_end": "2027-01-06",
+   "sub_start": "2027-01-11",
+   "sub_end": "2027-01-12",
+   "refund": "2027-01-14",
+   "listing": null,
+   "band": [
+    2000,
+    2000
+   ],
+   "price": null,
+   "brokers": [
+    "BNK투자증권"
+   ],
+   "sub_competition": null,
+   "inst_competition": null,
+   "lockup": null,
+   "link": "https://www.38.co.kr/html/fund/?o=v&no=2365",
+   "is_spac": true,
    "status": "청약예정"
   },
   {
