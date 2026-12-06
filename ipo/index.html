@@ -668,7 +668,7 @@
     if (item.inst_competition) compHTML += '<span class="comp-pill">기관 <b>' + item.inst_competition + "</b></span>";
     if (item.sub_competition) compHTML += '<span class="comp-pill">청약 <b>' + item.sub_competition + "</b></span>";
     if (item.lockup) compHTML += '<span class="comp-pill">확약 <b>' + item.lockup + "</b></span>";
-    if (!compHTML) compHTML = '<span class="comp-pill">수요예측 전</span>';
+    if (!compHTML) compHTML = '<span class="comp-pill">' + (item.status === "공모철회" ? "공모 철회" : "수요예측 전") + "</span>";
 
     var rec = records[item.id];
     var recBtn = hasRecord(item)
