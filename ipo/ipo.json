@@ -1,8 +1,9 @@
 {
- "updated_at": "2026-12-04 08:23",
+ "updated_at": "2026-12-07 08:23",
  "sources": [
   "38커뮤니케이션(38.co.kr)",
-  "아이피오스탁(ipostock.co.kr)"
+  "아이피오스탁(ipostock.co.kr)",
+  "한국거래소 KIND·공시 보도"
  ],
  "items": [
   {
@@ -64,10 +65,10 @@
    "code": "464570",
    "demand_start": "2026-11-26",
    "demand_end": "2026-12-02",
-   "sub_start": "2026-12-07",
-   "sub_end": "2026-12-08",
-   "refund": "2026-12-10",
-   "listing": "2026-12-16",
+   "sub_start": null,
+   "sub_end": null,
+   "refund": null,
+   "listing": null,
    "band": [
     20000,
     24000
@@ -79,9 +80,10 @@
    "sub_competition": null,
    "inst_competition": null,
    "lockup": null,
-   "link": "https://www.38.co.kr/html/fund/?o=v&no=2351",
+   "link": "https://innovothera.com/kr/sub/news/notice.php?bid=1&idx=222&mode=view",
    "is_spac": false,
-   "status": "청약예정"
+   "status": "공모철회",
+   "note": "2026-12-04 철회신고서 제출 — 수요예측 부진으로 코스닥 상장 철회(12/7~8 일반청약 취소), 내년 1월 재추진 목표"
   },
   {
    "id": "2359",
@@ -93,7 +95,7 @@
    "sub_start": "2026-12-08",
    "sub_end": "2026-12-09",
    "refund": "2026-12-11",
-   "listing": null,
+   "listing": "2026-12-18",
    "band": [
     11000,
     14500
@@ -120,7 +122,7 @@
    "sub_start": "2026-12-09",
    "sub_end": "2026-12-10",
    "refund": "2026-12-14",
-   "listing": "2026-12-18",
+   "listing": "2026-12-21",
    "band": [
     10000,
     13000
@@ -173,7 +175,7 @@
    "sub_start": "2026-12-11",
    "sub_end": "2026-12-14",
    "refund": "2026-12-16",
-   "listing": null,
+   "listing": "2026-12-22",
    "band": [
     8000,
     11000

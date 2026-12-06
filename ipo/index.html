@@ -139,8 +139,10 @@
   .b-sub-plan { background: var(--amber-soft); color: var(--amber-text); }
   .b-listing-wait { background: var(--blue-soft); color: var(--blue-text); }
   .b-done { background: var(--gray-soft); color: var(--gray-text); }
+  .b-withdrawn { background: var(--red-soft); color: var(--red-text); }
   .b-spac { background: var(--surface-3); color: var(--text-muted); }
   .b-mine { background: var(--primary-soft); color: #c4b5fd; }
+  .note-line { font-size: 11.5px; color: var(--text-muted); margin-top: 7px; line-height: 1.45; }
   .chip-dday {
     margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
     background: var(--surface-3); color: var(--primary-text);
@@ -535,7 +537,8 @@
     "청약중": { cls: "b-sub-on", dot: "dot-green", label: "청약중" },
     "청약예정": { cls: "b-sub-plan", dot: "dot-amber", label: "청약예정" },
     "상장대기": { cls: "b-listing-wait", dot: "dot-blue", label: "상장대기" },
-    "상장완료": { cls: "b-done", dot: "dot-gray", label: "상장완료" }
+    "상장완료": { cls: "b-done", dot: "dot-gray", label: "상장완료" },
+    "공모철회": { cls: "b-withdrawn", dot: "dot-red", label: "공모철회" }
   };
 
   // D-Day 기준일: 청약중 → 청약 마감, 청약예정 → 청약 시작, 상장대기 → 상장일
@@ -543,6 +546,7 @@
     if (item.status === "청약중") return { date: item.sub_end, label: "청약 마감" };
     if (item.status === "청약예정") return { date: item.sub_start, label: "청약 시작" };
     if (item.status === "상장대기") return { date: item.listing, label: "상장" };
+    if (item.status === "공모철회") return { date: null, label: "공모철회" };
     return { date: item.listing, label: "상장" };
   }
 
@@ -687,6 +691,7 @@
         "</div>" +
         '<div class="price-line">' + priceHTML + "</div>" +
         '<div class="comp-line">' + compHTML + "</div>" +
+        (item.note ? '<div class="note-line">' + esc(item.note) + "</div>" : "") +
         '<div class="card-foot">' +
           '<a class="broker-text" href="' + esc(item.link || "#") + '" target="_blank" rel="noopener">' +
             esc((item.brokers || []).join(", ")) + " ↗</a>" +
@@ -711,6 +716,8 @@
       .sort(function (a, b) { return (a.listing || "9999") < (b.listing || "9999") ? -1 : 1; });
     var done = items.filter(function (i) { return i.status === "상장완료"; })
       .sort(function (a, b) { return (a.listing || "") > (b.listing || "") ? -1 : 1; });
+    var withdrawn = items.filter(function (i) { return i.status === "공모철회"; })
+      .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
 
     var html = "";
     function group(title, arr) {
@@ -721,6 +728,7 @@
     group("청약 예정", up);
     group("상장 대기", wait);
     group("상장 완료 (최근)", done);
+    group("공모 철회", withdrawn);
 
     if (!html) {
       html = '<div class="empty-note">' + (currentFilter === "mine" && !searchQuery
