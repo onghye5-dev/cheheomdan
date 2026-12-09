@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09 09:55",
+ "updated_at": "2026-12-09 17:54",
  "items": [
   {
    "id": "rec_1",
@@ -1468,18 +1468,6 @@
   {
    "category": "배송형",
    "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[유아] 원목 주방놀이 SET",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "원목 주방놀이 칼&도마 1세트 · 신청 133/모집 5",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/261922?search_keyword2=&search_type2=&search_category2=&search_area2=",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_123"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
    "site": "데일리뷰",
    "title": "공룡 봉제 인형 6개 세트",
    "deadline": "2026-12-10",
@@ -1487,43 +1475,7 @@
    "reward": "공룡 봉제 인형 6개 세트 · 신청 133/모집 10",
    "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1795659963",
    "memo": "순수 무료 제공 · 데일리뷰 · 블로그 · 아기 장난감",
-   "id": "rec_124"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "데일리뷰",
-   "title": "장난감 바구니 [아이보리]",
-   "deadline": "2026-12-11",
-   "announce": "",
-   "reward": "장난감 바구니(아이보리) 1개 · 신청 203/모집 10",
-   "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1795745122",
-   "memo": "순수 무료 제공 · 데일리뷰 · 블로그 · 아기 장난감 수납",
-   "id": "rec_125"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "스타일씨",
-   "title": "[베베린] 1등급 아기 젖병세정제 500ml",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "베베린 1등급 아기 젖병세정제 500ml 1개 · 신청 568/모집 15",
-   "url": "https://www.stylec.co.kr/trials/170938",
-   "memo": "순수 무료 제공 · 스타일씨 · 블로그",
-   "id": "rec_126"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[유아] 온천수 담은 엠보싱물티슈 로열 5팩+네이쳐 5팩",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "온천수 엠보싱물티슈 로열 5팩+네이쳐 5팩 · 신청 478/모집 5",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/260704?search_keyword2=&search_type2=&search_category2=&search_area2=",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_127"
+   "id": "rec_123"
   },
   {
    "category": "배송형",
@@ -1535,7 +1487,7 @@
    "reward": "루비락 골든그램 3단계 800g 1개 · 신청 0/모집 3",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796715687808",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 저경쟁",
-   "id": "rec_128"
+   "id": "rec_124"
   },
   {
    "category": "배송형",
@@ -1547,19 +1499,7 @@
    "reward": "34,900원 상당 임산부 안전벨트 1개 · 신청 4/모집 2",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796715245378",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_129"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "[★대여★] 구름놀이터 백일·50일 셀프촬영 소품 세트",
-   "deadline": "2026-12-14",
-   "announce": "",
-   "reward": "61,200원 상당 구름놀이터 대여 세트 + 사진보정 2장 · 신청 58/모집 2",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1785336186",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 아기 셀프촬영",
-   "id": "rec_130"
+   "id": "rec_125"
   },
   {
    "category": "배송형",
@@ -1571,7 +1511,7 @@
    "reward": "43,700원 상당 오사닛 캔디 3종 각 1개 · 신청 4/모집 5",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796714915202",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_131"
+   "id": "rec_126"
   },
   {
    "category": "배송형",
@@ -1583,7 +1523,7 @@
    "reward": "에코체 음식물처리기 1개(회수형) + 레뷰 2만 포인트 · 신청 3/모집 5",
    "url": "https://cherivu.co.kr/campaigns/1492",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_132"
+   "id": "rec_127"
   },
   {
    "category": "배송형",
@@ -1595,7 +1535,7 @@
    "reward": "전동 커피그라인더 1개 · 신청 9/모집 10",
    "url": "https://cherivu.co.kr/campaigns/1530",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그",
-   "id": "rec_133"
+   "id": "rec_128"
   },
   {
    "category": "배송형",
@@ -1607,7 +1547,7 @@
    "reward": "카피어랜드 초소형 문서세단기 SC-A01 1개 · 신청 2/모집 10",
    "url": "https://cherivu.co.kr/campaigns/1539",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_134"
+   "id": "rec_129"
   },
   {
    "category": "배송형",
@@ -1619,7 +1559,7 @@
    "reward": "블랙앤데커 무선 핸디 청소기 PV1820C 1대 · 신청 8/모집 20",
    "url": "https://cherivu.co.kr/campaigns/1511",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_135"
+   "id": "rec_130"
   },
   {
    "category": "배송형",
@@ -1631,7 +1571,7 @@
    "reward": "PPSU 디노베이지 젖병 250ml 1개 + PPSU 세트 · 신청 5/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=325835",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 인스타/릴스",
-   "id": "rec_136"
+   "id": "rec_131"
   },
   {
    "category": "배송형",
@@ -1643,7 +1583,7 @@
    "reward": "SOMO 고체 탈취제 클린 340g 1개 · 신청 19/모집 20",
    "url": "https://www.reviewplace.co.kr/pr/?id=325828",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 릴스",
-   "id": "rec_137"
+   "id": "rec_132"
   },
   {
    "category": "배송형",
@@ -1655,7 +1595,7 @@
    "reward": "아파트 월패드 보호필름 1개 · 신청 1/모집 11",
    "url": "https://www.ringble.co.kr/detail.php?number=287598&category=829",
    "memo": "순수 무료 제공 · 링블 · 블로그 · 저경쟁",
-   "id": "rec_138"
+   "id": "rec_133"
   },
   {
    "category": "배송형",
@@ -1667,7 +1607,7 @@
    "reward": "춤추는고래 순면커버 롱 팬티라이너 16p 2팩 · 신청 27/모집 20",
    "url": "https://www.ringble.co.kr/detail.php?number=287588&category=829",
    "memo": "순수 무료 제공 · 링블 · 블로그",
-   "id": "rec_139"
+   "id": "rec_134"
   },
   {
    "category": "배송형",
@@ -1679,18 +1619,78 @@
    "reward": "22만원 상당 캐치콜 라이트 1박스 · 신청 30/모집 11",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1785913877",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
+   "id": "rec_135"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "리뷰플레이스",
+   "title": "[블로그] 코웨이 가습 필터!",
+   "deadline": "2026-12-14",
+   "announce": "",
+   "reward": "코웨이 가습 필터 1개(옵션 선택) · 신청 2/모집 10",
+   "url": "https://www.reviewplace.co.kr/pr/?id=325951",
+   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그 · 저경쟁",
+   "id": "rec_136"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "아싸뷰",
+   "title": "버드데이트 뉴페이스 브라이트닝 마사지크림",
+   "deadline": "2026-12-17",
+   "announce": "",
+   "reward": "18,000원 상당 마사지크림 50ml 1개 · 신청 8/모집 15",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796793674202",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 뷰티",
+   "id": "rec_137"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "키플랫",
+   "title": "나날 바쿠치올 PDRN 앰플 (미백·주름개선)",
+   "deadline": "2026-12-11",
+   "announce": "",
+   "reward": "나날 바쿠치올 PDRN 앰플 1개 · 신청 21/모집 10",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796366664",
+   "memo": "순수 무료 제공 · 키플랫 · 블로그 · 뷰티",
+   "id": "rec_138"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "키플랫",
+   "title": "룰루피치 국내 최초 휴대용 워터젤 비데",
+   "deadline": "2026-12-15",
+   "announce": "",
+   "reward": "룰루피치 제품(6만원 상당) 1개 · 신청 7/모집 5",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796699133",
+   "memo": "순수 무료 제공 · 키플랫 · 블로그",
+   "id": "rec_139"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "아싸뷰",
+   "title": "선데이투먼데이 다이아몬드 스피큘 5000샷",
+   "deadline": "2026-12-15",
+   "announce": "",
+   "reward": "37,000원 상당 스피큘 5000샷 1.4g x 2ea · 신청 28/모집 20",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1795453072793",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 뷰티",
    "id": "rec_140"
   },
   {
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
-   "title": "시로카라 키즈 스쿨 백팩",
-   "deadline": "2026-12-15",
+   "title": "달리프 글램 원스텝 톤 블리치",
+   "deadline": "2026-12-14",
    "announce": "",
-   "reward": "86,000원 상당 스쿨백팩 M+ 1개(색상 랜덤) · 신청 159/모집 10",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1795138979098",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 유아동",
+   "reward": "25,000원 상당 톤 블리치 1개 · 신청 153/모집 100",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1785913082",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 모집 100명",
    "id": "rec_141"
   },
   {
@@ -1790,7 +1790,31 @@
    "id": "rec_149"
   },
   {
-   "id": "rec_150",
+   "category": "동탄",
+   "type": "방문형",
+   "site": "아싸뷰",
+   "title": "[경기 화성시] 이로필라테스 동탄청계점",
+   "deadline": "2026-12-16",
+   "announce": "",
+   "reward": "50,000원 상당 기구필라테스 그룹수업 1회 · 신청 5/모집 7",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1768893683",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 동탄 방문형",
+   "id": "rec_150"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "아싸뷰",
+   "title": "[경기 수원시] 타임투리햅 재활운동센터",
+   "deadline": "2026-12-11",
+   "announce": "",
+   "reward": "265,000원 상당 정밀검진+맞춤 재활 2회 · 신청 0/모집 5",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796350451146",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 저경쟁",
+   "id": "rec_151"
+  },
+  {
+   "id": "rec_152",
    "category": "구미",
    "type": "방문형",
    "site": "체험뷰",
@@ -1802,7 +1826,7 @@
    "memo": "무료 식사 제공(방문형) · 체험뷰 · 블로그"
   },
   {
-   "id": "rec_151",
+   "id": "rec_153",
    "category": "구미",
    "type": "방문형",
    "site": "체험뷰",
@@ -1814,7 +1838,7 @@
    "memo": "무료 체험·서비스 제공(방문형) · 블로그"
   },
   {
-   "id": "rec_152",
+   "id": "rec_154",
    "category": "구미",
    "type": "방문형",
    "site": "포포몬",
@@ -1826,7 +1850,7 @@
    "memo": "무료 식사 제공(방문형) · 포포몬 · 블로그"
   },
   {
-   "id": "rec_153",
+   "id": "rec_155",
    "category": "구미",
    "type": "방문형",
    "site": "가보자체험단",
@@ -1838,7 +1862,7 @@
    "memo": "무료 식사권 제공(방문형) · 가보자체험단 · 블로그"
   },
   {
-   "id": "rec_154",
+   "id": "rec_156",
    "category": "구미",
    "type": "방문형",
    "site": "포포몬",
@@ -1850,7 +1874,7 @@
    "memo": "무료 식사 제공(방문형) · 포포몬 · 블로그"
   },
   {
-   "id": "rec_155",
+   "id": "rec_157",
    "category": "구미",
    "type": "방문형",
    "site": "포포몬",
@@ -1862,7 +1886,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_156",
+   "id": "rec_158",
    "category": "구미",
    "type": "방문형",
    "site": "포포몬",
@@ -1874,7 +1898,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_157",
+   "id": "rec_159",
    "category": "구미",
    "type": "방문형",
    "site": "데일리뷰",
@@ -1886,7 +1910,7 @@
    "memo": "순수 무료 제공 · 데일리뷰 · 블로그"
   },
   {
-   "id": "rec_158",
+   "id": "rec_160",
    "category": "구미",
    "type": "방문형",
    "site": "레뷰",
@@ -1898,7 +1922,19 @@
    "memo": "순수 무료 제공 · 레뷰 · 블로그"
   },
   {
-   "id": "rec_159",
+   "category": "구미",
+   "type": "방문형",
+   "site": "아싸뷰",
+   "title": "[경북 구미시] 오부자막창",
+   "deadline": "2026-12-11",
+   "announce": "",
+   "reward": "30,000원 상당 식사권 · 신청 12/모집 10",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1774579416",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 구미 방문형",
+   "id": "rec_161"
+  },
+  {
+   "id": "rec_162",
    "category": "대구",
    "type": "방문형",
    "site": "가보자체험단",
@@ -1910,7 +1946,7 @@
    "memo": "무료 식사권 제공(방문형) · 가보자체험단 · 블로그"
   },
   {
-   "id": "rec_160",
+   "id": "rec_163",
    "category": "대구",
    "type": "방문형",
    "site": "레뷰",
@@ -1922,7 +1958,7 @@
    "memo": "순수 무료 제공 · 레뷰 · 블로그"
   },
   {
-   "id": "rec_161",
+   "id": "rec_164",
    "category": "대구",
    "type": "방문형",
    "site": "포포몬",
@@ -1934,7 +1970,7 @@
    "memo": "무료 식사권 제공(방문형) · 포포몬 · 블로그"
   },
   {
-   "id": "rec_162",
+   "id": "rec_165",
    "category": "대구",
    "type": "방문형",
    "site": "포포몬",
@@ -1946,7 +1982,7 @@
    "memo": "무료 안주 제공(방문형) · 포포몬 · 블로그"
   },
   {
-   "id": "rec_163",
+   "id": "rec_166",
    "category": "대구",
    "type": "방문형",
    "site": "포포몬",
@@ -1958,7 +1994,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_164",
+   "id": "rec_167",
    "category": "대구",
    "type": "방문형",
    "site": "가보자체험단",
@@ -1970,7 +2006,7 @@
    "memo": "순수 무료 제공 · 가보자체험단 · 블로그"
   },
   {
-   "id": "rec_165",
+   "id": "rec_168",
    "category": "대구",
    "type": "방문형",
    "site": "링블",
@@ -1982,7 +2018,7 @@
    "memo": "무료 식사권 제공(방문형) · 링블 · 블로그"
   },
   {
-   "id": "rec_166",
+   "id": "rec_169",
    "category": "대구",
    "type": "방문형",
    "site": "어디야",
@@ -1994,7 +2030,7 @@
    "memo": "무료 식사·음료 제공(방문형) · 어디야 · 블로그"
   },
   {
-   "id": "rec_167",
+   "id": "rec_170",
    "category": "대구",
    "type": "방문형",
    "site": "데일리뷰",
@@ -2004,6 +2040,18 @@
    "reward": "3만원 식사권 (2인 기준) · 신청 0/모집 15",
    "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1796361596",
    "memo": "순수 무료 제공 · 데일리뷰 · 블로그"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구/율하] 대구 율하동 영부인막창&뒷고기 신규매장",
+   "deadline": "2026-12-23",
+   "announce": "",
+   "reward": "3만원 식사권 제공 · 신청 0/모집 5",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796779118",
+   "memo": "순수 무료 제공 · 키플랫 · 블로그 · 저경쟁 · 대구 방문형",
+   "id": "rec_171"
   }
  ]
 }
