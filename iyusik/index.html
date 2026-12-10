@@ -343,6 +343,7 @@
           <div class="pair"><div class="pk">① 재료 준비<br>유기농 쌀, 소고기 다짐육(초기 입자), 애호박·청경채·브로콜리·양배추·당근·단호박·완두콩, 노른자</div><div class="pv">준비물·장보기 탭의 구매처 · 1주차 식단</div></div>
           <div class="pair"><div class="pk">② 첫 3일은 쌀미음<br>쌀 45g + 물 360g, 고운죽 모드(8배죽)</div><div class="pv">레시피 ① (40g씩 9회분)</div></div>
           <div class="pair"><div class="pk">③ 4일째 소고기죽<br>쌀 50g + 소고기 60g + 물 400g</div><div class="pv">레시피 ② (50g씩 7회분)</div></div>
+          <div class="pair"><div class="pk">③-b 냄비로 시작한다면<br>물 150ml + 불린 쌀(또는 쌀가루) 15g = 10배죽 3일치</div><div class="pv">레시피 탭 · 냄비로 33일</div></div>
           <div class="pair"><div class="pk">④ 새 재료는 3~4일에 하나<br>그날은 한 재료만, 발진·설사·변 색 확인</div><div class="pv">준비물 탭 · 필수 상식 11~13</div></div>
           <div class="pair"><div class="pk">⑤ 수유는 그대로<br>이유식은 맛보기, 먹고 나서 평소처럼 수유</div><div class="pv">수유 탭 · 세 줄 원칙</div></div>
         </div>
@@ -719,6 +720,11 @@
 
   <!-- ================= 레시피 ================= -->
   <section id="tabRecipe" class="hidden">
+    <div class="seg" id="rcMode" style="margin-bottom:12px">
+      <button type="button" class="on" data-m="maia">마이아 두유제조기 · 13개</button>
+      <button type="button" data-m="batch">냄비로 3일치 · 33일</button>
+    </div>
+    <div id="rcMaia">
     <div class="card flat">
       <div class="card-t"><span class="em">🤖</span>마이아 두유제조기, 받자마자 할 일</div>
       <div class="fact"><div class="fn">1</div><div class="fx">안내문 읽기 — 동봉된 안내문과 사용방법을 전체 한 번 쭉 읽기</div></div>
@@ -742,6 +748,211 @@
       Part 1 원문 · 씽맘 「똑똑하고 편한 이유식 VER.1」 엑셀 ‘마이아쿠커 레시피’ 시트<br>
       개인 열람용 정리 · 재배포 금지
     </div>
+    </div>
+
+    <div id="rcBatch" class="hidden">
+    <!-- ===== 한 번에 만드는 33일 (하윤이네) ===== -->
+    <div class="card flat">
+      <div class="card-t"><span class="em">🥣</span>한 번에 만드는 초기 이유식 33일 <span class="hint">하윤이네</span></div>
+      <div class="fact"><div class="fn">1</div><div class="fx"><b>무엇이 다른가</b> — 쌀미음 베이스에 채소 토핑을 따로 만들어 섞는 대신, 쌀·고기·채소를 처음부터 같이 넣고 <b>한 번에 끓입니다</b>.</div></div>
+      <div class="fact"><div class="fn">2</div><div class="fx"><b>만드는 단위</b> — 냄비 1회 = 3일치(3회분). 33일 동안 <b>11번</b>만 만들면 됩니다.</div></div>
+      <div class="fact"><div class="fn">3</div><div class="fx"><b>농도</b> — 10배죽(물:쌀 10:1)에서 시작해서 3일마다 한 단계씩, 6배죽까지.</div></div>
+      <div class="fact"><div class="fn">4</div><div class="fx"><b>수유</b> — 먹고 나서 평소처럼. 수유 탭의 규칙 그대로예요.</div></div>
+    </div>
+    <div class="box note" style="margin-bottom:12px">
+      <span class="bt">정답은 없어요 (원문)</span>
+      “정답은 없어요. 완벽한 방식보다 엄마가 오래 편하게 할 수 있는 방식이 좋아요..” 어느 방식이든 <b>새 재료 1개 원칙</b>은 똑같이 지켜요.
+    </div>
+
+    <h3 class="sec">33일 식단표 <span class="cnt">만드는 날 11번</span></h3>
+    <div class="tiny" style="margin:-4px 2px 8px">●는 이유식 만드는 날 — 한 번 만들어 3일 먹이고, 그 3일 동안 알레르기 반응을 확인해요. 새 재료는 오전 10시경, 한 끼 30~80g.</div>
+    <div style="overflow-x:auto">
+      <table class="mini-tbl">
+        <tr><th>일차</th><th>메뉴</th><th>농도</th></tr>
+        <tr><td>1~3일차</td><td>쌀미음</td><td>10배죽 (1일차)</td></tr>
+        <tr><td>4~6일차</td><td>소고기 미음</td><td>9배죽 (4일차)</td></tr>
+        <tr><td>7~9일차</td><td>소고기 + 청경채 미음</td><td>9배죽</td></tr>
+        <tr><td>10~12일차</td><td>소고기 + 시금치 미음</td><td>8배죽 (10일차)</td></tr>
+        <tr><td>13~15일차</td><td>소고기 + 브로콜리 미음</td><td>8배죽</td></tr>
+        <tr><td>16~18일차</td><td>소고기 + 애호박 미음</td><td>7배죽 (16일차)</td></tr>
+        <tr><td>19~21일차</td><td>소고기 + 당근 미음</td><td>7배죽</td></tr>
+        <tr><td>22~24일차</td><td>소고기 + 단호박 미음</td><td>6배죽 (22일차)</td></tr>
+        <tr><td>25~27일차</td><td>소고기 + 고구마 미음</td><td>6배죽</td></tr>
+        <tr><td>28~30일차</td><td>먹던 재료 아무거나 + 사과퓌레 1~2스푼</td><td>6배죽</td></tr>
+        <tr><td>31~33일차</td><td>먹던 재료 아무거나 + 바나나퓌레 1~2스푼</td><td>6배죽</td></tr>
+      </table>
+    </div>
+    <div class="tiny" style="margin-top:6px;padding:0 2px">만드는 날 = 1·4·7·10·13·16·19·22·25·28·31일차. 원문은 단맛 채소를 초록 채소보다 먼저 하지 않는데, 이유는 <b>“순맛을 먼저 경험하게 해서 편식을 예방”</b>하기 위해서예요.</div>
+
+    <h3 class="sec">농도 5단계 <span class="cnt">10배죽 → 6배죽</span></h3>
+    <div class="tiny" style="margin:-4px 2px 8px">숫자는 전부 <b>불린 쌀(또는 쌀가루) 15g 기준</b>이고, 물의 양이 곧 배수예요.</div>
+    <div style="overflow-x:auto">
+      <table class="mini-tbl">
+        <tr><th>농도</th><th>쌀</th><th>물</th><th>원문이 말한 먹는 느낌</th><th>시작</th></tr>
+        <tr><td>10배죽</td><td>15g</td><td>150ml</td><td>마시는 불가리스 느낌</td><td>1일차</td></tr>
+        <tr><td>9배죽</td><td>15g</td><td>135ml</td><td>10배죽보다 살짝 점성 있는 정도</td><td>4일차</td></tr>
+        <tr><td>8배죽</td><td>15g</td><td>120ml</td><td>떠먹는 요거트보다 살짝 묽은 정도</td><td>10일차</td></tr>
+        <tr><td>7배죽</td><td>15g</td><td>105ml</td><td>떠먹는 플레인 요거트 — 에시 톡톡</td><td>16일차</td></tr>
+        <tr><td>6배죽</td><td>15g</td><td>90ml</td><td>진한 요거트 농도</td><td>22일차</td></tr>
+      </table>
+    </div>
+    <div class="tiny" style="margin-top:6px;padding:0 2px">밥숟가락으로 <b>쌀가루는 수북하게 한 스푼, 불린 쌀은 약간 봉곳하게 두 스푼</b>이 15g 정도예요. 농도가 올라가면 고기 양도 9배죽 15g → 8배죽 20g → 7배죽 25g → 6배죽 30g으로 같이 늘어나요.</div>
+    <div class="box tip" style="margin-top:10px">
+      <span class="bt">농도는 고정값이 아니에요</span>
+      더 끓이거나 물을 넣어가며 맞춰요. 쌀가루는 제품마다 농도 차이가 있어서 물을 보며 조절하고, 아기가 켁켁거리면 농도를 묽게 해주세요. 원문 페이지 맨 아래에 <b>‘10배죽 ~ 6배죽 농도 비교 영상’</b>이 따로 있어요.
+    </div>
+
+    <h3 class="sec">레시피 11개 <span class="cnt">3일치씩</span></h3>
+    <div class="tiny" style="margin:-4px 2px 8px">4일차부터 27일차까지는 소고기 손질법이 같아요. 지방 없는 부위(홍두깨살·우둔살·안심) → 키친타올로 핏물 제거 → 10g씩 0.5cm로 얇게 → <b>삶지 않고 기름 없이 약불에 굽기</b> → 1cm로 잘라 갈기. 해동은 전날 냉장실 자연 해동이 가장 맛있고, 해동 후 핏물을 한 번 더 제거해요.</div>
+
+    <details class="qa" open>
+      <summary><span class="qn">공통</span>미음 끓이는 순서 (쌀가루 / 불린 쌀) <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">쌀가루로 할 때</div>
+        <div class="fact"><div class="fn">1</div><div class="fx">익혀서 자른 소고기(또는 소고기+채소)와 물 일부를 넣고 곱게 갈기</div></div>
+        <div class="fact"><div class="fn">2</div><div class="fx">냄비에 찬물을 넣고 쌀가루 15g을 덩어리 없이 풀기 — <b>찬물에 먼저 풀고 불을 켜야 안 눌어요</b></div></div>
+        <div class="fact"><div class="fn">3</div><div class="fx">갈아둔 재료를 체에 걸러 냄비에 넣기 (힘줄 제거)</div></div>
+        <div class="fact"><div class="fn">4</div><div class="fx">끓여서 완성한 뒤 입자가 느껴지면 한 번 더 체에 거르기</div></div>
+        <div class="lead" style="margin-top:10px">불린 쌀로 할 때 (단계 하나 추가)</div>
+        <div class="fact"><div class="fn">1</div><div class="fx">쌀은 물에 30분 이상 불리기</div></div>
+        <div class="fact"><div class="fn">2</div><div class="fx">익혀서 자른 소고기 + 물 일부를 곱게 갈기</div></div>
+        <div class="fact"><div class="fn">3</div><div class="fx">갈아둔 소고기만 먼저 체에 거르기</div></div>
+        <div class="fact"><div class="fn">4</div><div class="fx">불린 쌀 + 물 일부를 따로 곱게 갈기</div></div>
+        <div class="fact"><div class="fn">5</div><div class="fx">냄비에 간 쌀 + 체에 거른 재료 + 남은 물을 넣고 끓이고, 완성 후 한 번 더 거르기</div></div>
+        <div class="box note" style="margin-top:8px">끓이는 동안 <b>계속 저어야</b> 눌지 않아요. 쌀미음만 만들 때는 쌀가루는 중불에서 가장자리가 끓으면 약불로 줄여 3~5분, 불린 쌀은 중약불에서 끓으면 약불로 줄여 퍼질 때까지 7~10분이에요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">1~3일</span>쌀미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">10배죽 · 물 150ml + 불린 쌀(또는 쌀가루) 15g</div>
+        <div class="tiny">10배죽은 마시는 불가리스 느낌이라 숟가락에 흘려 넣어도 돼요. 쌀가루는 유기농 이유식용을 사면 간편한데, 원문은 “딱 초기 한달만 사용하는 것 같아요”라고 적었어요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">4~6일</span>소고기 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">9배죽 · 물 135ml + 불린 쌀 15g + 생 소고기 15g</div>
+        <div class="tiny">소고기는 위 손질법대로 10g씩 얇게 썰어 약불에 굽고 1cm로 잘라 갈아요. 체에 거른 뒤 남은 힘줄은 버리고, 농도는 더 끓이거나 물을 넣어가며 맞춰요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">7~9일</span>소고기 청경채 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">9배죽 · 물 135ml + 불린 쌀 15g + 생 소고기 15g + 청경채 15g</div>
+        <div class="tiny">청경채 15g은 잎만 쓰면 큰잎 7장, 줄기까지 쓰면 한 송이예요. 끓는 물에 기둥까지 말랑해질 정도로 20~30초 데치고 <b>데친 물은 버린 뒤</b> 찬물에 씻어 물기를 짜요. 기둥은 섬유질이 질겨서 꼭 익혀 곱게 갈아요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">10~12일</span>소고기 시금치 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">8배죽 · 물 120ml + 불린 쌀 15g + 생 소고기 20g + 시금치 20g (큰잎 8장)</div>
+        <div class="tiny">줄기보다 잎을 쓰고, 끓는 물에 살짝 데친 뒤 <b>데친 물은 질산염 때문에 꼭 버려요</b>. 8배죽은 떠먹는 요거트보다 살짝 묽은 정도예요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">13~15일</span>소고기 브로콜리 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">8배죽 · 물 120ml + 불린 쌀 15g + 생 소고기 20g + 브로콜리 20g</div>
+        <div class="tiny">브로콜리 20g은 500원 동전 크기로 2개 정도. 기둥은 빼고 꽃송이만, 물에 30분 담가 잔류 농약을 빼고, 찜기에 김 오른 뒤 7분 쪄요(쉽게 으깨질 정도). 기둥을 쓰려면 필러로 겉껍질을 벗겨 푹 익혀요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">16~18일</span>소고기 애호박 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">7배죽 · 물 105ml + 불린 쌀 15g + 생 소고기 25g + 애호박 속살 25g</div>
+        <div class="tiny">애호박은 껍질을 벗기고 씨 많은 부분을 파내요. 3cm 두께로 자르면 25g 정도. 7배죽은 떠먹는 플레인 요거트 느낌이에요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">19~21일</span>소고기 당근 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">7배죽 · 물 105ml + 불린 쌀 15g + 생 소고기 25g + 당근 25g (2cm 한 조각)</div>
+        <div class="tiny">당근은 필러 뒷면으로 겉껍질만 가볍게 긁고 찜기에 쪄요. 찌는 게 삶는 것보다 영양소 보존에 좋아요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">22~24일</span>소고기 단호박 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">6배죽 · 물 90ml + 불린 쌀 15g + 생 소고기 30g + 단호박 30g (얼음틀 2칸)</div>
+        <div class="tiny">단호박은 찜기나 전자레인지에 푹 익혀 껍질을 벗기고, 남는 건 소분해 냉동해요. 6배죽은 진한 요거트 농도예요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">25~27일</span>소고기 고구마 미음 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">6배죽 · 물 90ml + 불린 쌀 15g + 생 소고기 30g + 고구마 30g (얼음틀 2칸)</div>
+        <div class="tiny">고구마는 푹 익혀 껍질을 벗기고 <b>질긴 심지 부분은 완전히 제거</b>한 뒤 갈아요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">28~30일</span>사과퓌레 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">사과 과육 45g (중간 크기 1/8보다 조금 큼) + 물 30ml</div>
+        <div class="tiny">먹던 이유식 뒤에 1~2스푼. 사과를 씻어 껍질·씨·심을 제거하고 과육 45g과 물 30ml를 곱게 갈아 중약불에서 저으며 끓이고, 보글거리면 2~3분 더 익혀요. <b>꿀은 돌 전 절대 금지</b> — 원문은 근육을 마비시킬 수 있는 치명적인 식재료라고 적었어요.</div>
+      </div>
+    </details>
+
+    <details class="qa">
+      <summary><span class="qn">31~33일</span>바나나퓌레 3일치 <span class="arw">▾</span></summary>
+      <div class="qa-body">
+        <div class="lead">바나나 과육 45g (1/3개) + 물 또는 분유·모유 30ml</div>
+        <div class="tiny">껍질을 벗겨 갈변되거나 무른 부분을 제거하고, 과육 45g과 물 30ml를 넣어 포크로 으깨거나 곱게 갈아요. 신선한 바나나는 익히지 않아도 되고, 부드럽게 주려면 약불에서 1~2분 살짝 익혀요. 초록색·검게 무른 바나나는 쓰지 않아요.</div>
+      </div>
+    </details>
+
+    <h3 class="sec">먹일 때 <span class="cnt">시작 전 5가지</span></h3>
+    <div class="card">
+      <div class="fact"><div class="fn">1</div><div class="fx"><b>다 먹이려고 조급해하지 않기</b> — 아이마다 섭취량과 속도가 달라요 (30~80g).</div></div>
+      <div class="fact"><div class="fn">2</div><div class="fx"><b>아이 신호 보고 기다리기</b> — 입을 다물거나 고개를 돌리거나 손가락을 밀어내면 잠시 멈추기. 켁켁거리면 농도를 묽게.</div></div>
+      <div class="fact"><div class="fn">3</div><div class="fx"><b>모방할 수 있게 보여주기</b> — 엄마도 앞에서 “냠냠, 오물오물”.</div></div>
+      <div class="fact"><div class="fn">4</div><div class="fx"><b>탐색 허용하기</b> — 손으로 만지고 냄새 맡는 걸 막지 않기.</div></div>
+      <div class="fact"><div class="fn">5</div><div class="fx"><b>초기 목표는 완밥이 아니에요</b> — 먹는 즐거움, 삼키는 연습, 편식 안 하는 아이로 키우기.</div></div>
+    </div>
+
+    <h3 class="sec">보관·해동·데우기 <span class="cnt">원문 기준</span></h3>
+    <div class="pairs">
+      <div class="pair hd"><div class="pk">이유식</div><div class="pv">퓌레</div></div>
+      <div class="pair"><div class="pk">냉장 24시간 이내 · 냉동 1주일 이내<br>해동한 이유식은 다시 냉동 금지<br>먹고 남은 것은 버리기<br><b>한 김 식힌 후</b> 넣기(완전 중요)</div><div class="pv">당일 섭취가 제일 좋아요<br>사과·바나나는 갈변되니 바로 냉동<br>전날 냉장고로 옮겨 자연 해동 또는 전자레인지<br>실온 해동은 금지<br>차갑지 않을 정도만 데우기</div></div>
+    </div>
+    <div class="box warn" style="margin-top:10px">
+      <span class="bt">보관 기한이 원문마다 달라요</span>
+      Part 1(씽맘)은 냉동 2주·냉장 3일, 이 레시피북은 <b>냉동 1주일·냉장 24시간</b>이에요. 더 짧은 쪽으로 맞춰두면 어느 쪽을 따르든 안전해요.
+    </div>
+
+    <h3 class="sec">준비물 <span class="cnt">냄비·믹서로 만들 때 5종</span></h3>
+    <div class="card">
+      <div class="fact"><div class="fn">1</div><div class="fx">믹서기 또는 핸드블렌더 (원문은 ‘도깨비 방망이’를 예로 들었어요)</div></div>
+      <div class="fact"><div class="fn">2</div><div class="fx">찜기용 채반 + 체 — 찐 재료를 받치고, 간 미음을 거르는 데 같이 써요</div></div>
+      <div class="fact"><div class="fn">3</div><div class="fx">저울 — 원문은 “계량컵은 분유병으로 대신”이라고 적었어요</div></div>
+      <div class="fact"><div class="fn">4</div><div class="fx">이유식 보관용기 겸 그릇 — 도자기나 유리로. 눈금이 있고 냉동·전자레인지가 되는 것</div></div>
+      <div class="fact"><div class="fn">5</div><div class="fx">치발기 겸용 말랑한 아기 숟가락</div></div>
+    </div>
+    <div class="box tip" style="margin-top:10px">
+      <span class="bt">쿠커를 써도 초록잎 채소는 꼭 데쳐요</span>
+      이유식 쿠커(두유메이커, 약 15만 원 정도)를 살 생각이면 위 목록에 쿠커를 더하면 되고 나머지는 같아요. 다만 잔산염 제거를 위해 초록잎 채소는 꼭 데쳐요.
+    </div>
+
+    <div class="tiny" style="margin-top:12px;padding:0 2px;line-height:1.6">
+      원문 「초기 이유식 레시피북」은 <b>개인 육아 목적</b>으로만 사용할 수 있고, 무단 복제·재배포·온라인 공유·수정 배포·상업적 이용을 금하고 있어요. 이 화면은 원문 카드 20장을 읽고 우리 집에서 쓰기 좋게 다시 정리한 개인 열람용 요약이에요.
+    </div>
+    <div class="foot">
+      Part 3 원문 · 하윤이네(@hayoons_house) 「초기 이유식 레시피북」<br>
+      <a href="https://debonair-galliform-dbb.notion.site/371ef1cec7a38030bf6beb2ea1a6160c" target="_blank" rel="noopener" style="color:#2E6B5E">원문 페이지 열기 ↗</a><br>
+      개인 열람용 정리 · 재배포 금지
+    </div>
+
+</div>
   </section>
 
   <!-- ================= 준비물 ================= -->
@@ -1464,6 +1675,15 @@ $("#rcFilter").querySelectorAll(".chip").forEach(b => b.addEventListener("click"
   state.recipeCat = b.dataset.f;
   $("#rcFilter").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
   renderRecipes();
+}));
+
+/* ============ recipe source switch ============ */
+$("#rcMode").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  const m = b.dataset.m;
+  $("#rcMode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("#rcMaia").classList.toggle("hidden", m !== "maia");
+  $("#rcBatch").classList.toggle("hidden", m !== "batch");
+  window.scrollTo({ top: 0, behavior: "auto" });
 }));
 
 /* ============ prep ============ */
