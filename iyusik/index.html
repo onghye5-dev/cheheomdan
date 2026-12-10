@@ -1135,6 +1135,7 @@ function renderWeek() {
   $("#wdHead").classList.toggle("hidden", !showWeek);
   $("#weekGrid").classList.toggle("hidden", !showWeek);
   $("#wkTags").classList.toggle("hidden", !showWeek);
+  document.querySelector(".weekbar").classList.toggle("hidden", !showWeek);
 
   if (!showWeek) { renderWeekdayList(); return; }
 
@@ -1169,7 +1170,7 @@ function renderWeek() {
     const hasNew = d.new.length > 0;
     const base = d.stage === "early" ? (d.base ? d.base.n : "–") : (d.m1.length ? d.m1[0].n : "–");
     const sub = d.stage === "early"
-      ? (d.tops.length ? "토핑 " + d.tops.length : (d.meat ? d.meat.n : "베이스만"))
+      ? (d.tops.length ? "토핑 " + d.tops.length : "1끼")
       : "2끼";
     cells += `<button class="cell ${hasNew ? "newmat" : ""} ${isToday ? "today" : ""} ${r.done ? "done" : ""} ${isPast && !r.done ? "past" : ""}" data-d="${d.date}">
       <span class="dn">${new Date(d.date + "T00:00:00").getDate()}</span>
