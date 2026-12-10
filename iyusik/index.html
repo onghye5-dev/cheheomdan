@@ -77,6 +77,8 @@
   .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .chip.sm{padding:5px 9px;font-size:12px}
   .weekbar{display:flex;align-items:center;gap:6px;margin:14px 0 10px}
+  #jumpRow{scrollbar-width:none;-ms-overflow-style:none}
+  #jumpRow::-webkit-scrollbar{display:none}
   .wk-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1;padding:1px}
   .wk-scroll::-webkit-scrollbar{display:none}
   .wk-btn{flex:0 0 auto;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.2;text-align:center}
@@ -102,14 +104,13 @@
   .wd.sun{color:#b3261e}
   .wd.sat{color:var(--blue)}
   .cell{position:relative;background:#fff;border:1px solid var(--line);border-radius:11px;padding:6px 3px 7px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);min-height:66px;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden}
-  .cell .dn{font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.1}
-  .cell .dn em{font-style:normal;font-size:9.5px;color:var(--dim);font-weight:700;margin-left:1px}
-  .cell .cb{font-size:9.5px;font-weight:700;color:var(--ink2);line-height:1.15;word-break:keep-all;max-width:100%}
-  .cell .cm{font-size:9px;color:var(--dim);font-weight:700}
+  .cell .dn{font-size:14px;font-weight:800;letter-spacing:-.3px;line-height:1.1}
+  .cell .cb{font-size:9.5px;font-weight:800;color:var(--ink2);line-height:1.2;white-space:nowrap;overflow:hidden;letter-spacing:-.4px;max-width:100%}
+  .cell .cm{font-size:9px;color:var(--dim);font-weight:700;white-space:nowrap;letter-spacing:-.3px}
   .cell.newmat{border-color:rgba(76,122,74,.5);background:#fbfdfa}
   .cell.today{outline:2px solid var(--blue);outline-offset:-1px;background:#f7fbff}
   .cell.done{background:var(--green-soft);border-color:rgba(76,122,74,.35)}
-  .cell.done::after{content:"✓";position:absolute;top:2px;right:4px;font-size:9px;font-weight:900;color:var(--green)}
+  .cell.done::after{content:"✓";position:absolute;top:3px;right:5px;font-size:9px;font-weight:900;color:var(--green)}
   .cell.past{opacity:.82}
   .cell .dot{position:absolute;top:5px;left:5px;width:5px;height:5px;border-radius:50%;background:var(--green)}
   .cell.off{background:#f4f1ec;border-style:dashed;cursor:default}
@@ -1033,7 +1034,8 @@ function dayByDate(iso) { return PLAN.days.find(d => d.date === iso); }
 function daysInWeek(w) { return PLAN.days.filter(d => d.week === w); }
 function todayDay() { return dayByDate(todayISO); }
 function stageName(s) { return s === "early" ? "초기" : "중기"; }
-function shortBase(n) { return n.length > 7 ? n.slice(0, 6) + "…" : n; }
+const BASE_SHORT = {"쌀":"쌀","쌀오트밀":"오트밀","쌀오트밀+밀가루":"오트밀+밀","소고기죽":"소고기죽","쌀현미":"현미","쌀현미오트밀":"현미+오트","쌀보리":"보리","쌀퀴노아":"퀴노아"};
+function shortBase(n) { return BASE_SHORT[n] || (n.length > 4 ? n.slice(0, 4) : n); }
 function fmtItems(items) {
   return items.map(it => `<b>${esc(it.n)}</b> <span>${esc(it.a)}${it.a ? "g" : ""}</span>${it.note ? `<span class="tiny"> (${esc(it.note)})</span>` : ""}`).join(" · ");
 }
@@ -1132,7 +1134,6 @@ function renderWeek() {
   $("#wNext").style.visibility = showWeek ? "visible" : "hidden";
   $("#wdHead").classList.toggle("hidden", !showWeek);
   $("#weekGrid").classList.toggle("hidden", !showWeek);
-  document.querySelector(".wk-top").classList.toggle("hidden", !showWeek);
   $("#wkTags").classList.toggle("hidden", !showWeek);
 
   if (!showWeek) { renderWeekdayList(); return; }
@@ -1149,10 +1150,11 @@ function renderWeek() {
   const news = [];
   ds.forEach(d => d.new.forEach(n => { if (news.indexOf(n) < 0) news.push(n); }));
   const blocks = [...new Set(ds.map(d => d.block))].join(" · ");
+  const mixed = ds.some(d => d.stage === "early") && ds.some(d => d.stage === "mid");
   $("#wkTags").innerHTML =
-    `<span class="tag stage">${stageName(st)}</span>` +
+    `<span class="tag stage">${mixed ? "초기 → 중기" : stageName(st)}</span>` +
     `<span class="tag">${esc(blocks)}</span>` +
-    (st === "early" ? `<span class="tag">하루 1끼</span>` : `<span class="tag">하루 2끼</span>`) +
+    (mixed ? `<span class="tag">1끼 → 2끼</span>` : st === "early" ? `<span class="tag">하루 1끼</span>` : `<span class="tag">하루 2끼</span>`) +
     (news.length ? `<span class="tag new">새 재료 ${news.map(esc).join(", ")}</span>` : "");
 
   // grid: 7 columns, Sunday-first
@@ -1170,8 +1172,7 @@ function renderWeek() {
       ? (d.tops.length ? "토핑 " + d.tops.length : (d.meat ? d.meat.n : "베이스만"))
       : "2끼";
     cells += `<button class="cell ${hasNew ? "newmat" : ""} ${isToday ? "today" : ""} ${r.done ? "done" : ""} ${isPast && !r.done ? "past" : ""}" data-d="${d.date}">
-      ${hasNew ? '<span class="dot"></span>' : ""}
-      <span class="dn">${new Date(d.date + "T00:00:00").getDate()}<em>일</em></span>
+      <span class="dn">${new Date(d.date + "T00:00:00").getDate()}</span>
       <span class="cb">${esc(shortBase(base))}</span>
       <span class="cm">${esc(sub)}</span>
     </button>`;
@@ -1225,7 +1226,8 @@ function renderWeekdayList() {
 /* ============ jump row ============ */
 function renderJump() {
   const box = $("#jumpRow");
-  let html = `<button class="chip sm" data-j="today">오늘로</button><button class="chip sm" data-j="mid">중기 시작(1/19)</button>`;
+  const td0 = todayDay();
+  let html = `<button class="chip sm" data-j="today">${td0 ? "오늘로" : "1일차로"}</button><button class="chip sm" data-j="mid">중기 시작(1/19)</button>`;
   html += `<button class="chip sm ${state.weekday === null ? "on" : ""}" data-wd="all">전체 요일</button>`;
   WD.forEach(w => { html += `<button class="chip sm ${state.weekday === w ? "on" : ""}" data-wd="${w}">${w}</button>`; });
   box.innerHTML = html;
@@ -1448,7 +1450,7 @@ function renderRecipes() {
     <summary>
       <div class="rc-h"><span class="rc-n">${r.i}</span><span class="rc-t">${esc(r.n)}</span><span class="rc-b ${r.cat}">${esc(r.use)}</span></div>
       <div class="rc-ing"><b>${esc(r.ing)}</b></div>
-      <div class="rc-meta">1회분 ${esc(r.p1)}${r.times !== "—" ? " · " + r.times : ""}${r.tot !== "—" ? " = 총 " + r.tot : ""}</div>
+      <div class="rc-meta">${r.p1 === "—" ? "만드는 양은 원문 참고" : "1회분 " + esc(r.p1) + (r.times !== "—" ? " · " + r.times : "") + (r.tot !== "—" ? " = 총 " + r.tot : "")}</div>
     </summary>
     <div class="rc-body">
       <ol class="steps">${r.steps.map((s, i) => `<li><span class="sn">${i + 1}</span><div>${esc(s)}</div></li>`).join("")}</ol>
