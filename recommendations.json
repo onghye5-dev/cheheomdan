@@ -1,404 +1,8 @@
 {
- "updated_at": "2026-12-10 17:57",
+ "updated_at": "2026-12-11 09:57",
  "items": [
   {
    "id": "rec_1",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "똑똑리워드",
-   "title": "노마인드",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "타일 밀대 청소솔 1개 (욕실·화장실 청소 도구) · 신청 26/모집 44",
-   "url": "https://ddok.it/campaigns/D-2611-0374",
-   "memo": "순수 무료 제공 · 똑똑리워드 · 블로그"
-  },
-  {
-   "id": "rec_2",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "똑똑리워드",
-   "title": "니도르",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "임산부 압박스타킹 홀드업 1개 (약 2만 8천원 상당) · 신청 0/모집 1",
-   "url": "https://ddok.it/campaigns/D-2612-0084",
-   "memo": "순수 무료 제공 · 똑똑리워드 · 블로그"
-  },
-  {
-   "id": "rec_3",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[도시백] 디올 뚜주흐 미듐 이너백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "디올 뚜주흐 미듐 호환 이너백 1개 · 신청 9/모집 10",
-   "url": "https://www.revu.net/campaign/1445211",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_4",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[도시백] 루이비통 멀티패스 호환 이너백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "루이비통 멀티패스 호환 이너백 1개 · 신청 6/모집 10",
-   "url": "https://www.revu.net/campaign/1445204",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_5",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[도시백] 에르메스 에블린 23 이너백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "에르메스 에블린 23 호환 이너백 1개 · 신청 3/모집 10",
-   "url": "https://www.revu.net/campaign/1445183",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_6",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[도시백] 에르메스 에블린 29 이너백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "에르메스 에블린 29 호환 이너백 1개 · 신청 4/모집 10",
-   "url": "https://www.revu.net/campaign/1445192",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_7",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[비디몽] 돌잔치 성장동영상",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "아기 성장동영상 1개 · 신청 7/모집 10",
-   "url": "https://www.revu.net/campaign/1449440",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_8",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[비디몽] 프로포즈 영상편지",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "원하는 스타일 프로포즈 영상편지 1개 · 신청 1/모집 10",
-   "url": "https://www.revu.net/campaign/1449433",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_9",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[화성/안산] 소중한 우리아이 이유식은 홈메이드 맘앤맘마로!",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "이유식 3팩 제공 (초기1·초기2 중 선택) · 신청 2/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=324933",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그"
-  },
-  {
-   "id": "rec_10",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "비즈탈취제와 고농축 세정탈취제!",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "비즈탈취제 4종(올인원 무향/피톤치드향, 냉장고탈취제(무향), 신발장탈취제(무향)) + 고농축세정탈취제 45ml 1종 · 신청 82/모집 20",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325032",
-   "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
-  },
-  {
-   "id": "rec_11",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "세임스트랜져 화이트세이지 스머지스틱",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "세임스트랜져 화이트세이지 스머지스틱 1개 * 1개(구매수량) · 신청 25/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=324925",
-   "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
-  },
-  {
-   "id": "rec_12",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "초보 부모님들을 위한 밴드형 군기저귀를 써봐!",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "군 슈페리어 밴드형 기저귀 1개 · 신청 130/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325332",
-   "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
-  },
-  {
-   "id": "rec_13",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "프리미엄 바디 부터 세안까지 올 인원 비누 ❤️",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "말간 모두 비누 * 1개 · 신청 94/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325024",
-   "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
-  },
-  {
-   "id": "rec_14",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "하트네스트 사이클 케어 벨트!",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "하트네스트 사이클 케어 벨트(무선 온열벨트) * 1개(구매수량) · 신청 20/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325033",
-   "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
-  },
-  {
-   "id": "rec_15",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리얼리뷰",
-   "title": "[홀리데이즈] 헤모케어 철분 앤 비타민C",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-10",
-   "reward": "헤모케어 철분 앤 비타민C 600mg x 90정(54g) / 3개월분 1병 · 신청 0/모집 10",
-   "url": "https://www.real-review.kr/project/iRjqhac9QvWXEQEd-hNVn7icV-g/",
-   "memo": "순수 무료 제공 · 리얼리뷰(모집 5명 소규모) · 블로그"
-  },
-  {
-   "id": "rec_16",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "스타일씨",
-   "title": "[로블루] 정수리 볼륨 구원템 뿌리볼륨 부스터 샴푸",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "[로블루] 납작머리 탈출 뿌리볼륨 샴푸 · 신청 248/모집 25",
-   "url": "https://www.stylec.co.kr/trials/170935",
-   "memo": "순수 무료 제공(제공형) · 스타일씨 · 블로그"
-  },
-  {
-   "id": "rec_17",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "스타일씨",
-   "title": "[앙방] 프리미엄 1등급 수석조향사가 블렌딩한 리추얼 퍼퓸 바디로션",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "[앙방] 리추얼 퍼퓸 바디로션 300ml · 신청 285/모집 30",
-   "url": "https://www.stylec.co.kr/trials/170898",
-   "memo": "순수 무료 제공(제공형) · 스타일씨 · 블로그"
-  },
-  {
-   "id": "rec_18",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "위유체험단",
-   "title": "[배송] <취> 취 비건 핸드크림 EP.02 사찰",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "취 비건 핸드크림 EP.02 사찰 50ml - 리뷰 작성시 AI 지양 부탁드립니다. / 실사진으로 올려주시길 바랍니다. · 신청 23/모집 10",
-   "url": "https://weu.kr/detailPage/20124",
-   "memo": "순수 무료 제공 · 블로그"
-  },
-  {
-   "id": "rec_19",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[기프트인포] 내맘대로 인쇄하는 극세사 스웨이드 스포츠타올",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "내맘대로 인쇄하는 극세사 스웨이드 스포츠타올 (40X80cm) · 신청 13/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1280",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_20",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[기프트인포] 대나무돗자리 B형 로얄통풍방석",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "대나무돗자리 B형 로얄통풍방석 (45 x 45) · 신청 8/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1527",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_21",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[기프트인포] 쿨메쉬 목쿠션-기본형",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "쿨메쉬 목쿠션 · 신청 4/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1134",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_22",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[기프트인포] 쿨타올 여름 수건 홍보 응원 스포츠타올 20x90",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "쿨타올 여름 수건 홍보 응원 스포츠타올 20x90[칼라인쇄무료] · 신청 16/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1279",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_23",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[맨도롱제주] 맨도롱제주 핸드크림",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "제주화장품 맨도롱제주 핸드크림50ml + 5,000P · 신청 66/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1025",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_24",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[바이오컴]비오틴 맥주효모 모발 영양제 풍성 밸런스",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "풍성밸런스 모발영양제 90정(1개월분) · 신청 54/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/616",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_25",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[세종기프트] 마이 텀블러 350ml",
-   "deadline": "2026-12-10",
-   "announce": "2026-12-11",
-   "reward": "마이 텀블러 350ml · 신청 51/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1913",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_26",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[애플백] 린넨백 백팩 등 6종 세트",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "마(린넨)가방 사각(블랙) + 타이벡 숄더보냉백 S/M/L 등 6종 세트 · 신청 16/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1228",
-   "memo": "순수 무료 제공 · 체리뷰 · 블로그"
-  },
-  {
-   "id": "rec_27",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[애플백] 친환경 타이벡가방 (420X430mm)",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "친환경 타이벡가방 1개 (420X430mm) · 신청 15/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1211",
-   "memo": "순수 무료 제공 · 체리뷰 · 블로그"
-  },
-  {
-   "id": "rec_28",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[페이스레볼루션] 시카 퓨어 데일리 선크림 50ml",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "페이스레볼루션 시카 퓨어 데일리 선크림 50ml + 5,000P · 신청 70/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1034",
-   "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
-  },
-  {
-   "id": "rec_29",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[플씨드] 클래식 레더 투톤 보온보냉 토트백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "클래식 레더 투톤 보온보냉 토트백 1개 · 신청 7/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1877",
-   "memo": "순수 무료 제공 · 체리뷰 · 블로그"
-  },
-  {
-   "id": "rec_30",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "체리뷰",
-   "title": "[플씨드] 플로우핏 후드 쿨바라클라바",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "플로우핏 후드 쿨바라클라바 1개 · 신청 4/모집 5",
-   "url": "https://cherivu.co.kr/campaigns/1883",
-   "memo": "순수 무료 제공 · 체리뷰 · 블로그"
-  },
-  {
-   "id": "rec_31",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[생활] 필립스 커피머신 청소도구 SET",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "오링 3종 세트, 식용구리스, 붓, 관리 전용 청소솔, 오링풀러 · 신청 8/모집 10",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/261568",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
-  },
-  {
-   "id": "rec_32",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[유아] 철분 엽산 비타민C 1BOX",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "철분 엽산 비타민C 30포 · 신청 5/모집 15",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/260826?search_keyword2=&search_type2=&search_category2=&search_area2=",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
-  },
-  {
-   "id": "rec_33",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "[유아] 키즈 다리 깁스 캐릭터 방수커버",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "키즈 다리 깁스 캐릭터 방수커버 1개 · 신청 0/모집 10",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/260914?search_keyword2=&search_type2=&search_category2=&search_area2=",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
-  },
-  {
-   "id": "rec_34",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -410,7 +14,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_35",
+   "id": "rec_2",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -422,7 +26,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_36",
+   "id": "rec_3",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -434,7 +38,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_37",
+   "id": "rec_4",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -446,7 +50,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_38",
+   "id": "rec_5",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -458,7 +62,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_39",
+   "id": "rec_6",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -470,7 +74,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_40",
+   "id": "rec_7",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -482,7 +86,7 @@
    "memo": "순수 무료 제공(방문 서비스·수원/용인/분당/동탄) · 포포몬 · 블로그"
   },
   {
-   "id": "rec_41",
+   "id": "rec_8",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -494,7 +98,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_42",
+   "id": "rec_9",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -506,7 +110,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그"
   },
   {
-   "id": "rec_43",
+   "id": "rec_10",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -518,7 +122,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
   },
   {
-   "id": "rec_44",
+   "id": "rec_11",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -530,7 +134,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
   },
   {
-   "id": "rec_45",
+   "id": "rec_12",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -542,7 +146,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 포인트 · 블로그"
   },
   {
-   "id": "rec_46",
+   "id": "rec_13",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -554,7 +158,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_47",
+   "id": "rec_14",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -566,7 +170,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_48",
+   "id": "rec_15",
    "category": "배송형",
    "type": "배송형",
    "site": "후기업",
@@ -578,7 +182,7 @@
    "memo": "순수 무료 제공 · 블로그"
   },
   {
-   "id": "rec_49",
+   "id": "rec_16",
    "category": "배송형",
    "type": "배송형",
    "site": "레뷰",
@@ -590,7 +194,7 @@
    "memo": "순수 무료 제공 · 레뷰 · 블로그"
   },
   {
-   "id": "rec_50",
+   "id": "rec_17",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -602,7 +206,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_51",
+   "id": "rec_18",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -614,7 +218,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_52",
+   "id": "rec_19",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -626,7 +230,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_53",
+   "id": "rec_20",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -638,7 +242,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_54",
+   "id": "rec_21",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -650,7 +254,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_55",
+   "id": "rec_22",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -662,7 +266,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_56",
+   "id": "rec_23",
    "category": "배송형",
    "type": "배송형",
    "site": "클라우드리뷰",
@@ -674,7 +278,7 @@
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그"
   },
   {
-   "id": "rec_57",
+   "id": "rec_24",
    "category": "배송형",
    "type": "배송형",
    "site": "티블",
@@ -686,7 +290,7 @@
    "memo": "순수 무료 제공 · 블로그"
   },
   {
-   "id": "rec_58",
+   "id": "rec_25",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -698,7 +302,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_59",
+   "id": "rec_26",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -710,7 +314,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_60",
+   "id": "rec_27",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -722,7 +326,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_61",
+   "id": "rec_28",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -734,7 +338,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_62",
+   "id": "rec_29",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -746,7 +350,7 @@
    "memo": "순수 무료 제공 · 체리뷰 · 블로그"
   },
   {
-   "id": "rec_63",
+   "id": "rec_30",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -758,7 +362,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_64",
+   "id": "rec_31",
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -770,7 +374,7 @@
    "memo": "순수 무료 제공 + 체리뷰 포인트 · 블로그"
   },
   {
-   "id": "rec_65",
+   "id": "rec_32",
    "category": "배송형",
    "type": "배송형",
    "site": "후기업",
@@ -782,7 +386,7 @@
    "memo": "순수 무료 제공 · 블로그"
   },
   {
-   "id": "rec_66",
+   "id": "rec_33",
    "category": "배송형",
    "type": "배송형",
    "site": "블덱스체험단",
@@ -794,7 +398,7 @@
    "memo": "순수 무료 제공 · 블덱스체험단 · 블로그"
   },
   {
-   "id": "rec_67",
+   "id": "rec_34",
    "category": "배송형",
    "type": "배송형",
    "site": "후기업",
@@ -806,7 +410,7 @@
    "memo": "순수 무료 제공 · 후기업 · 블로그"
   },
   {
-   "id": "rec_68",
+   "id": "rec_35",
    "category": "배송형",
    "type": "배송형",
    "site": "후기업",
@@ -818,7 +422,7 @@
    "memo": "순수 무료 제공 · 후기업 · 블로그"
   },
   {
-   "id": "rec_69",
+   "id": "rec_36",
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -830,7 +434,7 @@
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그"
   },
   {
-   "id": "rec_70",
+   "id": "rec_37",
    "category": "배송형",
    "type": "배송형",
    "site": "포포몬",
@@ -842,7 +446,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_71",
+   "id": "rec_38",
    "category": "배송형",
    "type": "배송형",
    "site": "스타일씨",
@@ -854,7 +458,7 @@
    "memo": "순수 무료 제공 · 스타일씨 · 블로그"
   },
   {
-   "id": "rec_72",
+   "id": "rec_39",
    "category": "배송형",
    "type": "배송형",
    "site": "스타일씨",
@@ -866,7 +470,7 @@
    "memo": "순수 무료 제공 · 스타일씨 · 블로그"
   },
   {
-   "id": "rec_73",
+   "id": "rec_40",
    "category": "배송형",
    "type": "배송형",
    "site": "스타일씨",
@@ -878,7 +482,7 @@
    "memo": "순수 무료 제공 · 스타일씨 · 블로그"
   },
   {
-   "id": "rec_74",
+   "id": "rec_41",
    "category": "배송형",
    "type": "배송형",
    "site": "스타일씨",
@@ -890,7 +494,7 @@
    "memo": "순수 무료 제공 · 스타일씨 · 블로그"
   },
   {
-   "id": "rec_75",
+   "id": "rec_42",
    "category": "배송형",
    "type": "배송형",
    "site": "스타일씨",
@@ -902,19 +506,7 @@
    "memo": "순수 무료 제공 · 스타일씨 · 블로그"
   },
   {
-   "id": "rec_76",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "레뷰",
-   "title": "[도시백] 고야드 보헴 PM 이너백",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "방수 이너백 1개 · 신청 7/모집 10",
-   "url": "https://www.revu.net/campaign/1445084",
-   "memo": "순수 무료 제공 · 레뷰 · 블로그"
-  },
-  {
-   "id": "rec_77",
+   "id": "rec_43",
    "category": "배송형",
    "type": "배송형",
    "site": "아싸뷰",
@@ -926,42 +518,6 @@
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그"
   },
   {
-   "id": "rec_78",
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "아크디파인 로아큐브 고함량 판토텐산 멀티비타민",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "39,900원 상당 로아큐브 1박스(60알) · 신청 5/모집 6",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1770870450",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "데일리뷰",
-   "title": "공룡 봉제 인형 6개 세트",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "공룡 봉제 인형 6개 세트 · 신청 133/모집 10",
-   "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1795659963",
-   "memo": "순수 무료 제공 · 데일리뷰 · 블로그 · 아기 장난감",
-   "id": "rec_79"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "루비락 골든그램 3단계 800g",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "루비락 골든그램 3단계 800g 1개 · 신청 2/모집 3",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715687808",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 저경쟁",
-   "id": "rec_80"
-  },
-  {
    "category": "배송형",
    "type": "배송형",
    "site": "체리뷰",
@@ -971,7 +527,7 @@
    "reward": "에코체 음식물처리기 1개(회수형) + 레뷰 2만 포인트 · 신청 3/모집 5",
    "url": "https://cherivu.co.kr/campaigns/1492",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_81"
+   "id": "rec_44"
   },
   {
    "category": "배송형",
@@ -983,7 +539,7 @@
    "reward": "전동 커피그라인더 1개 · 신청 9/모집 10",
    "url": "https://cherivu.co.kr/campaigns/1530",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그",
-   "id": "rec_82"
+   "id": "rec_45"
   },
   {
    "category": "배송형",
@@ -995,7 +551,7 @@
    "reward": "카피어랜드 초소형 문서세단기 SC-A01 1개 · 신청 2/모집 10",
    "url": "https://cherivu.co.kr/campaigns/1539",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_83"
+   "id": "rec_46"
   },
   {
    "category": "배송형",
@@ -1007,7 +563,7 @@
    "reward": "블랙앤데커 무선 핸디 청소기 PV1820C 1대 · 신청 8/모집 20",
    "url": "https://cherivu.co.kr/campaigns/1511",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그 · 저경쟁",
-   "id": "rec_84"
+   "id": "rec_47"
   },
   {
    "category": "배송형",
@@ -1019,7 +575,7 @@
    "reward": "PPSU 디노베이지 젖병 250ml 1개 + PPSU 세트 · 신청 5/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=325835",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 인스타/릴스",
-   "id": "rec_85"
+   "id": "rec_48"
   },
   {
    "category": "배송형",
@@ -1031,7 +587,7 @@
    "reward": "SOMO 고체 탈취제 클린 340g 1개 · 신청 19/모집 20",
    "url": "https://www.reviewplace.co.kr/pr/?id=325828",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 릴스",
-   "id": "rec_86"
+   "id": "rec_49"
   },
   {
    "category": "배송형",
@@ -1043,7 +599,7 @@
    "reward": "코웨이 가습 필터 1개(옵션 선택) · 신청 2/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=325951",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그 · 저경쟁",
-   "id": "rec_87"
+   "id": "rec_50"
   },
   {
    "category": "배송형",
@@ -1055,7 +611,7 @@
    "reward": "교정용 꼭지 세트 + 유두크림 + 보조패드 · 신청 1/모집 3",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262615",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_88"
+   "id": "rec_51"
   },
   {
    "category": "배송형",
@@ -1067,7 +623,7 @@
    "reward": "EMS 발마사지기 1대 대여 · 신청 3/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262621",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_89"
+   "id": "rec_52"
   },
   {
    "category": "배송형",
@@ -1079,19 +635,7 @@
    "reward": "눈썹 대칭자 1개 · 신청 1/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262531",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_90"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "클라우드리뷰",
-   "title": "16구 사인볼 케이스",
-   "deadline": "2026-12-13",
-   "announce": "",
-   "reward": "16구 사인볼 케이스 1개 · 신청 2/모집 5",
-   "url": "https://www.cloudreview.co.kr/campaign/detail/261041",
-   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_91"
+   "id": "rec_53"
   },
   {
    "category": "배송형",
@@ -1103,7 +647,7 @@
    "reward": "초/중등 수학 온라인 강의 수강권 · 신청 2/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262238",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_92"
+   "id": "rec_54"
   },
   {
    "category": "배송형",
@@ -1115,7 +659,7 @@
    "reward": "아트 오일스테인 4리터 1개 · 신청 6/모집 7",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262190",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_93"
+   "id": "rec_55"
   },
   {
    "category": "배송형",
@@ -1127,7 +671,7 @@
    "reward": "초중고 수학·영어 온라인 교육 이용권 · 신청 6/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261519",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_94"
+   "id": "rec_56"
   },
   {
    "category": "배송형",
@@ -1139,7 +683,7 @@
    "reward": "수학코칭 1주 프로그램(시험지+주2회 피드백+20분 코칭) · 신청 3/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261845",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_95"
+   "id": "rec_57"
   },
   {
    "category": "배송형",
@@ -1151,7 +695,7 @@
    "reward": "불경 필사노트 1부 + 만다라 컬러링 카드 · 신청 19/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262612",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_96"
+   "id": "rec_58"
   },
   {
    "category": "배송형",
@@ -1163,7 +707,7 @@
    "reward": "녹용 분말스틱 2스틱 · 신청 24/모집 50",
    "url": "https://www.cloudreview.co.kr/campaign/detail/260216",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_97"
+   "id": "rec_59"
   },
   {
    "category": "배송형",
@@ -1175,7 +719,7 @@
    "reward": "아트 오일스테인 4리터 1개 · 신청 6/모집 7",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262191",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_98"
+   "id": "rec_60"
   },
   {
    "category": "배송형",
@@ -1187,7 +731,7 @@
    "reward": "유아 기질 테스트 이용권 (온라인 검사) · 신청 3/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262757",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_99"
+   "id": "rec_61"
   },
   {
    "category": "배송형",
@@ -1199,7 +743,7 @@
    "reward": "로봇청소기 문턱 발판 그레이 1개 · 신청 5/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262689",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_100"
+   "id": "rec_62"
   },
   {
    "category": "배송형",
@@ -1211,7 +755,7 @@
    "reward": "부직포 신발 파우치 1개 · 신청 8/모집 15",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262751",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_101"
+   "id": "rec_63"
   },
   {
    "category": "배송형",
@@ -1223,7 +767,7 @@
    "reward": "구강스프레이 15ml 1개 · 신청 3/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262891",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_102"
+   "id": "rec_64"
   },
   {
    "category": "배송형",
@@ -1235,7 +779,7 @@
    "reward": "크리스마스 트리 캔들 1개 (랜덤) · 신청 7/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262872",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_103"
+   "id": "rec_65"
   },
   {
    "category": "배송형",
@@ -1247,7 +791,7 @@
    "reward": "천연가죽 자석 책갈피 1개 · 신청 1/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262928",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_104"
+   "id": "rec_66"
   },
   {
    "category": "배송형",
@@ -1259,7 +803,7 @@
    "reward": "레드 드롭부케 1개 (대여) · 신청 0/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262825",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_105"
+   "id": "rec_67"
   },
   {
    "category": "배송형",
@@ -1271,7 +815,7 @@
    "reward": "전사지 유색용 10매 · 신청 2/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262754",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_106"
+   "id": "rec_68"
   },
   {
    "category": "배송형",
@@ -1283,7 +827,7 @@
    "reward": "갤럭시A18-A17-A16-M17 맥세이프 케이스 1개 · 신청 0/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262581",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_107"
+   "id": "rec_69"
   },
   {
    "category": "배송형",
@@ -1295,7 +839,7 @@
    "reward": "스크런치+노리개 세트 · 신청 0/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262929",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_108"
+   "id": "rec_70"
   },
   {
    "category": "배송형",
@@ -1307,7 +851,7 @@
    "reward": "젤투폼클렌징 120g 1개 · 신청 6/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262856",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_109"
+   "id": "rec_71"
   },
   {
    "category": "배송형",
@@ -1319,7 +863,7 @@
    "reward": "데일리 선크림 50ml 1개 · 신청 7/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262887",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_110"
+   "id": "rec_72"
   },
   {
    "category": "배송형",
@@ -1331,7 +875,7 @@
    "reward": "수분 톤업선크림 50ml 1개 · 신청 8/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262846",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_111"
+   "id": "rec_73"
   },
   {
    "category": "배송형",
@@ -1343,7 +887,7 @@
    "reward": "두피 샴푸 300ml 1개 · 신청 14/모집 15",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262809",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_112"
+   "id": "rec_74"
   },
   {
    "category": "배송형",
@@ -1355,7 +899,7 @@
    "reward": "수제 네일팁 아몬드쉐입 1세트 · 신청 8/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262867",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_113"
+   "id": "rec_75"
   },
   {
    "category": "배송형",
@@ -1367,7 +911,7 @@
    "reward": "자연산 미역 20g*3봉 · 신청 2/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262895",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그 · 이유식·미역국 재료로 활용",
-   "id": "rec_114"
+   "id": "rec_76"
   },
   {
    "category": "배송형",
@@ -1379,7 +923,7 @@
    "reward": "참송이버섯 가정용 500g 1개 · 신청 8/모집 20",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262876",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_115"
+   "id": "rec_77"
   },
   {
    "category": "배송형",
@@ -1391,7 +935,7 @@
    "reward": "생강즙 스틱 10포 · 신청 5/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262870",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_116"
+   "id": "rec_78"
   },
   {
    "category": "배송형",
@@ -1403,7 +947,7 @@
    "reward": "미네랄워터 2L 9병 · 신청 6/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262877",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_117"
+   "id": "rec_79"
   },
   {
    "category": "배송형",
@@ -1415,7 +959,7 @@
    "reward": "발효 청국장환 30포 · 신청 1/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262898",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_118"
+   "id": "rec_80"
   },
   {
    "category": "배송형",
@@ -1427,7 +971,7 @@
    "reward": "고분자 키토산 1박스 · 신청 1/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262900",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_119"
+   "id": "rec_81"
   },
   {
    "category": "배송형",
@@ -1439,7 +983,7 @@
    "reward": "요고요 크랜베리 600mg x 30정 · 신청 3/모집 20",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262889",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_120"
+   "id": "rec_82"
   },
   {
    "category": "배송형",
@@ -1451,7 +995,7 @@
    "reward": "개다래즙 10포 · 신청 3/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262725",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_121"
+   "id": "rec_83"
   },
   {
    "category": "배송형",
@@ -1463,7 +1007,7 @@
    "reward": "이즈니 생메르 프렌치버터 가염 250g + 무가염 250g · 신청 41/모집 50",
    "url": "https://www.reviewplace.co.kr/pr/?id=326374",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_122"
+   "id": "rec_84"
   },
   {
    "category": "배송형",
@@ -1475,7 +1019,7 @@
    "reward": "소나텍 하이브리드 와이퍼 2개 (1세트) · 신청 8/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=326210",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_123"
+   "id": "rec_85"
   },
   {
    "category": "배송형",
@@ -1487,34 +1031,94 @@
    "reward": "원형 팬시 부채 1개 · 신청 3/모집 5",
    "url": "https://cherivu.co.kr/campaigns/1148",
    "memo": "순수 무료 제공 · 체리뷰 · 블로그",
-   "id": "rec_124"
+   "id": "rec_86"
   },
   {
-   "id": "rec_125",
-   "category": "동탄",
-   "type": "방문형",
-   "site": "포포몬",
-   "title": "[경기 화성] 혼술바 야화 동탄점",
-   "deadline": "2026-12-10",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[뷰티] 여리차 (1박스 15포, 2주분)",
+   "deadline": "2026-12-17",
    "announce": "",
-   "reward": "5만원 상당 자유금액권 · 신청 1/모집 20",
-   "url": "https://popomon.com/next/campaign/356566",
-   "memo": "무료 식사·주류 제공(방문형) · 포포몬 · 블로그"
+   "reward": "여리차 1박스 15포 (2주분) · 신청 0/모집 10",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/262975",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_87"
   },
   {
-   "id": "rec_126",
-   "category": "동탄",
-   "type": "방문형",
-   "site": "포포몬",
-   "title": "[경기/화성시]이자카야 월화",
-   "deadline": "2026-12-10",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[식품] 영덕홍게 백간장 500g",
+   "deadline": "2026-12-17",
    "announce": "",
-   "reward": "3만원 상당의 자유 식사권 · 신청 1/모집 10",
-   "url": "https://popomon.com/next/campaign/356520",
-   "memo": "순수 무료 제공 · 포포몬 · 블로그"
+   "reward": "영덕홍게 백간장 500g 1병 · 신청 0/모집 7",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/263002",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_88"
   },
   {
-   "id": "rec_127",
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[식품] 마늘 간장 바베큐소스 575g",
+   "deadline": "2026-12-17",
+   "announce": "",
+   "reward": "마늘 간장 바베큐소스 575g · 신청 1/모집 70",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/262996",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_89"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[식품] 귀 관리 건강식품 60정",
+   "deadline": "2026-12-20",
+   "announce": "",
+   "reward": "귀 관리 건강식품 60정 · 신청 0/모집 10",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/262983",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_90"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[뷰티] 글로우 세럼",
+   "deadline": "2026-12-20",
+   "announce": "",
+   "reward": "글로우 세럼 1개 · 신청 0/모집 40",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/262995",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_91"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[뷰티] 딥클렌징 팩클렌저 150g",
+   "deadline": "2026-12-20",
+   "announce": "",
+   "reward": "딥클렌징 팩클렌저 150g 1개 · 신청 1/모집 40",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/262994",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_92"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "클라우드리뷰",
+   "title": "[유아] 헤어용품 정리대",
+   "deadline": "2026-12-20",
+   "announce": "",
+   "reward": "헤어용품 정리대 1개 · 신청 0/모집 3",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/263000",
+   "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_93"
+  },
+  {
+   "id": "rec_94",
    "category": "동탄",
    "type": "방문형",
    "site": "포포몬",
@@ -1526,7 +1130,7 @@
    "memo": "무료 식사·음료 제공(방문형) · 블로그"
   },
   {
-   "id": "rec_128",
+   "id": "rec_95",
    "category": "동탄",
    "type": "방문형",
    "site": "포포몬",
@@ -1547,7 +1151,7 @@
    "reward": "50,000원 상당 기구필라테스 그룹수업 1회 · 신청 5/모집 7",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1768893683",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 동탄 방문형",
-   "id": "rec_129"
+   "id": "rec_96"
   },
   {
    "category": "동탄",
@@ -1559,7 +1163,7 @@
    "reward": "265,000원 상당 정밀검진+맞춤 재활 2회 · 신청 0/모집 5",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796350451146",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 저경쟁",
-   "id": "rec_130"
+   "id": "rec_97"
   },
   {
    "category": "동탄",
@@ -1571,7 +1175,7 @@
    "reward": "올리고 불고기 2인 + 팽란전 1개 + 공기밥 2개 · 신청 0/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262643",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_131"
+   "id": "rec_98"
   },
   {
    "category": "동탄",
@@ -1583,46 +1187,10 @@
    "reward": "4만원 상당 도시락 이용권 · 신청 1/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262625",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_132"
+   "id": "rec_99"
   },
   {
-   "id": "rec_133",
-   "category": "구미",
-   "type": "방문형",
-   "site": "가보자체험단",
-   "title": "[경북 구미] 서울아지매막창",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "3만원 식사권 · 신청 0/모집 20",
-   "url": "https://xn--o39a04kpnjo4k9hgflp.com/cmp/?id=384501",
-   "memo": "무료 식사권 제공(방문형) · 가보자체험단 · 블로그"
-  },
-  {
-   "id": "rec_134",
-   "category": "구미",
-   "type": "방문형",
-   "site": "포포몬",
-   "title": "[경북 구미] 화육아사도",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "3만원 상당 듀록 한판(추가결제 시 메뉴변경) · 신청 3/모집 10",
-   "url": "https://popomon.com/next/campaign/357807",
-   "memo": "무료 식사 제공(방문형) · 포포몬 · 블로그"
-  },
-  {
-   "id": "rec_135",
-   "category": "구미",
-   "type": "방문형",
-   "site": "포포몬",
-   "title": "[경북/구미시]금오산고깃집",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "3만원 상당의 식사 할인권 · 신청 0/모집 10",
-   "url": "https://popomon.com/next/campaign/357712",
-   "memo": "순수 무료 제공 · 포포몬 · 블로그"
-  },
-  {
-   "id": "rec_136",
+   "id": "rec_100",
    "category": "구미",
    "type": "방문형",
    "site": "포포몬",
@@ -1634,19 +1202,7 @@
    "memo": "순수 무료 제공 · 포포몬 · 블로그"
   },
   {
-   "id": "rec_137",
-   "category": "구미",
-   "type": "방문형",
-   "site": "데일리뷰",
-   "title": "[경북 구미] 미조리해물찜 인동점",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "3만5천원 식사권 (2인 기준) · 신청 0/모집 10",
-   "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1796361278",
-   "memo": "순수 무료 제공 · 데일리뷰 · 블로그"
-  },
-  {
-   "id": "rec_138",
+   "id": "rec_101",
    "category": "구미",
    "type": "방문형",
    "site": "레뷰",
@@ -1667,7 +1223,7 @@
    "reward": "5만원 식사권 제공 · 신청 3/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261520",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_139"
+   "id": "rec_102"
   },
   {
    "category": "구미",
@@ -1679,43 +1235,7 @@
    "reward": "타이전신 1h / 아로마전신 1h / 발마사지 1h 중 택 1 (4~5만원 상당) · 신청 1/모집 2",
    "url": "https://4blog.net/campaign/388565/",
    "memo": "순수 무료 제공 · 포블로그 · 블로그 · 평일만 이용(주말·공휴일 불가), 1일 전 예약 필수",
-   "id": "rec_140"
-  },
-  {
-   "id": "rec_141",
-   "category": "대구",
-   "type": "방문형",
-   "site": "가보자체험단",
-   "title": "[대구 수성] 박가네솥뚜껑매운탕",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "솥뚜껑 동죽 수제비 2인 제공 체험권 · 신청 1/모집 5",
-   "url": "https://xn--o39a04kpnjo4k9hgflp.com/cmp/?id=384550",
-   "memo": "순수 무료 제공 · 가보자체험단 · 블로그"
-  },
-  {
-   "id": "rec_142",
-   "category": "대구",
-   "type": "방문형",
-   "site": "어디야",
-   "title": "[대구 수성] 브레드토스 6차",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "원하는음료1+명란마요버터떡+대구꿀떡 · 신청 1/모집 15",
-   "url": "https://www.odiya.kr/detail.php?number=142219&category=829",
-   "memo": "무료 식사·음료 제공(방문형) · 어디야 · 블로그"
-  },
-  {
-   "id": "rec_143",
-   "category": "대구",
-   "type": "방문형",
-   "site": "데일리뷰",
-   "title": "[대구 달서구] 명가부자옥",
-   "deadline": "2026-12-10",
-   "announce": "",
-   "reward": "3만원 식사권 (2인 기준) · 신청 0/모집 15",
-   "url": "https://www.dailyview.kr/review_campaign.php?cp_id=1796361596",
-   "memo": "순수 무료 제공 · 데일리뷰 · 블로그"
+   "id": "rec_103"
   },
   {
    "category": "대구",
@@ -1727,7 +1247,7 @@
    "reward": "찜닭(중) + 사리·음료 중 택1 · 신청 0/모집 3",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262636",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_144"
+   "id": "rec_104"
   },
   {
    "category": "대구",
@@ -1739,7 +1259,7 @@
    "reward": "4만원 상당의 식사이용권 · 신청 0/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262616",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_145"
+   "id": "rec_105"
   },
   {
    "category": "대구",
@@ -1751,7 +1271,7 @@
    "reward": "생선구이 + 김치 찜닭 · 신청 2/모집 3",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262109",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_146"
+   "id": "rec_106"
   },
   {
    "category": "대구",
@@ -1763,7 +1283,7 @@
    "reward": "브라질리언왁싱 1회 · 신청 2/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261537",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_147"
+   "id": "rec_107"
   },
   {
    "category": "대구",
@@ -1775,7 +1295,67 @@
    "reward": "꽃다발 1개 · 신청 2/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262205",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그 · 대구 동구 방문",
-   "id": "rec_148"
+   "id": "rec_108"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구 율하] 영부인막창 & 뒷고기 신규매장",
+   "deadline": "2026-12-23",
+   "announce": "",
+   "reward": "3만원 식사권 제공 (초과분 본인부담) · 신청 0/모집 5",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796779118",
+   "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_109"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구 월성동] 꼬기, 꼬야 돼지갈비",
+   "deadline": "2026-12-17",
+   "announce": "",
+   "reward": "45,000원 식사권 제공 (세트메뉴 주문 필수) · 신청 4/모집 7",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796260596",
+   "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_110"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구 칠성동] 부산앞바다횟집",
+   "deadline": "2026-12-24",
+   "announce": "",
+   "reward": "5만원권 제공 (초과분 본인부담) · 신청 0/모집 5",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796938598",
+   "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_111"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구 교동] 핫플레이스 '교동 행복' 분위기 술집",
+   "deadline": "2026-12-17",
+   "announce": "",
+   "reward": "4만원권 제공 (초과분 본인부담) · 신청 4/모집 7",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796260595",
+   "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_112"
+  },
+  {
+   "category": "대구",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[대구 삼덕동] 감성술집 '모닥불 심야식당'",
+   "deadline": "2026-12-28",
+   "announce": "",
+   "reward": "4만원권 제공 (초과분 본인부담) · 신청 0/모집 7",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796939644",
+   "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_113"
   }
  ]
 }
