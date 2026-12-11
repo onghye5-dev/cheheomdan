@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11 17:53",
+ "updated_at": "2026-12-11 17:56",
  "items": [
   {
    "id": "rec_1",
@@ -1202,30 +1202,6 @@
    "id": "rec_100"
   },
   {
-   "category": "구미",
-   "type": "방문형",
-   "site": "아싸뷰",
-   "title": "[경북 구미시] 주해1991",
-   "deadline": "2026-12-18",
-   "announce": "",
-   "reward": "50,000원 금액권 · 신청 0/모집 5",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1793313027377",
-   "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
-   "id": "rec_101"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[쿠팡/인스타릴스] 레저다모아 불멍화로대 드럼통 숯불 화덕",
-   "deadline": "2026-12-13",
-   "announce": "",
-   "reward": "레저다모아 불멍화로대 숯불 화덕 (외경35CM+기본연통3개+상판링3개포함 × 1세트) * 1개(구매수량) · 신청 4/모집 5",
-   "url": "https://www.reviewplace.co.kr/pr/?id=326490",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_102"
-  },
-  {
    "category": "배송형",
    "type": "배송형",
    "site": "리뷰플레이스",
@@ -1235,19 +1211,7 @@
    "reward": "노도르 고체가글 2개 (복숭아, 딸기, 라임, 레몬, 스트롱민트 중 랜덤 제공) · 신청 1/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=323105",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_103"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[릴스/스스/~12.23 기간내구매] 꼬미우드 대나무 쌓기 블록 & 보관용 파우치",
-   "deadline": "2026-12-14",
-   "announce": "",
-   "reward": "꼬미우드 대나무 쌓기 블록 1세트 * 1개(구매수량) + 보관용 파우치 1개 (리뷰어 별도 증정) · 신청 3/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=326633",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_104"
+   "id": "rec_101"
   },
   {
    "category": "배송형",
@@ -1259,7 +1223,7 @@
    "reward": "티딩러스크 2종(10개입) (홀더 제품 미포함) · 신청 4/모집 30",
    "url": "https://www.reviewplace.co.kr/pr/?id=326600",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_105"
+   "id": "rec_102"
   },
   {
    "category": "배송형",
@@ -1271,7 +1235,7 @@
    "reward": "유기농 도라지 작두콩차 1BOX · 신청 6/모집 30",
    "url": "https://www.reviewplace.co.kr/pr/?id=326599",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_106"
+   "id": "rec_103"
   },
   {
    "category": "배송형",
@@ -1283,79 +1247,43 @@
    "reward": "점심엔 커큐올(1박스) * 1개 · 신청 5/모집 6",
    "url": "https://www.reviewplace.co.kr/pr/?id=325872",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
+   "id": "rec_104"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "아싸뷰",
+   "title": "루비락 골든그램 3단계 800g",
+   "deadline": "2026-12-15",
+   "announce": "",
+   "reward": "루비락 골든그램 3단계 800g / 1개 · 신청 2/모집 3",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715466620",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
+   "id": "rec_105"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "아싸뷰",
+   "title": "방탄꼭지 걸프리쉬 베리브라 브리더블 글루",
+   "deadline": "2026-12-15",
+   "announce": "",
+   "reward": "8.5cm 본품 1개 · 신청 2/모집 5",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715148710",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
+   "id": "rec_106"
+  },
+  {
+   "category": "배송형",
+   "type": "배송형",
+   "site": "아싸뷰",
+   "title": "방탄꼭지 걸프리쉬",
+   "deadline": "2026-12-15",
+   "announce": "",
+   "reward": "65mm 20매 본품 1개 · 신청 2/모집 5",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715074139",
+   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
    "id": "rec_107"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "루비락 골든그램 3단계 800g",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "루비락 골든그램 3단계 800g / 1개 · 신청 2/모집 3",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715466620",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_108"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "방탄꼭지 걸프리쉬 베리브라 브리더블 글루",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "8.5cm 본품 1개 · 신청 2/모집 5",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715148710",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_109"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "방탄꼭지 걸프리쉬",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "65mm 20매 본품 1개 · 신청 2/모집 5",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715074139",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_110"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "루비락 골든그램 3단계 800g",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "루비락 골든그램 3단계 800g / 1개 · 신청 2/모집 3",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715466620",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_111"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "방탄꼭지 걸프리쉬 베리브라 브리더블 글루",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "8.5cm 본품 1개 · 신청 2/모집 5",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715148710",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_112"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "방탄꼭지 걸프리쉬",
-   "deadline": "2026-12-15",
-   "announce": "",
-   "reward": "65mm 20매 본품 1개 · 신청 2/모집 5",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1796715074139",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_113"
   },
   {
    "category": "배송형",
@@ -1367,7 +1295,7 @@
    "reward": "과일가득 겨자소스 1개 · 신청 1/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=326521",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_114"
+   "id": "rec_108"
   },
   {
    "category": "배송형",
@@ -1379,7 +1307,7 @@
    "reward": "이즈니 생메르 프렌치버터 가염 250g 1개 + 이즈니 생메르 프렌치버터 무가염 250g 1개 · 신청 100/모집 150",
    "url": "https://www.reviewplace.co.kr/pr/?id=326377",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_115"
+   "id": "rec_109"
   },
   {
    "category": "배송형",
@@ -1391,55 +1319,7 @@
    "reward": "베네오 일회용 베개커버 위생커버(70x55cm(30매)) * 1개 · 신청 0/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=326479",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_116"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[블로그/스스/~12.24 기간내구매] 한일스텐레스 위드베베 통5중 사각 트레이 멀티팬",
-   "deadline": "2026-12-17",
-   "announce": "",
-   "reward": "한일스텐레스 위드베베 통5중 사각 트레이 멀티팬 26X22cm * 1개(구매수량) · 신청 1/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325891",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_117"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[블로그/스스/~12.24 기간내구매] 한일스텐레스 X 김밀란 통3중 스텐 파스타팬 커버 30cm",
-   "deadline": "2026-12-17",
-   "announce": "",
-   "reward": "한일스텐레스 X 김밀란 통3중 스텐 파스타팬 커버 30cm (24~28cm 팬 호환) * 1개(구매수량) · 신청 4/모집 10",
-   "url": "https://www.reviewplace.co.kr/pr/?id=325882",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_118"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[릴스/자사몰] No2 꼬레허브 장 마이크로바이옴 빌더 1상자(30포)",
-   "deadline": "2026-12-17",
-   "announce": "",
-   "reward": "[No2] 꼬레허브, 장 마이크로바이옴 빌더, 1상자(30포) * 1개(구매수량) · 신청 1/모집 5",
-   "url": "https://www.reviewplace.co.kr/pr/?id=326614",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_119"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "리뷰플레이스",
-   "title": "[블로그/스스] 데이번, 가벼운 하루의 시작",
-   "deadline": "2026-12-17",
-   "announce": "",
-   "reward": "데이번 * 1개(구매수량) · 신청 10/모집 11",
-   "url": "https://www.reviewplace.co.kr/pr/?id=326493",
-   "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_120"
+   "id": "rec_110"
   },
   {
    "category": "배송형",
@@ -1451,7 +1331,7 @@
    "reward": "쏘피 이지웨어팬티 대형 5P * 2개 · 신청 3/모집 20",
    "url": "https://www.reviewplace.co.kr/pr/?id=326215",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_121"
+   "id": "rec_111"
   },
   {
    "category": "배송형",
@@ -1463,7 +1343,7 @@
    "reward": "[37,000원 상당] 다이아몬드 스피큘 5000샷 1.4g x 2ea · 신청 4/모집 20",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796974105415",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_122"
+   "id": "rec_112"
   },
   {
    "category": "배송형",
@@ -1475,7 +1355,7 @@
    "reward": "헤이븐 프리미엄 모달 트렁크팬티 3PACK (L, XL 중 선택 가능) * 1개 · 신청 7/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=326501",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_123"
+   "id": "rec_113"
   },
   {
    "category": "배송형",
@@ -1487,19 +1367,7 @@
    "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 7/모집 10",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796779591",
    "memo": "순수 무료 제공 · 키플랫 · 블로그",
-   "id": "rec_124"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "키플랫",
-   "title": "[배송형]남성활력제품 전특11",
-   "deadline": "2026-12-21",
-   "announce": "",
-   "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 6/모집 10",
-   "url": "https://keyplat.net/review_campaign.php?cp_id=1796779591",
-   "memo": "순수 무료 제공 · 키플랫 · 블로그",
-   "id": "rec_125"
+   "id": "rec_114"
   }
  ]
 }
