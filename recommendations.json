@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12 09:56",
+ "updated_at": "2026-12-12 17:56",
  "items": [
   {
    "id": "rec_1",
@@ -880,18 +880,6 @@
   {
    "category": "동탄",
    "type": "방문형",
-   "site": "아싸뷰",
-   "title": "[경기 화성시] 이로필라테스 동탄청계점",
-   "deadline": "2026-12-16",
-   "announce": "",
-   "reward": "50,000원 상당 기구필라테스 그룹수업 1회 · 신청 5/모집 7",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1768893683",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그 · 동탄 방문형",
-   "id": "rec_74"
-  },
-  {
-   "category": "동탄",
-   "type": "방문형",
    "site": "클라우드리뷰",
    "title": "[경기 화성시] 불고기&팽란전 SET",
    "deadline": "2026-12-20",
@@ -899,7 +887,7 @@
    "reward": "올리고 불고기 2인 + 팽란전 1개 + 공기밥 2개 · 신청 0/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262643",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_75"
+   "id": "rec_74"
   },
   {
    "category": "동탄",
@@ -911,10 +899,10 @@
    "reward": "4만원 상당 도시락 이용권 · 신청 1/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262625",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_76"
+   "id": "rec_75"
   },
   {
-   "id": "rec_77",
+   "id": "rec_76",
    "category": "구미",
    "type": "방문형",
    "site": "레뷰",
@@ -935,7 +923,7 @@
    "reward": "5만원 식사권 제공 · 신청 3/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261520",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_78"
+   "id": "rec_77"
   },
   {
    "category": "대구",
@@ -947,7 +935,7 @@
    "reward": "찜닭(중) + 사리·음료 중 택1 · 신청 0/모집 3",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262636",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_79"
+   "id": "rec_78"
   },
   {
    "category": "대구",
@@ -959,7 +947,7 @@
    "reward": "4만원 상당의 식사이용권 · 신청 0/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262616",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_80"
+   "id": "rec_79"
   },
   {
    "category": "대구",
@@ -971,7 +959,7 @@
    "reward": "생선구이 + 김치 찜닭 · 신청 2/모집 3",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262109",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_81"
+   "id": "rec_80"
   },
   {
    "category": "대구",
@@ -983,7 +971,7 @@
    "reward": "브라질리언왁싱 1회 · 신청 2/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/261537",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
-   "id": "rec_82"
+   "id": "rec_81"
   },
   {
    "category": "대구",
@@ -995,7 +983,7 @@
    "reward": "꽃다발 1개 · 신청 2/모집 5",
    "url": "https://www.cloudreview.co.kr/campaign/detail/262205",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그 · 대구 동구 방문",
-   "id": "rec_83"
+   "id": "rec_82"
   },
   {
    "category": "대구",
@@ -1007,7 +995,7 @@
    "reward": "3만원 식사권 제공 (초과분 본인부담) · 신청 0/모집 5",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796779118",
    "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_84"
+   "id": "rec_83"
   },
   {
    "category": "대구",
@@ -1019,7 +1007,7 @@
    "reward": "45,000원 식사권 제공 (세트메뉴 주문 필수) · 신청 4/모집 7",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796260596",
    "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_85"
+   "id": "rec_84"
   },
   {
    "category": "대구",
@@ -1028,10 +1016,10 @@
    "title": "[대구 칠성동] 부산앞바다횟집",
    "deadline": "2026-12-24",
    "announce": "",
-   "reward": "5만원권 제공 (초과분 본인부담) · 신청 0/모집 5",
+   "reward": "5만원권 제공 (초과분 본인부담) · 신청 4/모집 5",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796938598",
    "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_86"
+   "id": "rec_85"
   },
   {
    "category": "대구",
@@ -1043,7 +1031,7 @@
    "reward": "4만원권 제공 (초과분 본인부담) · 신청 4/모집 7",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796260595",
    "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_87"
+   "id": "rec_86"
   },
   {
    "category": "대구",
@@ -1052,10 +1040,10 @@
    "title": "[대구 삼덕동] 감성술집 '모닥불 심야식당'",
    "deadline": "2026-12-28",
    "announce": "",
-   "reward": "4만원권 제공 (초과분 본인부담) · 신청 0/모집 7",
+   "reward": "4만원권 제공 (초과분 본인부담) · 신청 3/모집 7",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796939644",
    "memo": "무료 식사권 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_88"
+   "id": "rec_87"
   },
   {
    "category": "구미",
@@ -1067,7 +1055,7 @@
    "reward": "50,000원 금액권 · 신청 0/모집 5",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1793313027377",
    "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
-   "id": "rec_89"
+   "id": "rec_88"
   },
   {
    "category": "배송형",
@@ -1079,7 +1067,7 @@
    "reward": "노도르 고체가글 2개 (복숭아, 딸기, 라임, 레몬, 스트롱민트 중 랜덤 제공) · 신청 1/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=323105",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_90"
+   "id": "rec_89"
   },
   {
    "category": "배송형",
@@ -1091,7 +1079,7 @@
    "reward": "티딩러스크 2종(10개입) (홀더 제품 미포함) · 신청 4/모집 30",
    "url": "https://www.reviewplace.co.kr/pr/?id=326600",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_91"
+   "id": "rec_90"
   },
   {
    "category": "배송형",
@@ -1103,7 +1091,7 @@
    "reward": "유기농 도라지 작두콩차 1BOX · 신청 6/모집 30",
    "url": "https://www.reviewplace.co.kr/pr/?id=326599",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_92"
+   "id": "rec_91"
   },
   {
    "category": "배송형",
@@ -1112,10 +1100,10 @@
    "title": "루비락 골든그램 3단계 800g",
    "deadline": "2026-12-15",
    "announce": "",
-   "reward": "루비락 골든그램 3단계 800g / 1개 · 신청 2/모집 3",
+   "reward": "루비락 골든그램 3단계 800g / 1개 · 신청 0/모집 3",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796715466620",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_93"
+   "id": "rec_92"
   },
   {
    "category": "배송형",
@@ -1124,10 +1112,10 @@
    "title": "방탄꼭지 걸프리쉬 베리브라 브리더블 글루",
    "deadline": "2026-12-15",
    "announce": "",
-   "reward": "8.5cm 본품 1개 · 신청 2/모집 5",
+   "reward": "8.5cm 본품 1개 · 신청 0/모집 5",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796715148710",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_94"
+   "id": "rec_93"
   },
   {
    "category": "배송형",
@@ -1136,10 +1124,10 @@
    "title": "방탄꼭지 걸프리쉬",
    "deadline": "2026-12-15",
    "announce": "",
-   "reward": "65mm 20매 본품 1개 · 신청 2/모집 5",
+   "reward": "65mm 20매 본품 1개 · 신청 0/모집 5",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796715074139",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_95"
+   "id": "rec_94"
   },
   {
    "category": "배송형",
@@ -1151,7 +1139,7 @@
    "reward": "쏘피 이지웨어팬티 대형 5P * 2개 · 신청 3/모집 20",
    "url": "https://www.reviewplace.co.kr/pr/?id=326215",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_96"
+   "id": "rec_95"
   },
   {
    "category": "배송형",
@@ -1160,10 +1148,10 @@
    "title": "[배송비 포함 37000원] 선데이투먼데이 다이아몬드 스피큘 5000샷",
    "deadline": "2026-12-18",
    "announce": "",
-   "reward": "[37,000원 상당] 다이아몬드 스피큘 5000샷 1.4g x 2ea · 신청 4/모집 20",
+   "reward": "[37,000원 상당] 다이아몬드 스피큘 5000샷 1.4g x 2ea · 신청 0/모집 20",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1796974105415",
    "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_97"
+   "id": "rec_96"
   },
   {
    "category": "배송형",
@@ -1172,10 +1160,10 @@
    "title": "[배송형]남성활력제품 전특11",
    "deadline": "2026-12-21",
    "announce": "",
-   "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 7/모집 10",
+   "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 8/모집 10",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796779591",
    "memo": "순수 무료 제공 · 키플랫 · 블로그",
-   "id": "rec_98"
+   "id": "rec_97"
   },
   {
    "category": "구미",
@@ -1187,7 +1175,7 @@
    "reward": "5만원 상당 식사 (주류포함) · 신청 1/모집 4",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796986198",
    "memo": "무료 제공(방문형) · 키플랫 · 블로그",
-   "id": "rec_99"
+   "id": "rec_98"
   },
   {
    "category": "배송형",
@@ -1199,7 +1187,7 @@
    "reward": "과일가득 겨자소스 1개 · 신청 5/모집 10",
    "url": "https://www.reviewplace.co.kr/pr/?id=326521",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_100"
+   "id": "rec_99"
   },
   {
    "category": "배송형",
@@ -1211,7 +1199,7 @@
    "reward": "이유식 3팩 제공(초기1, 초기2 중에서 선택) · 신청 1/모집 8",
    "url": "https://www.reviewplace.co.kr/pr/?id=326556",
    "memo": "순수 무료 제공 · 리뷰플레이스 · 블로그",
-   "id": "rec_101"
+   "id": "rec_100"
   },
   {
    "category": "배송형",
@@ -1220,10 +1208,10 @@
    "title": "[배송형]아멜리 화상프랑스어수업",
    "deadline": "2026-12-18",
    "announce": "",
-   "reward": "프랑스어 화상 수업 30분 / 1회제공 · 신청 0/모집 9",
+   "reward": "프랑스어 화상 수업 30분 / 1회제공 · 신청 1/모집 9",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796980799",
    "memo": "순수 무료 제공 · 키플랫 · 블로그",
-   "id": "rec_102"
+   "id": "rec_101"
   },
   {
    "category": "배송형",
@@ -1232,22 +1220,10 @@
    "title": "[배송형]아미고 화상스페인어수업",
    "deadline": "2026-12-18",
    "announce": "",
-   "reward": "스페인어 화상 수업 30분 / 1회제공 · 신청 0/모집 8",
+   "reward": "스페인어 화상 수업 30분 / 1회제공 · 신청 1/모집 8",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796980798",
    "memo": "순수 무료 제공 · 키플랫 · 블로그",
-   "id": "rec_103"
-  },
-  {
-   "category": "동탄",
-   "type": "방문형",
-   "site": "아싸뷰",
-   "title": "[경기 화성시] 리포윅스 슈가링왁싱 동탄점",
-   "deadline": "2026-12-14",
-   "announce": "",
-   "reward": "[70,000원 상당] 브라질리언 왁싱 및 케어 · 신청 8/모집 10",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1735109969",
-   "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
-   "id": "rec_104"
+   "id": "rec_102"
   },
   {
    "category": "구미",
@@ -1256,10 +1232,10 @@
    "title": "[경북 구미시] 모즈토리옥계점",
    "deadline": "2026-12-17",
    "announce": "",
-   "reward": "[275,000원 상당] 발레아쥬옴브레 시술 · 신청 13/모집 18",
+   "reward": "[275,000원 상당] 발레아쥬옴브레 시술 · 신청 10/모집 18",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1755145203",
    "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
-   "id": "rec_105"
+   "id": "rec_103"
   },
   {
    "category": "구미",
@@ -1271,31 +1247,7 @@
    "reward": "위치교환 공기압 밸런스 얼라이먼트 · 신청 3/모집 10",
    "url": "https://assaview.co.kr/campaign.php?cp_id=1780619048",
    "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
-   "id": "rec_106"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "착색강화 당도증진 스트레스 케어, 볼빨간사과 1L, 프리미엄 액상비료",
-   "deadline": "2026-12-14",
-   "announce": "",
-   "reward": "[30,000원 상당] 볼빨간사과 1L · 신청 5/모집 6",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1757297838",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_107"
-  },
-  {
-   "category": "배송형",
-   "type": "배송형",
-   "site": "아싸뷰",
-   "title": "[기미잡티미백]피코샷세럼",
-   "deadline": "2026-12-14",
-   "announce": "",
-   "reward": "[38,900원 상당] 딥레드 피코샷 세럼 · 신청 10/모집 11",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1776070800",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_108"
+   "id": "rec_104"
   },
   {
    "category": "배송형",
@@ -1307,31 +1259,91 @@
    "reward": "초등 문해력 향상 사자성어 강의 (1+2단계) · 신청 4/모집 10",
    "url": "https://www.cloudreview.co.kr/campaign/detail/263019",
    "memo": "순수 무료 제공 · 클라우드리뷰 · 블로그",
+   "id": "rec_105"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "놀러와체험단",
+   "title": "[경기 동탄] 동탄에 용인에서 최고핫한 화덕피자 맛집이 떳다! [피제리아다문 동탄]",
+   "deadline": "2026-12-17",
+   "announce": "",
+   "reward": "#2동탄 #동탄목동 #라자냐 #화덕피자 · 신청 7/모집 20",
+   "url": "https://www.cometoplay.kr/item.php?it_id=1796957040&category_id=",
+   "memo": "무료 제공(방문형) · 놀러와체험단 · 블로그",
+   "id": "rec_106"
+  },
+  {
+   "category": "배송형",
+   "site": "포포몬",
+   "title": "[생활] 수민맘 다브핸드워시 + 주방수건 3세트",
+   "deadline": "2026-12-16",
+   "reward": "3만원 상당 다브핸드워시+주방수건 3세트 · 신청 359/모집 8",
+   "url": "https://popomon.com/next/campaign/356287",
+   "announce": "",
+   "type": "배송형",
+   "memo": "순수 무료 제공 · 포포몬 · 블로그",
+   "id": "rec_107"
+  },
+  {
+   "category": "배송형",
+   "site": "포포몬",
+   "title": "[뷰티] 바디셀트 러비에르 괄사&오일 SET",
+   "deadline": "2026-12-28",
+   "reward": "7.1만원 상당 러비에르 괄사&오일 SET · 신청 265/모집 10",
+   "url": "https://popomon.com/next/campaign/355560",
+   "announce": "",
+   "type": "배송형",
+   "memo": "순수 무료 제공 · 포포몬 · 블로그",
+   "id": "rec_108"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "아싸뷰",
+   "title": "[경기 오산시] 아니마헤어",
+   "deadline": "2026-12-16",
+   "announce": "",
+   "reward": "[300,000원 상당] 헤어컨설팅 + 파마 OR 퍼스널컬러진단 +염색 중 택 1 · 신청 3/모집 18",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1789533250",
+   "memo": "무료 제공(방문형) · 아싸뷰 · 동탄 근교 · 블로그",
    "id": "rec_109"
   },
   {
-   "category": "배송형",
-   "type": "배송형",
+   "category": "동탄",
+   "type": "방문형",
    "site": "아싸뷰",
-   "title": "아크디파인 로아큐브 8000% 고함량 판토텐산 멀티 비타민",
-   "deadline": "2026-12-17",
+   "title": "[경기 수원시] 타임투리햅 재활운동센터",
+   "deadline": "2026-12-18",
    "announce": "",
-   "reward": "[39,900원 상당] 로아큐브 / 1 box ( 60알 ) · 신청 5/모집 6",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1770870450",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
+   "reward": "[265,000원 상당] 목·허리 통증 원인 정밀검진 + 검진 리포트 + 맞춤 재활 (총 2회 · 릴스 1편 · 신청 0/모집 5",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1796977944446",
+   "memo": "무료 제공(방문형) · 아싸뷰 · 동탄 근교 · 블로그",
    "id": "rec_110"
   },
   {
-   "category": "배송형",
-   "type": "배송형",
+   "category": "동탄",
+   "type": "방문형",
    "site": "아싸뷰",
-   "title": "남성용 청결 패드 드라이메이트(DryMate) 체험단 모집합니다.",
+   "title": "[경기 용인시] 돈돈대패 용인시청점",
+   "deadline": "2026-12-14",
+   "announce": "",
+   "reward": "30,000원 금액권 · 신청 1/모집 5",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1795989750951",
+   "memo": "무료 제공(방문형) · 아싸뷰 · 동탄 근교 · 블로그",
+   "id": "rec_111"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[용인/능원]15년 전통 순두부명소_5차",
    "deadline": "2026-12-18",
    "announce": "",
-   "reward": "[7,800원 상당] 남성용 청결패드 드라이메이트(DryMate) · 신청 8/모집 9",
-   "url": "https://assaview.co.kr/campaign.php?cp_id=1786178748",
-   "memo": "순수 무료 제공 · 아싸뷰 · 블로그",
-   "id": "rec_111"
+   "reward": "5.7만원 상당/4인식사+도토리빈대떡1장+포장1인분 · 신청 0/모집 10",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796964193",
+   "memo": "무료 제공(방문형) · 키플랫 · 동탄 근교 · 블로그",
+   "id": "rec_112"
   }
  ]
 }
