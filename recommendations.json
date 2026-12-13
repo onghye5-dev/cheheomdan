@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13 09:52",
+ "updated_at": "2026-12-13 17:58",
  "items": [
   {
    "id": "rec_1",
@@ -1136,7 +1136,7 @@
    "title": "[배송형]남성활력제품 전특11",
    "deadline": "2026-12-21",
    "announce": "",
-   "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 8/모집 10",
+   "reward": "아르기닌, 아연, 전통 자연원료 배합 · 신청 9/모집 10",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796779591",
    "memo": "순수 무료 제공 · 키플랫 · 블로그",
    "id": "rec_95"
@@ -1316,7 +1316,7 @@
    "title": "[용인/능원]15년 전통 순두부명소_5차",
    "deadline": "2026-12-18",
    "announce": "",
-   "reward": "5.7만원 상당/4인식사+도토리빈대떡1장+포장1인분 · 신청 0/모집 10",
+   "reward": "5.7만원 상당/4인식사+도토리빈대떡1장+포장1인분 · 신청 1/모집 10",
    "url": "https://keyplat.net/review_campaign.php?cp_id=1796964193",
    "memo": "무료 제공(방문형) · 키플랫 · 동탄 근교 · 블로그",
    "id": "rec_110"
@@ -1332,6 +1332,42 @@
    "url": "https://assaview.co.kr/campaign.php?cp_id=1794290644408",
    "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
    "id": "rec_111"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "클라우드리뷰",
+   "title": "[경기 용인] 에버랜드 커플 교복대여 SET",
+   "deadline": "2026-12-13",
+   "announce": "",
+   "reward": "2인 커플 교복대여 · 신청 0/모집 10",
+   "url": "https://www.cloudreview.co.kr/campaign/detail/261502",
+   "memo": "무료 제공(방문형) · 클라우드리뷰 · 블로그",
+   "id": "rec_112"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "키플랫",
+   "title": "[경기/수원]타워휘트니스&필라테스 천천점",
+   "deadline": "2026-12-21",
+   "announce": "",
+   "reward": "개인별 맞춤 P.T 2회 체험권 · 신청 0/모집 3",
+   "url": "https://keyplat.net/review_campaign.php?cp_id=1796873539",
+   "memo": "무료 제공(방문형) · 키플랫 · 블로그",
+   "id": "rec_113"
+  },
+  {
+   "category": "동탄",
+   "type": "방문형",
+   "site": "아싸뷰",
+   "title": "[경기 성남시] 와이짐PT분당미금점",
+   "deadline": "2026-12-14",
+   "announce": "",
+   "reward": "[75,000원 상당] PT 1회 수업 + 헬스 시설 이용 1일 · 신청 1/모집 14",
+   "url": "https://assaview.co.kr/campaign.php?cp_id=1770621861",
+   "memo": "무료 제공(방문형) · 아싸뷰 · 블로그",
+   "id": "rec_114"
   }
  ]
 }
